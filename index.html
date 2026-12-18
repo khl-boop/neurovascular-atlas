@@ -1,0 +1,2060 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#141b2d" />
+  <meta name="description" content="Offline cerebral arterial &amp; venous board-exam guide" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="NV Atlas" />
+  <title>NeuroVascular Atlas — Cerebral Arterial &amp; Venous Guide</title>
+  <style>
+    /* ============================================================
+       DESIGN TOKENS & THEMING
+    ============================================================ */
+    :root {
+      --bg-app: #f6f7f9;
+      --bg-surface: #ffffff;
+      --bg-surface-alt: #f0f2f5;
+      --bg-header: rgba(255, 255, 255, 0.92);
+      --border: #dfe3ea;
+      --border-strong: #c3cbd6;
+      --text-primary: #141923;
+      --text-secondary: #4a5568;
+      --text-muted: #6b7280;
+
+      /* Semantic Medical Colors */
+      --arterial: #dc2626;
+      --arterial-soft: #fee2e2;
+      --arterial-accent: #f43f5e;
+      --venous: #2563eb;
+      --venous-soft: #dbeafe;
+      --venous-accent: #4f46e5;
+      --watershed: #d97706;
+      --watershed-soft: #fef3c7;
+      --deep: #0d9488;
+      --deep-soft: #ccfbf1;
+      --violet: #7c3aed;
+      --violet-soft: #ede9fe;
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.08);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --inspector-w: 360px;
+    }
+
+    [data-theme="dark"] {
+      --bg-app: #0c111d;
+      --bg-surface: #141b2d;
+      --bg-surface-alt: #1c253b;
+      --bg-header: rgba(20, 27, 45, 0.92);
+      --border: #28344f;
+      --border-strong: #39486b;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --arterial-soft: rgba(220, 38, 38, 0.18);
+      --venous-soft: rgba(37, 99, 235, 0.2);
+      --watershed-soft: rgba(217, 119, 6, 0.2);
+      --deep-soft: rgba(13, 148, 136, 0.2);
+      --violet-soft: rgba(124, 58, 237, 0.22);
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      background: var(--bg-app);
+      color: var(--text-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ============================================================
+       STICKY HEADER & NAVIGATION
+    ============================================================ */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-header);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .header-top {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 220px;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--arterial), var(--venous));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Global Instant Search */
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      max-width: 440px;
+      min-width: 200px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 8px 12px 8px 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface-alt);
+      color: var(--text-primary);
+      font-size: 13px;
+      outline: none;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .search-input:focus {
+      border-color: var(--venous);
+      box-shadow: 0 0 0 3px var(--venous-soft);
+      background: var(--bg-surface);
+    }
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      font-size: 13px;
+    }
+    .search-results {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      max-height: 320px;
+      overflow-y: auto;
+      display: none;
+      z-index: 200;
+    }
+    .search-results.open { display: block; }
+    .search-item {
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .search-item:last-child { border-bottom: none; }
+    .search-item:hover { background: var(--bg-surface-alt); }
+    .search-item-meta { font-size: 11px; color: var(--text-muted); }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .15s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--bg-surface-alt); border-color: var(--border-strong); }
+    .btn.active {
+      background: var(--venous);
+      color: #fff;
+      border-color: var(--venous);
+    }
+    .btn-arterial.active {
+      background: var(--arterial);
+      color: #fff;
+      border-color: var(--arterial);
+    }
+    .btn-amber.active {
+      background: var(--watershed);
+      color: #fff;
+      border-color: var(--watershed);
+    }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+
+    /* Tabs Bar */
+    .nav-tabs {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 0 18px;
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      padding: 10px 14px;
+      background: transparent;
+      border: none;
+      border-bottom: 2.5px solid transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color .15s, border-color .15s;
+    }
+    .tab-btn:hover { color: var(--text-primary); }
+    .tab-btn.active {
+      color: var(--text-primary);
+      border-bottom-color: var(--arterial);
+    }
+    .tab-btn[data-tab="venous"].active { border-bottom-color: var(--venous); }
+    .tab-btn[data-tab="territories"].active { border-bottom-color: var(--watershed); }
+    .tab-btn[data-tab="quiz"].active { border-bottom-color: var(--violet); }
+
+    /* ============================================================
+       MAIN WORKSPACE LAYOUT
+    ============================================================ */
+    .workspace {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 18px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) var(--inspector-w);
+      gap: 18px;
+      align-items: start;
+    }
+    .main-pane { min-width: 0; }
+    .tab-panel { display: none; animation: fadeIn .18s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Surfaces */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .card-subtitle {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin: 2px 0 0;
+    }
+
+    /* Badges & Pills */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+    .badge-mono {
+      font-family: var(--font-mono);
+      text-transform: none;
+      letter-spacing: 0;
+    }
+    .badge-arterial { background: var(--arterial-soft); color: var(--arterial); }
+    .badge-venous { background: var(--venous-soft); color: var(--venous); }
+    .badge-watershed { background: var(--watershed-soft); color: var(--watershed); }
+    .badge-deep { background: var(--deep-soft); color: var(--deep); }
+    .badge-violet { background: var(--violet-soft); color: var(--violet); }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface-alt);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .pill:hover { border-color: var(--border-strong); color: var(--text-primary); }
+    .pill.active { background: var(--text-primary); color: var(--bg-surface); border-color: var(--text-primary); }
+
+    /* Sub-tabs */
+    .sub-tabs {
+      display: inline-flex;
+      background: var(--bg-surface-alt);
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      gap: 2px;
+      flex-wrap: wrap;
+    }
+    .sub-tab-btn {
+      padding: 6px 12px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .sub-tab-btn.active {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-sm);
+    }
+    .sub-panel { display: none; }
+    .sub-panel.active { display: block; }
+
+    /* Metric Grid */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .metric-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      cursor: pointer;
+      transition: transform .12s, border-color .15s, box-shadow .15s;
+    }
+    .metric-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+    .metric-val {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 4px 0;
+    }
+    .metric-label { font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+    .metric-note { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      background: var(--bg-surface-alt);
+      font-weight: 700;
+    }
+    tr.clickable-row { cursor: pointer; transition: background .12s; }
+    tr.clickable-row:hover { background: var(--bg-surface-alt); }
+    tr.clickable-row.selected { background: var(--arterial-soft); }
+    tr.clickable-row.selected-venous { background: var(--venous-soft); }
+
+    /* Quick-Jump Chips */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .jump-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all .15s;
+    }
+    .jump-chip:hover {
+      border-color: var(--venous);
+      background: var(--bg-surface-alt);
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* ============================================================
+       SVG CANVAS & INTERACTIVE STYLES
+    ============================================================ */
+    .svg-stage {
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      max-height: 540px;
+    }
+    .svg-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .svg-node {
+      cursor: pointer;
+      transition: opacity .15s, filter .15s, transform .15s;
+    }
+    .svg-node:hover {
+      filter: drop-shadow(0 0 6px rgba(220, 38, 38, 0.55));
+    }
+    .svg-node.venous-node:hover {
+      filter: drop-shadow(0 0 6px rgba(37, 99, 235, 0.6));
+    }
+    .svg-node.is-selected {
+      filter: drop-shadow(0 0 9px rgba(15, 23, 42, 0.65));
+    }
+    [data-theme="dark"] .svg-node.is-selected {
+      filter: drop-shadow(0 0 9px rgba(255, 255, 255, 0.7));
+    }
+    .svg-label {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      fill: var(--text-primary);
+      pointer-events: none;
+      user-select: none;
+      transition: opacity .2s ease;
+    }
+    .svg-label-sub {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 600;
+      fill: var(--text-muted);
+      pointer-events: none;
+    }
+    .recall-mode .svg-label,
+    .recall-mode .svg-label-sub {
+      opacity: 0 !important;
+    }
+    .recall-banner {
+      display: none;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--violet);
+      background: var(--violet-soft);
+      padding: 6px 12px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    .recall-mode .recall-banner { display: block; }
+
+    /* Flow Animations */
+    @keyframes flowDash {
+      to { stroke-dashoffset: -28; }
+    }
+    .flow-overlay { display: none; pointer-events: none; }
+    .show-flow .flow-overlay {
+      display: inline;
+      stroke-dasharray: 6 8;
+      animation: flowDash 1.1s linear infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .show-flow .flow-overlay { animation: none; }
+    }
+
+    /* Compression simulation pulse */
+    @keyframes alertPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+    .sim-alert {
+      animation: alertPulse 0.9s ease-in-out infinite;
+    }
+
+    /* Grid layouts inside tabs */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    /* Posterior Fossa / CVT cards */
+    .mini-card {
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .mini-card:hover { border-color: var(--arterial); transform: translateY(-1px); }
+    .mini-card.venous:hover { border-color: var(--venous); }
+    .mini-card h4 { margin: 4px 0 6px; font-size: 13.5px; }
+    .mini-card p { margin: 0; font-size: 12px; color: var(--text-secondary); }
+
+    /* ============================================================
+       PERSISTENT INSPECTOR PANEL (Desktop Side / Mobile Drawer)
+    ============================================================ */
+    .inspector {
+      position: sticky;
+      top: 108px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      padding: 16px;
+      max-height: calc(100vh - 128px);
+      overflow-y: auto;
+    }
+    .inspector-empty {
+      text-align: center;
+      padding: 28px 12px;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+    .inspector-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .inspector-title {
+      margin: 4px 0 0;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .inspector-close {
+      display: none;
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      border-radius: 8px;
+      width: 30px;
+      height: 30px;
+      cursor: pointer;
+      font-size: 16px;
+      line-height: 1;
+    }
+    .ins-section { margin-bottom: 12px; }
+    .ins-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+    .ins-text { font-size: 13px; color: var(--text-primary); margin: 0; }
+    .ins-callout {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      margin-top: 8px;
+      border-left: 3px solid var(--deep);
+      background: var(--deep-soft);
+    }
+    .ins-callout.pitfall {
+      border-left-color: var(--watershed);
+      background: var(--watershed-soft);
+    }
+
+    /* Mobile Drawer */
+    @media (max-width: 1040px) {
+      .workspace {
+        grid-template-columns: 1fr;
+        padding-bottom: 84px;
+      }
+      .inspector {
+        position: fixed;
+        top: auto;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        max-height: 70vh;
+        border-radius: 18px 18px 0 0;
+        z-index: 300;
+        transform: translateY(105%);
+        transition: transform .24s ease;
+        box-shadow: 0 -10px 30px rgba(0,0,0,0.22);
+      }
+      .inspector.mobile-open { transform: translateY(0); }
+      .inspector-close { display: inline-flex; align-items: center; justify-content: center; }
+    }
+
+    /* ============================================================
+       QUIZ STYLES
+    ============================================================ */
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: all .15s;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .quiz-option:hover:not(:disabled) {
+      border-color: var(--venous);
+      background: var(--bg-surface-alt);
+    }
+    .quiz-option.correct {
+      border-color: #16a34a;
+      background: rgba(22, 163, 74, 0.14);
+      font-weight: 600;
+    }
+    .quiz-option.incorrect {
+      border-color: var(--arterial);
+      background: var(--arterial-soft);
+    }
+    .quiz-feedback {
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .stats-bar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       STICKY HEADER
+  ============================================================ -->
+  <header class="app-header">
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-icon">NV</div>
+        <div>
+          <h1>NeuroVascular Atlas</h1>
+          <div class="brand-sub">Cerebral Arterial &amp; Venous Board-Exam Guide</div>
+        </div>
+      </div>
+
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input id="globalSearch" class="search-input" type="text" placeholder="Search artery, vein, segment, CN VI, Heubner, Wallenberg..." autocomplete="off" />
+        <div id="searchResults" class="search-results"></div>
+      </div>
+
+      <div class="header-actions">
+        <button id="recallToggle" class="btn" title="Hide SVG text labels to test recall">
+          <span>◎</span> Recall / Hide Labels
+        </button>
+        <button id="themeToggle" class="btn" title="Toggle Light/Dark theme">
+          <span id="themeIcon">☾</span> <span id="themeText">Dark</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" role="tablist">
+      <button class="tab-btn active" data-tab="overview">1. Overview &amp; Compare</button>
+      <button class="tab-btn" data-tab="arterial">2. Arterial System</button>
+      <button class="tab-btn" data-tab="territories">3. Territories &amp; Perforators</button>
+      <button class="tab-btn" data-tab="venous">4. Venous &amp; Cavernous</button>
+      <button class="tab-btn" data-tab="quiz">5. Localization Quiz</button>
+    </nav>
+  </header>
+
+  <!-- ============================================================
+       MAIN WORKSPACE
+  ============================================================ -->
+  <div class="workspace">
+    <main class="main-pane" id="mainPane">
+
+      <!-- ==================== TAB 1: OVERVIEW & COMPARE ==================== -->
+      <section id="tab-overview" class="tab-panel active">
+        <div class="metrics-grid">
+          <div class="metric-card" data-select="cow">
+            <div class="metric-label">Cerebral Blood Flow Split</div>
+            <div class="metric-val"><span style="color:var(--arterial)">~80%</span> / <span style="color:var(--deep)">~20%</span></div>
+            <div class="metric-note">Anterior (ICA) vs. Posterior (Vertebrobasilar)</div>
+          </div>
+          <div class="metric-card" data-select="transverse-sinus">
+            <div class="metric-label">Right Transverse Dominance</div>
+            <div class="metric-val" style="color:var(--venous)">~58–68%</div>
+            <div class="metric-note">Most commonly dominant outflow; asymmetry is normal</div>
+          </div>
+          <div class="metric-card" data-select="transverse-sinus">
+            <div class="metric-label">Unilateral Hypoplasia / Aplasia</div>
+            <div class="metric-val" style="color:var(--watershed)">~20–39%</div>
+            <div class="metric-note">Check bony transverse/sigmoid groove on CT</div>
+          </div>
+          <div class="metric-card" data-select="labbe">
+            <div class="metric-label">Vein of Labbé Entry</div>
+            <div class="metric-val" style="color:var(--venous-accent)">~80%</div>
+            <div class="metric-note">Drains into the transverse sinus (inferior anastomotic)</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Arterial vs. Venous Comparison Matrix</h2>
+              <p class="card-subtitle">Filter by domain to contrast structure, collaterals, infarct patterns, and imaging.</p>
+            </div>
+            <div class="pill-group" id="compareFilterGroup">
+              <button class="pill active" data-filter="all">All</button>
+              <button class="pill" data-filter="structure">Structure</button>
+              <button class="pill" data-filter="flow">Flow &amp; Collaterals</button>
+              <button class="pill" data-filter="pathology">Pathology &amp; Imaging</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table id="compareTable">
+              <thead>
+                <tr>
+                  <th style="width:20%">Feature</th>
+                  <th style="width:40%; color:var(--arterial)">Arterial System</th>
+                  <th style="width:40%; color:var(--venous)">Venous System</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-cat="structure">
+                  <td><strong>Primary Organization</strong></td>
+                  <td>Anterior (ICA) and posterior (vertebrobasilar) circulations anastomosing at the Circle of Willis.</td>
+                  <td>Superficial cortical veins, deep cerebral veins, and endothelial-lined dural venous sinuses.</td>
+                </tr>
+                <tr data-cat="structure">
+                  <td><strong>Valves &amp; Wall Structure</strong></td>
+                  <td>Muscular walls, no valves, pressure-driven anterograde flow.</td>
+                  <td>Thin walls without muscle or valves (bidirectional flow; easier septic spread). Sinuses lie between periosteal &amp; meningeal dura.</td>
+                </tr>
+                <tr data-cat="flow">
+                  <td><strong>Territory Pattern</strong></td>
+                  <td>Well-defined, reproducible cortical and deep territories.</td>
+                  <td>Highly variable; does <em>not</em> respect arterial territorial boundaries.</td>
+                </tr>
+                <tr data-cat="flow">
+                  <td><strong>Key Collateral Hubs</strong></td>
+                  <td>Circle of Willis, leptomeningeal (pial) anastomoses, ECA–ICA anastomoses.</td>
+                  <td>Anastomotic veins of Trolard and Labbé, cavernous sinus, intercavernous sinuses.</td>
+                </tr>
+                <tr data-cat="pathology">
+                  <td><strong>Typical Infarct Pattern</strong></td>
+                  <td>Wedge-shaped or lacunar; early cytotoxic edema; respects arterial territories.</td>
+                  <td>Non-arterial, often bilateral or multifocal; early hemorrhagic transformation and prominent vasogenic edema.</td>
+                </tr>
+                <tr data-cat="pathology">
+                  <td><strong>Key Imaging Modalities</strong></td>
+                  <td>CTA, MRA (TOF), DSA, DWI/ADC.</td>
+                  <td>CTV, MRV (TOF or contrast-enhanced), SWI/GRE (for cortical vein thrombus).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Quick-Jump High-Yield Reference Chips</h2>
+              <p class="card-subtitle">Click any structure to open its full clinical breakdown in the Inspector Panel.</p>
+            </div>
+          </div>
+          <div class="chip-row">
+            <button class="jump-chip" data-jump-tab="arterial" data-select="cow"><span class="dot" style="background:var(--arterial)"></span>Circle of Willis</button>
+            <button class="jump-chip" data-jump-tab="territories" data-select="heubner"><span class="dot" style="background:var(--deep)"></span>Recurrent Artery of Heubner</button>
+            <button class="jump-chip" data-jump-tab="territories" data-select="acha"><span class="dot" style="background:var(--arterial)"></span>Anterior Choroidal Artery</button>
+            <button class="jump-chip" data-jump-tab="territories" data-select="percheron"><span class="dot" style="background:var(--violet)"></span>Artery of Percheron</button>
+            <button class="jump-chip" data-jump-tab="arterial" data-select="pica"><span class="dot" style="background:var(--arterial)"></span>Wallenberg (PICA)</button>
+            <button class="jump-chip" data-jump-tab="venous" data-select="cavernous-sinus"><span class="dot" style="background:var(--venous)"></span>Cavernous Sinus</button>
+            <button class="jump-chip" data-jump-tab="venous" data-select="labbe"><span class="dot" style="background:var(--venous-accent)"></span>Vein of Labbé</button>
+            <button class="jump-chip" data-jump-tab="venous" data-select="deep-veins"><span class="dot" style="background:var(--deep)"></span>Deep Venous System</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: ARTERIAL SYSTEM ==================== -->
+      <section id="tab-arterial" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <div class="sub-tabs" data-group="arterial">
+              <button class="sub-tab-btn active" data-sub="cow-map">Circle of Willis Map</button>
+              <button class="sub-tab-btn" data-sub="segments-table">Vessel Segments Table</button>
+            </div>
+            <button id="toggleArterialFlow" class="btn btn-sm btn-arterial">
+              <span>▶</span> Toggle Animated Arterial Pulse Flow
+            </button>
+          </div>
+
+          <!-- Sub-panel: Circle of Willis SVG -->
+          <div id="sub-cow-map" class="sub-panel active">
+            <div class="svg-stage" id="cowStage">
+              <div class="recall-banner">Recall Mode Active: Labels are hidden. Click any artery to identify it and check your answer in the Inspector.</div>
+              <svg viewBox="0 0 700 480" role="img" aria-label="Circle of Willis inferior schematic view">
+                <!-- Subtle brain silhouette background -->
+                <ellipse cx="350" cy="235" rx="285" ry="205" fill="var(--bg-surface)" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="6 4"/>
+                <text x="350" y="42" text-anchor="middle" class="svg-label-sub">ANTERIOR (Frontal)</text>
+                <text x="350" y="458" text-anchor="middle" class="svg-label-sub">POSTERIOR (Brainstem / Cerebellum)</text>
+
+                <!-- Anterior Spinal Artery -->
+                <g class="svg-node" data-select="asa">
+                  <path d="M332,402 L350,432 L368,402" fill="none" stroke="var(--arterial)" stroke-width="4" stroke-linecap="round"/>
+                  <line x1="350" y1="432" x2="350" y2="446" stroke="var(--arterial)" stroke-width="4" stroke-linecap="round"/>
+                  <text x="350" y="426" text-anchor="middle" class="svg-label">ASA</text>
+                </g>
+
+                <!-- Vertebral Arteries (V4) -->
+                <g class="svg-node" data-select="vertebral">
+                  <path d="M300,435 L350,360" fill="none" stroke="var(--arterial)" stroke-width="8" stroke-linecap="round"/>
+                  <path d="M400,435 L350,360" fill="none" stroke="var(--arterial)" stroke-width="8" stroke-linecap="round"/>
+                  <path class="flow-overlay" d="M300,435 L350,360" fill="none" stroke="#fff" stroke-width="2.5"/>
+                  <path class="flow-overlay" d="M400,435 L350,360" fill="none" stroke="#fff" stroke-width="2.5"/>
+                  <text x="275" y="420" text-anchor="end" class="svg-label">VA (V4)</text>
+                  <text x="425" y="420" text-anchor="start" class="svg-label">VA (V4)</text>
+                </g>
+
+                <!-- PICA -->
+                <g class="svg-node" data-select="pica">
+                  <path d="M318,408 C280,410 250,398 220,415" fill="none" stroke="var(--arterial-accent)" stroke-width="5" stroke-linecap="round"/>
+                  <path d="M382,408 C420,410 450,398 480,415" fill="none" stroke="var(--arterial-accent)" stroke-width="5" stroke-linecap="round"/>
+                  <text x="212" y="420" text-anchor="end" class="svg-label">PICA</text>
+                  <text x="488" y="420" text-anchor="start" class="svg-label">PICA</text>
+                </g>
+
+                <!-- Basilar Artery -->
+                <g class="svg-node" data-select="basilar">
+                  <line x1="350" y1="360" x2="350" y2="250" stroke="var(--arterial)" stroke-width="11" stroke-linecap="round"/>
+                  <line class="flow-overlay" x1="350" y1="360" x2="350" y2="250" stroke="#fff" stroke-width="3"/>
+                  <!-- Pontine perforators -->
+                  <g stroke="var(--arterial-accent)" stroke-width="2.2">
+                    <line x1="344" y1="322" x2="318" y2="322"/>
+                    <line x1="356" y1="322" x2="382" y2="322"/>
+                    <line x1="344" y1="304" x2="318" y2="304"/>
+                    <line x1="356" y1="304" x2="382" y2="304"/>
+                    <line x1="344" y1="286" x2="318" y2="286"/>
+                    <line x1="356" y1="286" x2="382" y2="286"/>
+                  </g>
+                  <text x="350" y="344" text-anchor="middle" class="svg-label" style="fill:#fff;font-size:9px">BA</text>
+                </g>
+
+                <!-- AICA -->
+                <g class="svg-node" data-select="aica">
+                  <path d="M345,335 C300,338 265,350 228,348" fill="none" stroke="var(--arterial-accent)" stroke-width="4.5" stroke-linecap="round"/>
+                  <path d="M355,335 C400,338 435,350 472,348" fill="none" stroke="var(--arterial-accent)" stroke-width="4.5" stroke-linecap="round"/>
+                  <text x="220" y="352" text-anchor="end" class="svg-label">AICA + Lab.</text>
+                  <text x="480" y="352" text-anchor="start" class="svg-label">AICA + Lab.</text>
+                </g>
+
+                <!-- SCA -->
+                <g class="svg-node" data-select="sca">
+                  <path d="M345,270 C295,275 255,280 218,292" fill="none" stroke="var(--arterial-accent)" stroke-width="4.8" stroke-linecap="round"/>
+                  <path d="M355,270 C405,275 445,280 482,292" fill="none" stroke="var(--arterial-accent)" stroke-width="4.8" stroke-linecap="round"/>
+                  <text x="210" y="296" text-anchor="end" class="svg-label">SCA</text>
+                  <text x="490" y="296" text-anchor="start" class="svg-label">SCA</text>
+                </g>
+
+                <!-- PCA (P1 & P2+) -->
+                <g class="svg-node" data-select="pca">
+                  <path d="M350,250 L282,240" fill="none" stroke="var(--arterial)" stroke-width="7.5" stroke-linecap="round"/>
+                  <path d="M350,250 L418,240" fill="none" stroke="var(--arterial)" stroke-width="7.5" stroke-linecap="round"/>
+                  <path d="M282,240 C235,242 200,256 160,280" fill="none" stroke="var(--arterial)" stroke-width="6.5" stroke-linecap="round"/>
+                  <path d="M418,240 C465,242 500,256 540,280" fill="none" stroke="var(--arterial)" stroke-width="6.5" stroke-linecap="round"/>
+                  <path class="flow-overlay" d="M350,250 L282,240 C235,242 200,256 160,280" fill="none" stroke="#fff" stroke-width="2"/>
+                  <path class="flow-overlay" d="M350,250 L418,240 C465,242 500,256 540,280" fill="none" stroke="#fff" stroke-width="2"/>
+                  <text x="315" y="232" text-anchor="middle" class="svg-label-sub">P1</text>
+                  <text x="385" y="232" text-anchor="middle" class="svg-label-sub">P1</text>
+                  <text x="150" y="286" text-anchor="end" class="svg-label">PCA (P2+)</text>
+                  <text x="550" y="286" text-anchor="start" class="svg-label">PCA (P2+)</text>
+                </g>
+
+                <!-- Posterior Communicating Arteries (PComA) -->
+                <g class="svg-node" data-select="pcoma">
+                  <path d="M266,184 L282,240" fill="none" stroke="var(--arterial-accent)" stroke-width="5" stroke-linecap="round"/>
+                  <path d="M434,184 L418,240" fill="none" stroke="var(--arterial-accent)" stroke-width="5" stroke-linecap="round"/>
+                  <text x="255" y="217" text-anchor="end" class="svg-label">PComA</text>
+                  <text x="445" y="217" text-anchor="start" class="svg-label">PComA</text>
+                </g>
+
+                <!-- Anterior Choroidal Artery (AChA) -->
+                <g class="svg-node" data-select="acha">
+                  <path d="M256,190 C232,202 215,214 198,225" fill="none" stroke="var(--deep)" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M444,190 C468,202 485,214 502,225" fill="none" stroke="var(--deep)" stroke-width="4" stroke-linecap="round"/>
+                  <text x="190" y="232" text-anchor="end" class="svg-label" style="fill:var(--deep)">AChA</text>
+                  <text x="510" y="232" text-anchor="start" class="svg-label" style="fill:var(--deep)">AChA</text>
+                </g>
+
+                <!-- Middle Cerebral Arteries (M1 & M2) -->
+                <g class="svg-node" data-select="mca">
+                  <path d="M262,180 L145,168" fill="none" stroke="var(--arterial)" stroke-width="9" stroke-linecap="round"/>
+                  <path d="M145,168 L100,136" fill="none" stroke="var(--arterial)" stroke-width="5.5" stroke-linecap="round"/>
+                  <path d="M145,168 L96,192" fill="none" stroke="var(--arterial)" stroke-width="5.5" stroke-linecap="round"/>
+
+                  <path d="M438,180 L555,168" fill="none" stroke="var(--arterial)" stroke-width="9" stroke-linecap="round"/>
+                  <path d="M555,168 L600,136" fill="none" stroke="var(--arterial)" stroke-width="5.5" stroke-linecap="round"/>
+                  <path d="M555,168 L604,192" fill="none" stroke="var(--arterial)" stroke-width="5.5" stroke-linecap="round"/>
+
+                  <path class="flow-overlay" d="M262,180 L145,168 L100,136" fill="none" stroke="#fff" stroke-width="2.5"/>
+                  <path class="flow-overlay" d="M438,180 L555,168 L600,136" fill="none" stroke="#fff" stroke-width="2.5"/>
+                  <text x="200" y="156" text-anchor="middle" class="svg-label">MCA (M1)</text>
+                  <text x="500" y="156" text-anchor="middle" class="svg-label">MCA (M1)</text>
+                  <text x="90" y="132" text-anchor="end" class="svg-label-sub">M2 Sup</text>
+                  <text x="90" y="198" text-anchor="end" class="svg-label-sub">M2 Inf</text>
+                </g>
+
+                <!-- Internal Carotid Arteries (ICA C7 Bifurcation) -->
+                <g class="svg-node" data-select="ica">
+                  <circle cx="262" cy="180" r="11" fill="var(--arterial)" stroke="#fff" stroke-width="2.5"/>
+                  <circle cx="438" cy="180" r="11" fill="var(--arterial)" stroke="#fff" stroke-width="2.5"/>
+                  <text x="262" y="184" text-anchor="middle" style="fill:#fff;font-size:8px;font-weight:800;pointer-events:none">ICA</text>
+                  <text x="438" y="184" text-anchor="middle" style="fill:#fff;font-size:8px;font-weight:800;pointer-events:none">ICA</text>
+                </g>
+
+                <!-- ACA (A1 & A2+) -->
+                <g class="svg-node" data-select="aca">
+                  <path d="M262,180 L318,128" fill="none" stroke="var(--arterial)" stroke-width="7.5" stroke-linecap="round"/>
+                  <path d="M438,180 L382,128" fill="none" stroke="var(--arterial)" stroke-width="7.5" stroke-linecap="round"/>
+                  <path d="M318,128 L314,68" fill="none" stroke="var(--arterial)" stroke-width="6" stroke-linecap="round"/>
+                  <path d="M382,128 L386,68" fill="none" stroke="var(--arterial)" stroke-width="6" stroke-linecap="round"/>
+                  <path class="flow-overlay" d="M262,180 L318,128 L314,68" fill="none" stroke="#fff" stroke-width="2"/>
+                  <path class="flow-overlay" d="M438,180 L382,128 L386,68" fill="none" stroke="#fff" stroke-width="2"/>
+                  <text x="276" y="148" text-anchor="end" class="svg-label-sub">A1</text>
+                  <text x="424" y="148" text-anchor="start" class="svg-label-sub">A1</text>
+                  <text x="304" y="88" text-anchor="end" class="svg-label">ACA (A2+)</text>
+                  <text x="396" y="88" text-anchor="start" class="svg-label">ACA (A2+)</text>
+                </g>
+
+                <!-- AComA -->
+                <g class="svg-node" data-select="acoma">
+                  <line x1="318" y1="128" x2="382" y2="128" stroke="var(--arterial-accent)" stroke-width="6" stroke-linecap="round"/>
+                  <text x="350" y="116" text-anchor="middle" class="svg-label">AComA</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Sub-panel: Vessel Segments Table -->
+          <div id="sub-segments-table" class="sub-panel">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width:14%">Artery</th>
+                    <th style="width:42%">Standard Segments</th>
+                    <th style="width:44%">Key Branches &amp; Perforators</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="clickable-row" data-select="ica">
+                    <td><strong>ICA</strong><div class="badge badge-mono badge-arterial">Bouthillier</div></td>
+                    <td><span class="badge badge-mono badge-arterial">C1</span> Cervical · <span class="badge badge-mono badge-arterial">C2</span> Petrous · <span class="badge badge-mono badge-arterial">C3</span> Lacerum · <span class="badge badge-mono badge-arterial">C4</span> Cavernous · <span class="badge badge-mono badge-arterial">C5</span> Clinoid · <span class="badge badge-mono badge-arterial">C6</span> Ophthalmic · <span class="badge badge-mono badge-arterial">C7</span> Communicating</td>
+                    <td><strong>C4:</strong> Meningohypophyseal &amp; inferolateral trunks · <strong>C6:</strong> Ophthalmic, superior hypophyseal · <strong>C7:</strong> PComA, anterior choroidal artery, terminal ACA+MCA bifurcation.</td>
+                  </tr>
+                  <tr class="clickable-row" data-select="aca">
+                    <td><strong>ACA</strong></td>
+                    <td><span class="badge badge-mono badge-arterial">A1</span> Precommunicating · <span class="badge badge-mono badge-arterial">A2</span> Infracallosal · <span class="badge badge-mono badge-arterial">A3</span> Precallosal · <span class="badge badge-mono badge-arterial">A4</span> Supracallosal · <span class="badge badge-mono badge-arterial">A5</span> Postcallosal</td>
+                    <td><strong>A1:</strong> Medial lenticulostriates · <strong>A1–A2/A2:</strong> Recurrent artery of Heubner, orbitofrontal, frontopolar · <strong>A3:</strong> Callosomarginal · <strong>A4–A5:</strong> Pericallosal branches.</td>
+                  </tr>
+                  <tr class="clickable-row" data-select="mca">
+                    <td><strong>MCA</strong></td>
+                    <td><span class="badge badge-mono badge-arterial">M1</span> Sphenoidal (horizontal) · <span class="badge badge-mono badge-arterial">M2</span> Insular · <span class="badge badge-mono badge-arterial">M3</span> Opercular · <span class="badge badge-mono badge-arterial">M4</span> Cortical</td>
+                    <td><strong>M1:</strong> Lateral lenticulostriates, anterior temporal · <strong>M2:</strong> Superior division (frontal/anterior parietal) &amp; inferior division (temporal/inferior parietal).</td>
+                  </tr>
+                  <tr class="clickable-row" data-select="pca">
+                    <td><strong>PCA</strong></td>
+                    <td><span class="badge badge-mono badge-arterial">P1</span> Precommunicating · <span class="badge badge-mono badge-arterial">P2</span> Ambient · <span class="badge badge-mono badge-arterial">P3</span> Quadrigeminal · <span class="badge badge-mono badge-arterial">P4</span> Cortical</td>
+                    <td><strong>P1:</strong> Posterior thalamoperforators (± artery of Percheron) · <strong>P2:</strong> Thalamogeniculate, medial/lateral posterior choroidal, hippocampal/temporal · <strong>P4:</strong> Calcarine, parieto-occipital.</td>
+                  </tr>
+                  <tr class="clickable-row" data-select="vertebral">
+                    <td><strong>Vertebral</strong></td>
+                    <td><span class="badge badge-mono badge-arterial">V1</span> Extraosseous · <span class="badge badge-mono badge-arterial">V2</span> Foraminal · <span class="badge badge-mono badge-arterial">V3</span> Extraspinal (atlantal) · <span class="badge badge-mono badge-arterial">V4</span> Intradural</td>
+                    <td><strong>V4:</strong> Posterior Inferior Cerebellar Artery (PICA), anterior spinal artery, medullary perforators.</td>
+                  </tr>
+                  <tr class="clickable-row" data-select="basilar">
+                    <td><strong>Basilar</strong></td>
+                    <td>Proximal · Mid · Distal</td>
+                    <td>Pontine perforators (paramedian, short/long circumferential), <strong>AICA</strong> (usually gives labyrinthine/internal auditory artery), <strong>SCA</strong>, terminal bifurcation into PCAs.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Posterior Fossa Quick Correlates -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Posterior Fossa Quick Correlates</h3>
+          </div>
+          <div class="grid-3">
+            <div class="mini-card" data-select="pica">
+              <span class="badge badge-arterial">V4 / PICA</span>
+              <h4>Wallenberg (Lateral Medullary)</h4>
+              <p>Ipsilateral Horner's, facial pain/temp loss, ataxia, dysphagia/hoarseness; contralateral body pain/temp loss. <strong>No limb weakness.</strong></p>
+            </div>
+            <div class="mini-card" data-select="aica">
+              <span class="badge badge-arterial">AICA</span>
+              <h4>Lateral Pontine Syndrome</h4>
+              <p>Ipsilateral CN VII facial weakness, CN VIII hearing loss/vertigo (labyrinthine a.), Horner's, and crossed pain/temp loss.</p>
+            </div>
+            <div class="mini-card" data-select="sca">
+              <span class="badge badge-arterial">SCA</span>
+              <h4>Superior Cerebellar Syndrome</h4>
+              <p>Superior cerebellum, dentate nucleus, dorsolateral pons/midbrain: ipsilateral ataxia, intention tremor, Horner's, contralateral pain/temp loss.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: TERRITORIES & PERFORATORS ==================== -->
+      <section id="tab-territories" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <div class="sub-tabs" data-group="territories">
+              <button class="sub-tab-btn active" data-sub="cortical-svg">Cortical Territories</button>
+              <button class="sub-tab-btn" data-sub="perforators-svg">Deep Perforators &amp; Internal Capsule</button>
+              <button class="sub-tab-btn" data-sub="terr-table">Syndromes Table</button>
+            </div>
+            <div class="pill-group">
+              <button id="toggleExtBZ" class="btn btn-sm btn-amber">Show External Borderzones</button>
+              <button id="toggleIntBZ" class="btn btn-sm btn-amber">Show Internal Borderzone</button>
+            </div>
+          </div>
+
+          <!-- Sub-panel: Cortical Territories SVGs -->
+          <div id="sub-cortical-svg" class="sub-panel active">
+            <div class="svg-stage" id="terrStage">
+              <div class="recall-banner">Recall Mode Active: Labels are hidden. Click any colored territory to test yourself.</div>
+              <div class="grid-3">
+                <!-- Lateral View -->
+                <svg viewBox="0 0 260 210" aria-label="Lateral hemisphere arterial territories">
+                  <text x="130" y="18" text-anchor="middle" class="svg-label-sub">LATERAL VIEW</text>
+                  <!-- ACA parasagittal strip -->
+                  <path class="svg-node" data-select="terr-aca" d="M35,88 C52,40 120,28 190,38 L185,60 C125,52 72,62 55,96 Z" fill="#60a5fa" stroke="var(--bg-surface)" stroke-width="2"/>
+                  <!-- MCA Superior -->
+                  <path class="svg-node" data-select="terr-mca-sup" d="M55,96 C72,62 125,52 185,60 L165,112 L68,128 C44,120 35,108 35,88 Z" fill="#f87171" stroke="var(--bg-surface)" stroke-width="2"/>
+                  <!-- MCA Inferior -->
+                  <path class="svg-node" data-select="terr-mca-inf" d="M68,128 L165,112 L195,126 L186,162 C135,172 86,170 68,150 Z" fill="#fb7185" stroke="var(--bg-surface)" stroke-width="2"/>
+                  <!-- PCA occipital tip -->
+                  <path class="svg-node" data-select="terr-pca" d="M185,60 L190,38 C222,52 238,85 235,120 C230,145 212,158 186,162 L195,126 L165,112 Z" fill="#facc15" stroke="var(--bg-surface)" stroke-width="2"/>
+                  <!-- External Borderzone Overlays -->
+                  <path id="bzExtLat1" class="svg-node" data-select="bz-external" style="display:none" d="M50,92 C72,56 125,46 185,55" fill="none" stroke="var(--watershed)" stroke-width="9" stroke-dasharray="6 4" stroke-linecap="round"/>
+                  <path id="bzExtLat2" class="svg-node" data-select="bz-external" style="display:none" d="M180,62 L166,112 L190,152" fill="none" stroke="var(--watershed)" stroke-width="9" stroke-dasharray="6 4" stroke-linecap="round"/>
+                  <text x="120" y="47" text-anchor="middle" class="svg-label" style="fill:#0f172a">ACA</text>
+                  <text x="115" y="95" text-anchor="middle" class="svg-label" style="fill:#fff">MCA Sup</text>
+                  <text x="132" y="144" text-anchor="middle" class="svg-label" style="fill:#fff">MCA Inf</text>
+                  <text x="210" y="105" text-anchor="middle" class="svg-label" style="fill:#0f172a">PCA</text>
+                </svg>
+
+                <!-- Medial View -->
+                <svg viewBox="0 0 260 210" aria-label="Medial hemisphere arterial territories">
+                  <text x="130" y="18" text-anchor="middle" class="svg-label-sub">MEDIAL VIEW</text>
+                  <path class="svg-node" data-select="terr-aca" d="M35,115 C38,48 115,32 185,48 L168,118 C128,110 86,112 58,132 Z" fill="#60a5fa" stroke="var(--bg-surface)" stroke-width="2"/>
+                  <path class="svg-node" data-select="terr-pca" d="M185,48 C222,60 238,95 232,135 C220,162 182,172 130,165 L120,132 L168,118 Z" fill="#facc15" stroke="var(--bg-surface)" stroke-width="2"/>
+                  <!-- Internal Borderzone Icon Callout -->
+                  <g id="bzIntMarker" class="svg-node" data-select="bz-internal" style="display:none">
+                    <circle cx="96" cy="96" r="5" fill="var(--watershed)" stroke="#fff" stroke-width="1.5"/>
+                    <circle cx="114" cy="92" r="5" fill="var(--watershed)" stroke="#fff" stroke-width="1.5"/>
+                    <circle cx="132" cy="90" r="5" fill="var(--watershed)" stroke="#fff" stroke-width="1.5"/>
+                    <text x="115" y="79" text-anchor="middle" class="svg-label" style="fill:var(--watershed)">Rosary-bead</text>
+                  </g>
+                  <text x="108" y="88" text-anchor="middle" class="svg-label" style="fill:#0f172a">ACA</text>
+                  <text x="188" y="128" text-anchor="middle" class="svg-label" style="fill:#0f172a">PCA</text>
+                </svg>
+
+                <!-- Inferior / Base View -->
+                <svg viewBox="0 0 260 210" aria-label="Inferior base hemisphere arterial territories">
+                  <text x="130" y="18" text-anchor="middle" class="svg-label-sub">INFERIOR / BASE VIEW</text>
+                  <path class="svg-node" data-select="terr-aca" d="M100,32 C120,28 140,28 160,32 L152,102 L108,102 Z" fill="#60a5fa" stroke="var(--bg-surface)" stroke-width="2"/>
+                  <path class="svg-node" data-select="terr-mca-stem" d="M62,72 C75,45 92,35 100,32 L108,102 L68,125 Z" fill="#f87171" stroke="var(--bg-surface)" stroke-width="2"/>
+                  <path class="svg-node" data-select="terr-mca-stem" d="M198,72 C185,45 168,35 160,32 L152,102 L192,125 Z" fill="#f87171" stroke="var(--bg-surface)" stroke-width="2"/>
+                  <path class="svg-node" data-select="terr-pca" d="M68,125 L108,102 L152,102 L192,125 C188,175 158,194 130,194 C102,194 72,175 68,125 Z" fill="#facc15" stroke="var(--bg-surface)" stroke-width="2"/>
+                  <text x="130" y="72" text-anchor="middle" class="svg-label" style="fill:#0f172a">ACA</text>
+                  <text x="84" y="88" text-anchor="middle" class="svg-label" style="fill:#fff;font-size:10px">MCA</text>
+                  <text x="176" y="88" text-anchor="middle" class="svg-label" style="fill:#fff;font-size:10px">MCA</text>
+                  <text x="130" y="152" text-anchor="middle" class="svg-label" style="fill:#0f172a">PCA (Inf. Temp / Occ)</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub-panel: Deep Perforators & Internal Capsule Axial SVG -->
+          <div id="sub-perforators-svg" class="sub-panel">
+            <div class="svg-toolbar">
+              <div class="pill-group" id="perfButtons">
+                <button class="pill active" data-perf="heubner">Recurrent Artery of Heubner</button>
+                <button class="pill" data-perf="lenticulostriate">Lateral Lenticulostriates (M1)</button>
+                <button class="pill" data-perf="acha">Anterior Choroidal Artery</button>
+                <button class="pill" data-perf="percheron">Artery of Percheron</button>
+              </div>
+            </div>
+            <div class="svg-stage">
+              <svg viewBox="0 0 600 320" role="img" aria-label="Axial brain cross-section showing deep nuclei and internal capsule">
+                <!-- Brain outline -->
+                <ellipse cx="300" cy="160" rx="235" ry="140" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="2"/>
+                <line x1="300" y1="20" x2="300" y2="300" stroke="var(--border)" stroke-dasharray="4 4"/>
+                <!-- Caudate Head -->
+                <ellipse id="nuc-caudate-l" cx="258" cy="96" rx="20" ry="26" fill="var(--bg-surface-alt)" stroke="var(--border-strong)" stroke-width="1.5"/>
+                <ellipse id="nuc-caudate-r" cx="342" cy="96" rx="20" ry="26" fill="var(--bg-surface-alt)" stroke="var(--border-strong)" stroke-width="1.5"/>
+                <text x="258" y="99" text-anchor="middle" class="svg-label" style="font-size:9px">Caudate</text>
+                <!-- Internal Capsule (ALIC / Genu / PLIC) -->
+                <path id="nuc-alic" d="M238,118 L272,148 L262,158 L226,128 Z" fill="var(--bg-surface-alt)" stroke="var(--border-strong)" stroke-width="1.5"/>
+                <path id="nuc-plic" d="M272,148 L234,205 L220,196 L258,142 Z" fill="var(--bg-surface-alt)" stroke="var(--border-strong)" stroke-width="1.5"/>
+                <text x="242" y="138" text-anchor="middle" class="svg-label-sub" style="font-size:8px">ALIC</text>
+                <text x="242" y="182" text-anchor="middle" class="svg-label-sub" style="font-size:8px">PLIC</text>
+                <!-- Putamen & Globus Pallidus -->
+                <path id="nuc-putamen" d="M210,124 C178,136 172,188 202,208 L224,188 C206,174 210,148 228,134 Z" fill="var(--bg-surface-alt)" stroke="var(--border-strong)" stroke-width="1.5"/>
+                <text x="194" y="168" text-anchor="middle" class="svg-label" style="font-size:8.5px">Putamen</text>
+                <polygon id="nuc-gp" points="228,138 250,152 222,186 212,172" fill="var(--bg-surface-alt)" stroke="var(--border-strong)" stroke-width="1.5"/>
+                <text x="230" y="166" text-anchor="middle" class="svg-label-sub" style="font-size:8px">GP</text>
+                <!-- Bilateral Thalami -->
+                <ellipse id="nuc-thal-l" cx="268" cy="196" rx="26" ry="38" fill="var(--bg-surface-alt)" stroke="var(--border-strong)" stroke-width="1.5"/>
+                <ellipse id="nuc-thal-r" cx="332" cy="196" rx="26" ry="38" fill="var(--bg-surface-alt)" stroke="var(--border-strong)" stroke-width="1.5"/>
+                <text x="268" y="200" text-anchor="middle" class="svg-label" style="font-size:9px">Thalamus</text>
+                <text x="332" y="200" text-anchor="middle" class="svg-label" style="font-size:9px">Thalamus</text>
+                <!-- Right hemisphere mirror hints -->
+                <text x="415" y="162" text-anchor="middle" class="svg-label-sub">Select a perforator button above</text>
+                <text x="415" y="176" text-anchor="middle" class="svg-label-sub">to highlight exact supplied nuclei.</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Sub-panel: Syndromes Table -->
+          <div id="sub-terr-table" class="sub-panel">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Territory</th>
+                    <th>Supplied Structures</th>
+                    <th>Hallmark Clinical Syndrome</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="clickable-row" data-select="terr-aca">
+                    <td><strong>ACA</strong></td>
+                    <td>Medial frontal/parietal (paracentral lobule), anterior 4/5 corpus callosum, medial orbital cortex</td>
+                    <td>Contralateral <strong>leg &gt; arm</strong> weakness/sensory loss, abulia, urinary incontinence, alien hand.</td>
+                  </tr>
+                  <tr class="clickable-row" data-select="terr-mca-sup">
+                    <td><strong>MCA – Superior Div.</strong></td>
+                    <td>Lateral frontal lobe (face/arm motor/sensory, Broca's), anterior parietal</td>
+                    <td>Contralateral <strong>face &amp; arm &gt; leg</strong> weakness, Broca's (nonfluent) aphasia if dominant.</td>
+                  </tr>
+                  <tr class="clickable-row" data-select="terr-mca-inf">
+                    <td><strong>MCA – Inferior Div.</strong></td>
+                    <td>Superior/middle temporal (Wernicke's), inferior parietal, inferior optic radiations</td>
+                    <td>Wernicke's (fluent) aphasia (dominant), hemineglect (nondominant), quadrantanopia; <strong>no/minimal weakness</strong>.</td>
+                  </tr>
+                  <tr class="clickable-row" data-select="terr-mca-stem">
+                    <td><strong>MCA – Stem (M1)</strong></td>
+                    <td>Combined sup + inf divisions + basal ganglia/internal capsule</td>
+                    <td>Dense contralateral hemiplegia, hemianesthesia, homonymous hemianopia, forced gaze preference, global aphasia.</td>
+                  </tr>
+                  <tr class="clickable-row" data-select="terr-pca">
+                    <td><strong>PCA</strong></td>
+                    <td>Occipital visual cortex, inferior temporal, splenium, posteromedial thalamus</td>
+                    <td>Contralateral homonymous hemianopia (<strong>macular sparing</strong>); dominant splenium → <strong>alexia without agraphia</strong>.</td>
+                  </tr>
+                  <tr class="clickable-row" data-select="bz-external">
+                    <td><strong>External Borderzones</strong></td>
+                    <td>ACA–MCA parasagittal strip; MCA–PCA parieto-occipito-temporal junction</td>
+                    <td>Proximal arm/shoulder &gt; distal weakness (<strong>"man-in-a-barrel"</strong>); transcortical aphasias.</td>
+                  </tr>
+                  <tr class="clickable-row" data-select="bz-internal">
+                    <td><strong>Internal Borderzone</strong></td>
+                    <td>Centrum semiovale &amp; corona radiata (deep vs. superficial boundary)</td>
+                    <td><strong>"Rosary-bead"</strong> linear DWI infarcts; fluctuating hemodynamic limb weakness.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: VENOUS & CAVERNOUS ==================== -->
+      <section id="tab-venous" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <div class="sub-tabs" data-group="venous">
+              <button class="sub-tab-btn active" data-sub="sinuses-svg">Dural Sinuses (Sagittal)</button>
+              <button class="sub-tab-btn" data-sub="deep-pathway-svg">Deep Drainage Pathway</button>
+              <button class="sub-tab-btn" data-sub="cavernous-svg">Cavernous Sinus (Coronal)</button>
+              <button class="sub-tab-btn" data-sub="cvt-matrix">CVT Syndromes</button>
+            </div>
+            <div class="pill-group">
+              <button id="toggleVenousFlow" class="btn btn-sm active">▶ Venous Flow</button>
+              <button id="toggleLegacyNames" class="btn btn-sm">Legacy Names</button>
+            </div>
+          </div>
+
+          <!-- Sub-panel: Dural Sinuses Sagittal SVG -->
+          <div id="sub-sinuses-svg" class="sub-panel active">
+            <div class="svg-stage show-flow" id="sinusStage">
+              <div class="recall-banner">Recall Mode Active: Labels are hidden. Click any sinus or vein to identify it.</div>
+              <svg viewBox="0 0 680 390" role="img" aria-label="Dural venous sinuses sagittal view">
+                <!-- Skull / Dura outline -->
+                <path d="M120,250 C95,120 190,42 355,46 C505,50 580,140 555,255 L465,268 L350,280 L195,275 Z" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="2"/>
+                <!-- Falx & Tentorium dashed -->
+                <path d="M128,240 C165,140 280,118 470,220" fill="none" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="5 5"/>
+
+                <!-- Superior Sagittal Sinus -->
+                <g class="svg-node venous-node" data-select="sss">
+                  <path d="M122,228 C120,108 210,50 355,54 C480,58 548,132 544,230" fill="none" stroke="var(--venous)" stroke-width="13" stroke-linecap="round"/>
+                  <path class="flow-overlay" d="M122,228 C120,108 210,50 355,54 C480,58 548,132 544,230" fill="none" stroke="#fff" stroke-width="3"/>
+                  <text x="340" y="38" text-anchor="middle" class="svg-label" id="lbl-sss">Superior Sagittal Sinus (SSS)</text>
+                </g>
+
+                <!-- Inferior Sagittal Sinus -->
+                <g class="svg-node venous-node" data-select="iss">
+                  <path d="M210,162 C260,124 345,122 410,175" fill="none" stroke="var(--venous-accent)" stroke-width="6" stroke-linecap="round"/>
+                  <text x="310" y="128" text-anchor="middle" class="svg-label">ISS</text>
+                </g>
+
+                <!-- Straight Sinus -->
+                <g class="svg-node venous-node" data-select="straight-sinus">
+                  <line x1="410" y1="175" x2="538" y2="230" stroke="var(--venous)" stroke-width="9" stroke-linecap="round"/>
+                  <line class="flow-overlay" x1="410" y1="175" x2="538" y2="230" stroke="#fff" stroke-width="2.5"/>
+                  <text x="455" y="185" text-anchor="middle" class="svg-label">Straight Sinus</text>
+                </g>
+
+                <!-- Confluence / Torcular -->
+                <g class="svg-node venous-node" data-select="torcular">
+                  <circle cx="542" cy="230" r="12" fill="var(--venous-accent)" stroke="#fff" stroke-width="2"/>
+                  <text x="562" y="226" text-anchor="start" class="svg-label" id="lbl-torcular">Confluence (Torcular)</text>
+                </g>
+
+                <!-- Transverse & Sigmoid -->
+                <g class="svg-node venous-node" data-select="transverse-sinus">
+                  <path d="M542,230 L435,252 C415,258 415,286 410,308" fill="none" stroke="var(--venous)" stroke-width="11" stroke-linecap="round"/>
+                  <path class="flow-overlay" d="M542,230 L435,252 C415,258 415,286 410,308" fill="none" stroke="#fff" stroke-width="2.5"/>
+                  <text x="490" y="268" text-anchor="middle" class="svg-label" id="lbl-transverse">Transverse Sinus</text>
+                </g>
+
+                <!-- Internal Jugular Vein -->
+                <g class="svg-node venous-node" data-select="ijv">
+                  <line x1="410" y1="308" x2="405" y2="365" stroke="var(--venous)" stroke-width="12" stroke-linecap="round"/>
+                  <text x="424" y="346" text-anchor="start" class="svg-label">Internal Jugular Vein (IJV)</text>
+                </g>
+
+                <!-- Cavernous Sinus & Petrosal -->
+                <g class="svg-node venous-node" data-select="cavernous-sinus">
+                  <ellipse cx="268" cy="245" rx="22" ry="14" fill="var(--venous-accent)" stroke="#fff" stroke-width="1.8"/>
+                  <line x1="290" y1="245" x2="425" y2="252" stroke="var(--venous-accent)" stroke-width="4"/>
+                  <text x="268" y="274" text-anchor="middle" class="svg-label">Cavernous Sinus</text>
+                </g>
+
+                <!-- Vein of Trolard -->
+                <g class="svg-node venous-node" data-select="trolard">
+                  <path d="M295,62 C292,120 278,162 248,200" fill="none" stroke="#38bdf8" stroke-width="5.5" stroke-linecap="round"/>
+                  <text x="264" y="102" text-anchor="end" class="svg-label">Trolard</text>
+                </g>
+
+                <!-- Vein of Labbe -->
+                <g class="svg-node venous-node" data-select="labbe">
+                  <path d="M248,200 C335,205 395,212 455,248" fill="none" stroke="#06b6d4" stroke-width="5.5" stroke-linecap="round"/>
+                  <text x="355" y="232" text-anchor="middle" class="svg-label">Vein of Labbé (~80%)</text>
+                </g>
+              </svg>
+            </div>
+            <div class="ins-callout pitfall" style="margin-top:12px">
+              <strong>Variant Warning:</strong> Right transverse sinus is dominant in ~58–68%. Unilateral hypoplasia/aplasia occurs in ~20–39%. Always inspect the <strong>bony transverse/sigmoid groove on CT</strong> before diagnosing venous sinus thrombosis.
+            </div>
+          </div>
+
+          <!-- Sub-panel: Deep Drainage Pathway Flowchart -->
+          <div id="sub-deep-pathway-svg" class="sub-panel">
+            <p class="card-subtitle" style="margin-bottom:10px">Click any node in the flowchart to inspect it and highlight its upstream tributaries &amp; downstream outflow.</p>
+            <div class="svg-stage">
+              <svg viewBox="0 0 680 260" role="img" aria-label="Deep venous drainage pathway flowchart">
+                <defs>
+                  <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--venous)"/>
+                  </marker>
+                </defs>
+                <!-- Edges -->
+                <g stroke="var(--venous)" stroke-width="2.5" fill="none" marker-end="url(#arrowBlue)">
+                  <line x1="150" y1="68" x2="210" y2="95"/>
+                  <line x1="150" y1="168" x2="210" y2="145"/>
+                  <line x1="340" y1="120" x2="390" y2="120"/>
+                  <line x1="510" y1="120" x2="555" y2="120"/>
+                  <line x1="450" y1="200" x2="450" y2="152"/>
+                </g>
+                <!-- Nodes -->
+                <g class="svg-node venous-node" data-select="deep-veins">
+                  <rect x="20" y="40" width="130" height="52" rx="10" fill="var(--venous-soft)" stroke="var(--venous)" stroke-width="2"/>
+                  <text x="85" y="63" text-anchor="middle" class="svg-label">Thalamostriate +</text>
+                  <text x="85" y="79" text-anchor="middle" class="svg-label">Ant. Septal v.</text>
+                </g>
+                <g class="svg-node venous-node" data-select="rosenthal">
+                  <rect x="20" y="142" width="130" height="52" rx="10" fill="var(--venous-soft)" stroke="var(--venous)" stroke-width="2"/>
+                  <text x="85" y="165" text-anchor="middle" class="svg-label">Basal Veins of</text>
+                  <text x="85" y="181" text-anchor="middle" class="svg-label">Rosenthal</text>
+                </g>
+                <g class="svg-node venous-node" data-select="deep-veins">
+                  <rect x="210" y="92" width="130" height="56" rx="10" fill="var(--venous)" stroke="#fff" stroke-width="1.5"/>
+                  <text x="275" y="116" text-anchor="middle" class="svg-label" style="fill:#fff">Internal Cerebral</text>
+                  <text x="275" y="132" text-anchor="middle" class="svg-label" style="fill:#fff">Veins (Paired)</text>
+                </g>
+                <g class="svg-node venous-node" data-select="galen">
+                  <rect x="390" y="92" width="120" height="56" rx="10" fill="var(--venous-accent)" stroke="#fff" stroke-width="1.5"/>
+                  <text x="450" y="116" text-anchor="middle" class="svg-label" style="fill:#fff">Great Vein of</text>
+                  <text x="450" y="132" text-anchor="middle" class="svg-label" style="fill:#fff">Galen</text>
+                </g>
+                <g class="svg-node venous-node" data-select="iss">
+                  <rect x="390" y="200" width="120" height="44" rx="10" fill="var(--venous-soft)" stroke="var(--venous)" stroke-width="1.8"/>
+                  <text x="450" y="226" text-anchor="middle" class="svg-label">Inf. Sagittal Sinus</text>
+                </g>
+                <g class="svg-node venous-node" data-select="straight-sinus">
+                  <rect x="555" y="92" width="108" height="56" rx="10" fill="var(--venous)" stroke="#fff" stroke-width="1.5"/>
+                  <text x="609" y="116" text-anchor="middle" class="svg-label" style="fill:#fff">Straight Sinus</text>
+                  <text x="609" y="132" text-anchor="middle" class="svg-label" style="fill:#fff;font-size:9px">→ Torcular → IJV</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Sub-panel: Cavernous Sinus Coronal Cross-Section -->
+          <div id="sub-cavernous-svg" class="sub-panel">
+            <div class="svg-toolbar">
+              <button id="simCavernousBtn" class="btn btn-sm btn-arterial">⚠ Simulate Compression / Thrombosis</button>
+              <span class="card-subtitle">CN VI lies inside the lumen (most vulnerable early); CN V3 exits <em>outside</em> via foramen ovale.</span>
+            </div>
+            <div class="svg-stage">
+              <svg viewBox="0 0 640 320" role="img" aria-label="Cavernous sinus coronal cross-section">
+                <!-- Pituitary / Sella center -->
+                <rect x="255" y="85" width="130" height="100" rx="22" fill="var(--bg-surface-alt)" stroke="var(--border-strong)" stroke-width="2"/>
+                <text x="320" y="140" text-anchor="middle" class="svg-label">Pituitary / Sella</text>
+                <!-- Sphenoid Sinus -->
+                <rect x="235" y="198" width="170" height="72" rx="14" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="1.8" stroke-dasharray="5 3"/>
+                <text x="320" y="238" text-anchor="middle" class="svg-label-sub">Sphenoid Sinus</text>
+
+                <!-- Left Cavernous Sinus -->
+                <g id="cavLeft">
+                  <path d="M250,92 L120,108 L108,205 L245,192 Z" fill="var(--venous-soft)" stroke="var(--venous)" stroke-width="2.5"/>
+                  <!-- Inside lumen: ICA + CN VI -->
+                  <circle class="svg-node" data-select="ica" cx="204" cy="146" r="18" fill="var(--arterial)" stroke="#fff" stroke-width="2"/>
+                  <text x="204" y="150" text-anchor="middle" style="fill:#fff;font-size:10px;font-weight:800;pointer-events:none">C4 ICA</text>
+                  <circle id="cn6Dot" class="svg-node" data-select="cn6" cx="164" cy="158" r="11" fill="var(--violet)" stroke="#fff" stroke-width="2"/>
+                  <text x="164" y="162" text-anchor="middle" style="fill:#fff;font-size:9px;font-weight:800;pointer-events:none">VI</text>
+                  <!-- Lateral wall: III, IV, V1, V2 -->
+                  <g class="svg-node" data-select="cn-wall">
+                    <circle cx="122" cy="120" r="9" fill="#0d9488" stroke="#fff" stroke-width="1.5"/>
+                    <text x="122" y="123" text-anchor="middle" style="fill:#fff;font-size:8px;font-weight:700;pointer-events:none">III</text>
+                    <circle cx="120" cy="142" r="9" fill="#0d9488" stroke="#fff" stroke-width="1.5"/>
+                    <text x="120" y="145" text-anchor="middle" style="fill:#fff;font-size:8px;font-weight:700;pointer-events:none">IV</text>
+                    <circle cx="118" cy="166" r="9" fill="#0d9488" stroke="#fff" stroke-width="1.5"/>
+                    <text x="118" y="169" text-anchor="middle" style="fill:#fff;font-size:8px;font-weight:700;pointer-events:none">V1</text>
+                    <circle cx="116" cy="188" r="9" fill="#0d9488" stroke="#fff" stroke-width="1.5"/>
+                    <text x="116" y="191" text-anchor="middle" style="fill:#fff;font-size:8px;font-weight:700;pointer-events:none">V2</text>
+                  </g>
+                </g>
+
+                <!-- Outside sinus: CN V3 -->
+                <g class="svg-node" data-select="cn-v3">
+                  <circle cx="145" cy="242" r="12" fill="var(--bg-surface-alt)" stroke="var(--text-muted)" stroke-width="2" stroke-dasharray="3 2"/>
+                  <text x="145" y="246" text-anchor="middle" class="svg-label" style="font-size:9px">V3</text>
+                  <text x="145" y="270" text-anchor="middle" class="svg-label-sub">Foramen Ovale (outside!)</text>
+                </g>
+
+                <!-- Tributary/Drainage Summary Right Side -->
+                <text x="415" y="120" class="svg-label">Receives:</text>
+                <text x="415" y="138" class="svg-label-sub">• Sup./Inf. ophthalmic veins</text>
+                <text x="415" y="154" class="svg-label-sub">• Sphenoparietal sinus</text>
+                <text x="415" y="170" class="svg-label-sub">• Superficial MCA (Sylvian) vein</text>
+                <text x="415" y="200" class="svg-label">Drains via:</text>
+                <text x="415" y="218" class="svg-label-sub">• Sup. petrosal → Transv.–Sigmoid</text>
+                <text x="415" y="234" class="svg-label-sub">• Inf. petrosal → Jugular bulb / IJV</text>
+              </svg>
+            </div>
+            <div id="simAlertBox" class="ins-callout pitfall" style="display:none;margin-top:10px">
+              <strong>Simulated Cavernous Sinus Thrombosis:</strong> CN VI (abducens) pulses red first because it sits free within the venous lumen adjacent to C4 ICA → early horizontal diplopia, followed by lateral wall CN III/IV/V1/V2 palsies, proptosis, and chemosis. <strong>CN V3 is spared!</strong>
+            </div>
+          </div>
+
+          <!-- Sub-panel: CVT Syndromes Matrix -->
+          <div id="sub-cvt-matrix" class="sub-panel">
+            <div class="grid-2">
+              <div class="mini-card venous" data-select="sss">
+                <span class="badge badge-venous">Superior Sagittal Sinus</span>
+                <h4>Bilateral Parasagittal Infarcts</h4>
+                <p>Severe headache, papilledema/raised ICP, focal/generalized seizures, lower-extremity predominant or bilateral weakness.</p>
+              </div>
+              <div class="mini-card venous" data-select="transverse-sinus">
+                <span class="badge badge-venous">Transverse / Sigmoid (± Labbé)</span>
+                <h4>Temporal / Occipital Hemorrhage</h4>
+                <p>Headache, mastoiditis association, Wernicke-like aphasia (dominant side), seizures, quadrantanopia.</p>
+              </div>
+              <div class="mini-card venous" data-select="deep-veins">
+                <span class="badge badge-deep">Deep Venous System</span>
+                <h4>Bilateral Thalamic Edema / Hemorrhage</h4>
+                <p>Acute encephalopathy, hypersomnolence/coma, vertical gaze deficits, akinetic mutism (ICVs, Vein of Galen, Straight Sinus).</p>
+              </div>
+              <div class="mini-card venous" data-select="cavernous-sinus">
+                <span class="badge badge-violet">Cavernous Sinus</span>
+                <h4>Painful Ophthalmoplegia</h4>
+                <p>Early CN VI palsy, then III/IV, proptosis, chemosis, V1/V2 sensory loss; often linked to mid-face/sinus infection.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 5: LOCALIZATION QUIZ ==================== -->
+      <section id="tab-quiz" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Board-Style Neurovascular Localization Quiz</h2>
+              <p class="card-subtitle">10 high-yield vignettes spanning arterial territories, perforators, brainstem, and venous thrombosis.</p>
+            </div>
+            <div class="stats-bar">
+              <span class="badge badge-violet" id="quizScore">Score: 0 / 0</span>
+              <span class="badge badge-deep" id="quizStreak">Streak: 0</span>
+              <button id="restartQuizBtn" class="btn btn-sm">Restart Quiz</button>
+            </div>
+          </div>
+          <div class="pill-group" id="quizCatFilters" style="margin-bottom:14px">
+            <button class="pill active" data-qcat="all">All (10)</button>
+            <button class="pill" data-qcat="arterial">Arterial</button>
+            <button class="pill" data-qcat="perforator">Perforator &amp; Brainstem</button>
+            <button class="pill" data-qcat="venous">Venous</button>
+          </div>
+          <div id="quizBody"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ============================================================
+         PERSISTENT INSPECTOR PANEL
+    ============================================================ -->
+    <aside class="inspector" id="inspector" aria-label="Structure details inspector">
+      <div id="inspectorContent">
+        <div class="inspector-empty">
+          <strong>Interactive Inspector</strong><br><br>
+          Click any artery, vein, sinus, territory, cranial nerve, or table row to view segments, key branches, supplied/drained structures, clinical syndromes, and imaging pearls.
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ============================================================
+       APPLICATION DATA & LOGIC
+  ============================================================ -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------- KNOWLEDGE BASE ---------- */
+      const DB = {
+        cow: {
+          name: 'Circle of Willis',
+          tag: 'Arterial Collateral Hub',
+          tagClass: 'badge-arterial',
+          segments: 'AComA · A1 (bilat) · ICA C7 · PComA (bilat) · P1 (bilat)',
+          branches: 'Connects anterior (ICA, ~80% CBF) and posterior (vertebrobasilar, ~20% CBF) circulations at the skull base.',
+          supplied: 'Provides critical collateral redundancy during proximal large-vessel stenosis or occlusion.',
+          syndrome: 'Complete Circle of Willis is present in a minority of individuals; hypoplastic A1 or fetal-origin PCA alters collateral capacity.',
+          imaging: 'Evaluate on MRA (TOF) or CTA. Always trace anterior and posterior communicating arteries.',
+          pearl: 'Leptomeningeal (pial) anastomoses serve as secondary cortical collaterals when Circle of Willis fails.'
+        },
+        ica: {
+          name: 'Internal Carotid Artery (ICA)',
+          tag: 'Arterial · Anterior',
+          tagClass: 'badge-arterial',
+          segments: 'C1 Cervical · C2 Petrous · C3 Lacerum · C4 Cavernous · C5 Clinoid · C6 Ophthalmic · C7 Communicating (Bouthillier)',
+          branches: 'C4: Meningohypophyseal & inferolateral trunks · C6: Ophthalmic, superior hypophyseal · C7: PComA, AChA, ACA+MCA.',
+          supplied: 'Supplies ~80% of cerebral blood flow (anterior circulation) plus ipsilateral eye via ophthalmic artery.',
+          syndrome: 'Amaurosis fugax + contralateral face/arm/leg hemiparesis and cortical signs.',
+          imaging: 'C4 segment runs inside the cavernous sinus lumen alongside CN VI.',
+          pearl: 'Use Bouthillier numbering (C1–C7) for aneurysm localization.'
+        },
+        aca: {
+          name: 'Anterior Cerebral Artery (ACA)',
+          tag: 'Arterial · Anterior',
+          tagClass: 'badge-arterial',
+          segments: 'A1 Precommunicating · A2 Infracallosal · A3 Precallosal · A4 Supracallosal · A5 Postcallosal',
+          branches: 'A1: Medial lenticulostriates · A1–A2/A2: Recurrent artery of Heubner, orbitofrontal, frontopolar · A3: Callosomarginal · A4–A5: Pericallosal.',
+          supplied: 'Medial frontal/parietal cortex (paracentral lobule), anterior 4/5 corpus callosum, medial orbital cortex.',
+          syndrome: 'Contralateral leg > arm weakness & sensory loss, abulia, urinary incontinence, alien hand.',
+          imaging: 'AComA is the most common site for intracranial saccular aneurysms.',
+          pearl: 'Isolated leg weakness localizes strongly to the medial parasagittal paracentral lobule.'
+        },
+        acoma: {
+          name: 'Anterior Communicating Artery (AComA)',
+          tag: 'Arterial · Collateral',
+          tagClass: 'badge-arterial',
+          segments: 'Connects bilateral A1–A2 junctions',
+          branches: 'Small hypothalamic/chiasmal perforators; frequent origin of Recurrent Artery of Heubner (~43–76%).',
+          supplied: 'Bridges left and right ACA circulations across the midline.',
+          syndrome: 'Ruptured aneurysm causes subarachnoid hemorrhage (SAH) with bilateral frontal or callosal deficits.',
+          imaging: 'High-resolution CTA/DSA is essential to define aneurysm neck and bilateral A1 dominance.',
+          pearl: 'A hypoplastic A1 segment predisposes to ipsilateral AComA aneurysm formation.'
+        },
+        mca: {
+          name: 'Middle Cerebral Artery (MCA)',
+          tag: 'Arterial · Anterior',
+          tagClass: 'badge-arterial',
+          segments: 'M1 Sphenoidal · M2 Insular · M3 Opercular · M4 Cortical',
+          branches: 'M1: Lateral lenticulostriates, anterior temporal · M2: Superior & inferior divisions.',
+          supplied: 'Most of the lateral cerebral convexity, basal ganglia, and internal capsule.',
+          syndrome: 'M1 stem: dense contralateral hemiplegia, hemianesthesia, homonymous hemianopia, forced gaze preference, global aphasia (dominant).',
+          imaging: 'Hyperdense MCA sign on non-contrast CT indicates acute M1 thrombus.',
+          pearl: 'Inferior division stroke causes fluent Wernicke aphasia with minimal or NO limb weakness.'
+        },
+        pcoma: {
+          name: 'Posterior Communicating Artery (PComA)',
+          tag: 'Arterial · Collateral',
+          tagClass: 'badge-arterial',
+          segments: 'Connects C7 ICA to P1–P2 PCA junction',
+          branches: 'Anterior thalamoperforators (tuberothalamic).',
+          supplied: 'Bridges anterior and posterior circulations.',
+          syndrome: 'Expanding PComA aneurysm classically compresses CN III → "blown" dilated pupil + down-and-out eye.',
+          imaging: 'Fetal PCA variant: dominant PComA directly supplies PCA with hypoplastic/absent P1.',
+          pearl: 'Always check CN III pupil-involving palsy urgently for a PComA aneurysm.'
+        },
+        acha: {
+          name: 'Anterior Choroidal Artery (AChA)',
+          tag: 'Deep Perforator · C7 ICA',
+          tagClass: 'badge-deep',
+          segments: 'Arises from C7 (communicating) ICA just distal to PComA',
+          branches: 'Cisternal and plexal segments.',
+          supplied: 'Posterior limb of internal capsule (PLIC), optic tract, lateral geniculate body, internal globus pallidus, uncus/amygdala/anterior hippocampus.',
+          syndrome: 'Contralateral hemiparesis, hemisensory loss, and homonymous hemianopia (or quadruple sectoranopia).',
+          imaging: 'Small DWI lesion in PLIC without cortical signs.',
+          pearl: 'Classic triad: hemiparesis + hemisensory loss + homonymous hemianopia.'
+        },
+        pca: {
+          name: 'Posterior Cerebral Artery (PCA)',
+          tag: 'Arterial · Posterior',
+          tagClass: 'badge-arterial',
+          segments: 'P1 Precommunicating · P2 Ambient · P3 Quadrigeminal · P4 Cortical',
+          branches: 'P1: Posterior thalamoperforators (± Percheron) · P2: Thalamogeniculate, post. choroidal · P4: Calcarine, parieto-occipital.',
+          supplied: 'Occipital visual cortex, inferior temporal lobe, splenium of corpus callosum, posteromedial thalamus.',
+          syndrome: 'Homonymous hemianopia with macular sparing; dominant splenium lesion → alexia without agraphia.',
+          imaging: 'Bilateral occipital infarcts cause cortical blindness (Anton syndrome).',
+          pearl: 'Macular sparing occurs due to dual occipital pole supply from MCA collaterals.'
+        },
+        vertebral: {
+          name: 'Vertebral Artery (VA)',
+          tag: 'Arterial · Posterior',
+          tagClass: 'badge-arterial',
+          segments: 'V1 Extraosseous · V2 Foraminal · V3 Extraspinal (atlantal) · V4 Intradural',
+          branches: 'V4: PICA, anterior spinal artery, medullary perforators.',
+          supplied: 'Medulla, inferior cerebellum, upper cervical spinal cord.',
+          syndrome: 'V4 dissection or occlusion frequently produces Wallenberg (lateral medullary) syndrome.',
+          imaging: 'Evaluate neck CTA/MRA in young patients with posterior circulation stroke.',
+          pearl: 'Paired V4 segments fuse at the pontomedullary junction to form the basilar artery.'
+        },
+        basilar: {
+          name: 'Basilar Artery (BA)',
+          tag: 'Arterial · Posterior',
+          tagClass: 'badge-arterial',
+          segments: 'Proximal · Mid · Distal',
+          branches: 'Pontine perforators (paramedian, short/long circumferential), AICA, SCA, terminal bifurcation into PCAs.',
+          supplied: 'Pons, cerebellum, midbrain, posterior cerebrum.',
+          syndrome: 'Mid-basilar occlusion: "locked-in" syndrome (quadriplegia, preserved vertical gaze/blinking, intact consciousness).',
+          imaging: 'Hyperdense basilar sign on CT can mimic normal calcification; confirm on CTA.',
+          pearl: 'Top-of-the-basilar syndrome causes somnolence, vertical gaze palsy, and visual hallucinations.'
+        },
+        pica: {
+          name: 'PICA (Wallenberg Syndrome)',
+          tag: 'Posterior Fossa · V4',
+          tagClass: 'badge-arterial',
+          segments: 'Largest branch of V4 vertebral artery',
+          branches: 'Medullary perforators, tonsillar/hemispheric cerebellar branches.',
+          supplied: 'Lateral medulla, inferior cerebellar vermis and hemisphere.',
+          syndrome: 'Wallenberg: ipsilateral Horner\'s, facial pain/temp loss, ataxia, dysphagia/hoarseness; contralateral body pain/temp loss. NO limb weakness.',
+          imaging: 'DWI restriction in dorsolateral medulla.',
+          pearl: 'Dysphagia and hoarseness (nucleus ambiguus) distinguish PICA from AICA.'
+        },
+        aica: {
+          name: 'AICA (Lateral Pontine Syndrome)',
+          tag: 'Posterior Fossa · Basilar',
+          tagClass: 'badge-arterial',
+          segments: 'Arises from proximal basilar artery',
+          branches: 'Usually gives off labyrinthine (internal auditory) artery.',
+          supplied: 'Lateral inferior pons, CN VII/VIII root entry, inner ear.',
+          syndrome: 'Ipsilateral facial weakness (CN VII), hearing loss/vertigo (CN VIII), Horner\'s, crossed pain/temp loss.',
+          imaging: 'Evaluate internal auditory canal and lateral pons on MRI.',
+          pearl: 'Remember: "Facial droop &amp; Deafness = AICA."'
+        },
+        sca: {
+          name: 'SCA (Superior Cerebellar Artery)',
+          tag: 'Posterior Fossa · Basilar',
+          tagClass: 'badge-arterial',
+          segments: 'Arises just proximal to basilar bifurcation',
+          branches: 'Vermian and hemispheric branches.',
+          supplied: 'Superior cerebellum, dentate nucleus, dorsolateral pons/midbrain.',
+          syndrome: 'Ipsilateral ataxia, intention tremor, Horner\'s, contralateral pain/temp loss.',
+          imaging: 'Superior cerebellar infarct can swell and compress the 4th ventricle.',
+          pearl: 'Prominent dysmetria and intention tremor point to dentate nucleus involvement.'
+        },
+        asa: {
+          name: 'Anterior Spinal Artery (ASA)',
+          tag: 'Posterior Fossa · V4',
+          tagClass: 'badge-arterial',
+          segments: 'Formed by paired branches from V4 vertebral arteries',
+          branches: 'Sulcal/central perforators.',
+          supplied: 'Medial medulla (pyramids, medial lemniscus, CN XII) & anterior 2/3 of spinal cord.',
+          syndrome: 'Dejerine (medial medullary): contralateral limb weakness, loss of vibration/proprioception, ipsilateral tongue deviation.',
+          imaging: 'Classic "owl-eye" sign on axial spinal cord MRI.',
+          pearl: 'Medial medulla = tongue &amp; pyramid; lateral medulla = Wallenberg.'
+        },
+        heubner: {
+          name: 'Recurrent Artery of Heubner',
+          tag: 'Deep Perforator · ACA',
+          tagClass: 'badge-deep',
+          segments: 'Most commonly A1–A2/AComA junction (~43–76%) or proximal A2 (~16–48%)',
+          branches: 'Recurrent medial striate perforators.',
+          supplied: 'Head of the caudate, anterior limb of internal capsule (ALIC), anterior lentiform nucleus.',
+          syndrome: 'Contralateral face and arm weakness (sparing leg) with mild abulia/behavioral change.',
+          imaging: 'Tiny medial caudate head infarct near frontal horn.',
+          pearl: 'Think of Heubner as the "medial lenticulostriate" of the ACA.'
+        },
+        lenticulostriate: {
+          name: 'Lateral Lenticulostriate Arteries',
+          tag: 'Deep Perforator · M1 MCA',
+          tagClass: 'badge-deep',
+          segments: 'Arise perpendicularly from M1 segment of MCA',
+          branches: 'Multiple parallel striate perforators.',
+          supplied: 'Putamen, lateral globus pallidus, body of caudate, genu/upper PLIC.',
+          syndrome: 'Classic site for hypertensive deep hemorrhage and pure motor lacunar stroke.',
+          imaging: 'Basal ganglia hemorrhage on CT or small deep lacune on DWI.',
+          pearl: 'Most frequent vessel family affected by chronic hypertensive lipohyalinosis.'
+        },
+        percheron: {
+          name: 'Artery of Percheron',
+          tag: 'Rare Variant · P1 PCA',
+          tagClass: 'badge-violet',
+          segments: 'Single common trunk from one P1 segment',
+          branches: 'Supplies bilateral paramedian thalami (± rostral midbrain).',
+          supplied: 'Bilateral paramedian thalami and occasionally rostral midbrain.',
+          syndrome: 'Acute coma/somnolence, vertical gaze palsy, and memory impairment.',
+          imaging: 'Symmetric bilateral paramedian thalamic DWI restriction. Differential: deep cerebral venous thrombosis!',
+          pearl: 'Always check MRV to rule out deep venous thrombosis when you see bilateral thalamic lesions.'
+        },
+        'terr-aca': { name: 'ACA Cortical Territory', tag: 'Territory · Anterior', tagClass: 'badge-arterial', segments: 'A2–A5', branches: 'Callosomarginal, pericallosal', supplied: 'Medial frontal/parietal cortex (paracentral lobule), ant. corpus callosum.', syndrome: 'Contralateral leg > arm weakness, abulia, urinary incontinence.', imaging: 'Parasagittal anterior DWI restriction.', pearl: 'Look for alien hand syndrome with anterior callosal involvement.' },
+        'terr-mca-sup': { name: 'MCA Superior Division', tag: 'Territory · Anterior', tagClass: 'badge-arterial', segments: 'M2 Superior', branches: 'Precentral, central, anterior parietal', supplied: 'Lateral frontal lobe (face/arm motor/sensory, Broca\'s).', syndrome: 'Face & arm > leg weakness; Broca\'s (nonfluent) aphasia if dominant.', imaging: 'Anterior-superior lateral convexity lesion.', pearl: 'Patient understands commands but has effortful, telegraphic speech.' },
+        'terr-mca-inf': { name: 'MCA Inferior Division', tag: 'Territory · Anterior', tagClass: 'badge-arterial', segments: 'M2 Inferior', branches: 'Angular, posterior parietal, temporal', supplied: 'Superior/middle temporal (Wernicke\'s), inferior parietal, optic radiations.', syndrome: 'Wernicke\'s fluent aphasia (dominant), hemineglect (nondominant), superior quadrantanopia; NO/minimal weakness.', imaging: 'Posterior lateral temporal/parietal lesion.', pearl: 'Often mistaken for delirium/psychosis because limb strength is normal!' },
+        'terr-mca-stem': { name: 'MCA Stem (M1)', tag: 'Territory · Anterior', tagClass: 'badge-arterial', segments: 'M1', branches: 'Superior + Inferior divisions + Lateral lenticulostriates', supplied: 'Entire lateral convexity + deep basal ganglia/capsule.', syndrome: 'Dense contralateral hemiplegia, hemianesthesia, hemianopia, forced gaze preference, global aphasia.', imaging: 'ASPECTS score evaluates early ischemic changes in M1 territory.', pearl: 'Eyes look TOWARD the side of the cerebral lesion.' },
+        'terr-pca': { name: 'PCA Cortical Territory', tag: 'Territory · Posterior', tagClass: 'badge-arterial', segments: 'P2–P4', branches: 'Calcarine, parieto-occipital', supplied: 'Occipital visual cortex, inferior temporal lobe, splenium.', syndrome: 'Homonymous hemianopia (macular sparing); dominant splenium → alexia without agraphia.', imaging: 'Medial occipital lobe DWI restriction.', pearl: 'Patient can write a sentence but cannot read what they just wrote.' },
+        'bz-external': { name: 'External Borderzones', tag: 'Watershed · Amber', tagClass: 'badge-watershed', segments: 'ACA–MCA & MCA–PCA junctions', branches: 'Distal-most pial arterioles', supplied: 'Parasagittal strip (ACA–MCA); parieto-occipito-temporal junction (MCA–PCA).', syndrome: 'Proximal arm/shoulder > distal weakness ("man-in-a-barrel"); transcortical aphasias.', imaging: 'Cortical wedge strips along territorial boundaries.', pearl: 'Triggered by systemic hypotension or severe carotid stenosis.' },
+        'bz-internal': { name: 'Internal Borderzone', tag: 'Watershed · Amber', tagClass: 'badge-watershed', segments: 'Deep vs. superficial boundary', branches: 'Medullary vs. lenticulostriate', supplied: 'Centrum semiovale and corona radiata.', syndrome: 'Fluctuating hemodynamic limb weakness.', imaging: 'Classic "rosary-bead" linear DWI infarcts.', pearl: 'High association with severe proximal ICA stenosis.' },
+        sss: { name: 'Superior Sagittal Sinus (SSS)', tag: 'Venous · Dural Sinus', tagClass: 'badge-venous', segments: 'Runs along upper attached margin of falx cerebri', branches: 'Receives superior cerebral (bridging) veins & Vein of Trolard.', supplied: 'Drains superolateral and medial convexities to torcular (typically favoring right transverse sinus).', syndrome: 'CVT: bilateral/alternating parasagittal hemorrhagic infarcts, headache, papilledema, seizures.', imaging: 'Empty delta sign on contrast CT/MRV.', pearl: 'Bridging veins crossing the subdural space shear → subdural hematoma.' },
+        iss: { name: 'Inferior Sagittal Sinus (ISS)', tag: 'Venous · Dural Sinus', tagClass: 'badge-venous', segments: 'Free inferior margin of falx cerebri', branches: 'Joins Great Vein of Galen to form Straight Sinus.', supplied: 'Drains medial cerebral cortex and corpus callosum.', syndrome: 'Rare isolated thrombosis; usually part of deep venous CVT.', imaging: 'Best seen on contrast-enhanced sagittal MRV.', pearl: 'ISS + Vein of Galen = Straight Sinus.' },
+        'straight-sinus': { name: 'Straight Sinus', tag: 'Venous · Dural Sinus', tagClass: 'badge-venous', segments: 'Falx–tentorium junction', branches: 'Formed by Vein of Galen + ISS.', supplied: 'Primary outflow of the deep venous system.', syndrome: 'Thrombosis → bilateral thalamic/basal ganglia edema or hemorrhage.', imaging: 'Hyperdense straight sinus on non-contrast CT (cord sign).', pearl: 'Typically drains preferentially toward the left transverse sinus.' },
+        torcular: { name: 'Confluence of Sinuses (Torcular Herophili)', tag: 'Venous · Hub', tagClass: 'badge-venous', segments: 'Internal occipital protuberance', branches: 'Junction of SSS, straight sinus, occipital sinus, and transverse sinuses.', supplied: 'Major venous convergence hub.', syndrome: 'Rare thrombosis causes severe intracranial hypertension.', imaging: 'Frequent normal anatomical asymmetry.', pearl: 'Legacy name: Torcular Herophili.' },
+        'transverse-sinus': { name: 'Transverse / Sigmoid Sinus', tag: 'Venous · Dural Sinus', tagClass: 'badge-venous', segments: 'Lateral tentorial margin → sigmoid groove → jugular bulb', branches: 'Receives Vein of Labbé (~80%) and superior petrosal sinus.', supplied: 'Posterior temporal/occipital lobes and cerebellum.', syndrome: 'CVT: ipsilateral temporal/occipital hemorrhagic infarct, mastoiditis association, Wernicke-like aphasia.', imaging: 'Right dominant ~58–68%; unilateral hypoplasia/aplasia ~20–39%. Check bony groove on CT!', pearl: 'Small left transverse sinus with a small bony groove = normal hypoplasia, NOT CVT.' },
+        ijv: { name: 'Internal Jugular Vein (IJV)', tag: 'Venous · Outflow', tagClass: 'badge-venous', segments: 'Exits jugular foramen', branches: 'Receives sigmoid sinus and inferior petrosal sinus.', supplied: 'Primary extracranial venous outflow of the brain.', syndrome: 'Compression or thrombosis raises intracranial pressure.', imaging: 'Follow smoothly below skull base on CTV/MRV.', pearl: 'Right IJV is typically larger than the left.' },
+        trolard: { name: 'Vein of Trolard', tag: 'Venous · Superficial', tagClass: 'badge-venous', segments: 'Superior anastomotic vein', branches: 'Connects superficial MCA (Sylvian) vein upward to SSS.', supplied: 'Superficial cortical collateral.', syndrome: 'Injury during surgery causes venous infarction.', imaging: 'Often reciprocal in size with Vein of Labbé.', pearl: 'Trolard goes to the TOP (Superior Sagittal Sinus).' },
+        labbe: { name: 'Vein of Labbé', tag: 'Venous · Superficial', tagClass: 'badge-venous', segments: 'Inferior anastomotic vein (~80% into transverse sinus)', branches: 'Connects superficial MCA (Sylvian) vein downward to transverse sinus.', supplied: 'Lateral temporal lobe.', syndrome: 'Occlusion → temporal lobe hemorrhagic venous infarct, aphasia (dominant).', imaging: 'Check closely on CTV/MRV when temporal hemorrhage is present.', pearl: 'Labbé goes LOW (Lateral / Transverse Sinus).' },
+        'deep-veins': { name: 'Deep Venous System (ICVs)', tag: 'Venous · Deep', tagClass: 'badge-deep', segments: 'Thalamostriate + Anterior Septal v. → Venous angle → Paired ICVs', branches: 'Converge with basal veins of Rosenthal into Vein of Galen.', supplied: 'Basal ganglia, thalami, periventricular white matter.', syndrome: 'Thrombosis → bilateral thalamic edema/hemorrhage, acute encephalopathy, coma.', imaging: 'Mimics Artery of Percheron! Always verify MRV.', pearl: 'Bilateral thalamic lesion + subacute headache/seizures = think deep CVT.' },
+        rosenthal: { name: 'Basal Veins of Rosenthal', tag: 'Venous · Deep', tagClass: 'badge-deep', segments: 'Deep MCA + Anterior Cerebral v. sweep around midbrain', branches: 'Drains into Great Vein of Galen.', supplied: 'Medial temporal lobe, midbrain, deep structures.', syndrome: 'Involved in deep venous thrombosis syndromes.', imaging: 'Courses along ambient cistern.', pearl: 'Part of the deep venous outflow into Vein of Galen.' },
+        galen: { name: 'Great Cerebral Vein of Galen', tag: 'Venous · Deep', tagClass: 'badge-deep', segments: 'Unpaired midline vein behind splenium', branches: 'Paired ICVs + Basal veins of Rosenthal → joins ISS → Straight Sinus.', supplied: 'Central deep brain venous outflow.', syndrome: 'Vein of Galen malformation in neonates causes high-output cardiac failure.', imaging: 'Look in quadrigeminal cistern on sagittal MRI.', pearl: 'Key convergence node for deep cerebral veins.' },
+        'cavernous-sinus': { name: 'Cavernous Sinus', tag: 'Venous · Skull Base', tagClass: 'badge-venous', segments: 'Paired, flanking sella turcica / pituitary', branches: 'Receives: sup./inf. ophthalmic v., sphenoparietal sinus, superficial MCA v. Drains: sup./inf. petrosal sinuses.', supplied: 'Orbit, anterior/middle skull base.', syndrome: 'Painful ophthalmoplegia (CN VI earliest), proptosis, chemosis, V1/V2 sensory loss.', imaging: 'Loss of normal lateral wall concavity on coronal MRI.', pearl: 'Remember mid-face/sinus infection spread via valveless ophthalmic veins.' },
+        cn6: { name: 'CN VI (Abducens Nerve)', tag: 'Cranial Nerve · Inside Lumen', tagClass: 'badge-violet', segments: 'Runs FREE inside cavernous sinus lumen medial to lateral wall', branches: 'Innervates lateral rectus muscle.', supplied: 'Horizontal eye abduction.', syndrome: 'Earliest cranial nerve palsy in cavernous sinus compression/thrombosis.', imaging: 'Adjacent to C4 internal carotid artery.', pearl: 'Because CN VI is not protected in the lateral dural wall, it fails FIRST.' },
+        'cn-wall': { name: 'Lateral Wall CNs (III, IV, V1, V2)', tag: 'Cranial Nerves · Dural Wall', tagClass: 'badge-deep', segments: 'Superior → Inferior: CN III → CN IV → CN V1 → CN V2', branches: 'Embedded within the lateral dural wall of the cavernous sinus.', supplied: 'Extraocular muscles (III, IV) & upper/mid-face sensation (V1, V2).', syndrome: 'Ophthalmoplegia with facial numbness in V1/V2 distribution.', imaging: 'Protected relative to CN VI inside lumen.', pearl: 'V3 is NOT inside the cavernous sinus.' },
+        'cn-v3': { name: 'CN V3 (Mandibular Nerve)', tag: 'Cranial Nerve · Outside Sinus', tagClass: 'badge-watershed', segments: 'Exits skull via Foramen Ovale', branches: 'Sensory to lower jaw & motor to mastication.', supplied: 'Mandibular region.', syndrome: 'SPARED in pure cavernous sinus syndrome!', imaging: 'Located inferior/lateral to cavernous sinus.', pearl: 'Classic board trap: jaw numbness does NOT localize to the cavernous sinus.' }
+      };
+
+      /* ---------- QUIZ DATA (10 QUESTIONS) ---------- */
+      const QUIZ = [
+        { cat:'arterial', q:'A 68-year-old man develops acute contralateral leg weakness (greater than arm), urinary incontinence, and profound abulia. Which artery is most likely occluded?', opts:['MCA superior division','Anterior cerebral artery (ACA)','MCA inferior division','Posterior cerebral artery (PCA)'], ans:1, exp:'ACA supplies the medial frontal/parietal paracentral lobule (leg > arm) and medial frontal cortex (abulia, urinary incontinence).', targetTab:'territories', targetId:'terr-aca' },
+        { cat:'arterial', q:'A patient presents with fluent, nonsensical speech (Wernicke\'s aphasia) and impaired comprehension, with NO limb weakness. Which vessel is most likely affected?', opts:['Dominant MCA superior division','Dominant MCA stem (M1)','Dominant MCA inferior division','ACA A2 segment'], ans:2, exp:'Dominant MCA inferior division supplies Wernicke\'s area (superior/middle temporal) while sparing the primary motor cortex.', targetTab:'territories', targetId:'terr-mca-inf' },
+        { cat:'arterial', q:'A 72-year-old woman can write a complete sentence accurately but is completely unable to read it back, accompanied by right homonymous hemianopia with macular sparing. Where is the lesion?', opts:['Dominant PCA (occipital + splenium)','Non-dominant PCA','MCA–PCA borderzone','Left internal capsule'], ans:0, exp:'Dominant PCA infarction involving the left occipital cortex and splenium of the corpus callosum causes alexia without agraphia.', targetTab:'territories', targetId:'terr-pca' },
+        { cat:'arterial', q:'After prolonged intraoperative hypotension, a patient has bilateral proximal arm and shoulder weakness ("man-in-a-barrel") with preserved hand grip and lower extremity strength. Which pattern fits?', opts:['Internal borderzone ("rosary-bead")','External ACA–MCA borderzone','Bilateral AICA strokes','Superior sagittal sinus CVT'], ans:1, exp:'External ACA–MCA parasagittal borderzone hypoperfusion produces proximal arm/shoulder > distal weakness ("man-in-a-barrel").', targetTab:'territories', targetId:'bz-external' },
+        { cat:'perforator', q:'Which high-yield perforator arises most commonly at the A1–A2/AComA junction (~43–76%) and supplies the caudate head and anterior limb of the internal capsule?', opts:['Anterior choroidal artery','Recurrent artery of Heubner','Lateral lenticulostriate arteries','Artery of Percheron'], ans:1, exp:'Recurrent artery of Heubner supplies the caudate head, ALIC, and anterior lentiform nucleus.', targetTab:'territories', targetId:'heubner' },
+        { cat:'perforator', q:'A patient presents with acute somnolence, vertical gaze palsy, and bilateral paramedian thalamic DWI restriction. What rare arterial variant matches this—and what venous entity must you rule out?', opts:['Heubner / SSS thrombosis','Percheron / Deep venous thrombosis','AChA / Labbé thrombosis','PICA / Transverse sinus thrombosis'], ans:1, exp:'Artery of Percheron (rare single P1 variant) supplies bilateral paramedian thalami. Always check MRV to exclude deep cerebral venous thrombosis.', targetTab:'territories', targetId:'percheron' },
+        { cat:'perforator', q:'A patient with vertigo, ipsilateral Horner\'s syndrome, and crossed pain/temp loss ALSO has ipsilateral facial droop (CN VII) and acute sensorineural hearing loss (CN VIII). Which artery is occluded?', opts:['PICA','AICA','SCA','ASA'], ans:1, exp:'AICA supplies the lateral inferior pons and typically gives off the labyrinthine (internal auditory) artery, distinguishing it from Wallenberg (PICA).', targetTab:'arterial', targetId:'aica' },
+        { cat:'venous', q:'A postpartum woman presents with severe headache, seizures, and non-contrast CT showing bilateral parasagittal frontal-parietal hemorrhagic infarcts. Most likely occluded structure?', opts:['Superior sagittal sinus (SSS)','Straight sinus','Left transverse sinus','Cavernous sinus'], ans:0, exp:'SSS thrombosis produces bilateral/alternating parasagittal hemorrhagic infarcts with prominent vasogenic edema and seizures.', targetTab:'venous', targetId:'sss' },
+        { cat:'venous', q:'A patient with severe sinusitis develops painful ophthalmoplegia. Which cranial nerve is most vulnerable EARLY, and which trigeminal division is typically SPARED?', opts:['CN III affected first; V1 spared','CN VI affected first; V3 spared','CN IV affected first; V2 spared','CN V1 affected first; VI spared'], ans:1, exp:'CN VI runs free inside the cavernous sinus lumen and fails earliest. CN V3 exits via foramen ovale outside the sinus and is spared.', targetTab:'venous', targetId:'cn6' },
+        { cat:'venous', q:'On MRV, a healthy patient has a very small left transverse sinus with no headache or parenchymal lesion. What is the single best next step to avoid misdiagnosing CVT?', opts:['Start lifelong anticoagulation','Check bony transverse/sigmoid groove on CT','Order immediate DSA','Treat as Artery of Percheron'], ans:1, exp:'Unilateral hypoplasia/aplasia occurs in ~20–39% (right dominant ~58–68%). A small bony groove on CT confirms benign hypoplasia.', targetTab:'venous', targetId:'transverse-sinus' }
+      ];
+
+      /* ---------- HELPERS ---------- */
+      const $ = (sel, ctx = document) => ctx.querySelector(sel);
+      const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+
+      /* ---------- THEME TOGGLE ---------- */
+      const themeToggle = $('#themeToggle');
+      themeToggle.addEventListener('click', () => {
+        const html = document.documentElement;
+        const isDark = html.getAttribute('data-theme') === 'dark';
+        html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+        $('#themeIcon').textContent = isDark ? '☾' : '☀';
+        $('#themeText').textContent = isDark ? 'Dark' : 'Light';
+      });
+
+      /* ---------- RECALL / HIDE LABELS ---------- */
+      const recallToggle = $('#recallToggle');
+      recallToggle.addEventListener('click', () => {
+        recallToggle.classList.toggle('active');
+        document.body.classList.toggle('recall-mode');
+      });
+
+      /* ---------- TAB NAVIGATION ---------- */
+      function switchTab(tabId) {
+        $$('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+        $$('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabId));
+      }
+      $$('.tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+
+      /* ---------- SUB-TABS ---------- */
+      $$('.sub-tabs').forEach(group => {
+        const btns = $$('.sub-tab-btn', group);
+        const card = group.closest('.card');
+        btns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            btns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            $$('.sub-panel', card).forEach(p => p.classList.remove('active'));
+            const target = $('#sub-' + btn.dataset.sub);
+            if (target) target.classList.add('active');
+          });
+        });
+      });
+
+      /* ---------- INSPECTOR PANEL ---------- */
+      const inspector = $('#inspector');
+      const inspectorContent = $('#inspectorContent');
+
+      function openInspector(id) {
+        const item = DB[id];
+        if (!item) return;
+        inspectorContent.innerHTML = `
+          <div class="inspector-header">
+            <div>
+              <span class="badge ${item.tagClass}">${item.tag}</span>
+              <h3 class="inspector-title">${item.name}</h3>
+            </div>
+            <button class="inspector-close" id="closeInspector" aria-label="Close">×</button>
+          </div>
+          <div class="ins-section"><div class="ins-label">Segments / Pathway</div><p class="ins-text">${item.segments}</p></div>
+          <div class="ins-section"><div class="ins-label">Key Branches / Tributaries</div><p class="ins-text">${item.branches}</p></div>
+          <div class="ins-section"><div class="ins-label">Supplied / Drained Structures</div><p class="ins-text">${item.supplied}</p></div>
+          <div class="ins-section"><div class="ins-label">Classic Clinical Syndrome</div><p class="ins-text">${item.syndrome}</p></div>
+          <div class="ins-callout pitfall"><strong>Imaging Note / Pitfall:</strong> ${item.imaging}</div>
+          <div class="ins-callout"><strong>High-Yield Pearl:</strong> ${item.pearl}</div>
+        `;
+        inspector.classList.add('mobile-open');
+        const closeBtn = $('#closeInspector');
+        if (closeBtn) closeBtn.addEventListener('click', () => inspector.classList.remove('mobile-open'));
+      }
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') inspector.classList.remove('mobile-open');
+      });
+
+      /* Global click delegation for data-select */
+      document.addEventListener('click', e => {
+        const target = e.target.closest('[data-select]');
+        if (!target) return;
+        const jumpTab = target.getAttribute('data-jump-tab');
+        if (jumpTab) switchTab(jumpTab);
+        $$('.is-selected').forEach(el => el.classList.remove('is-selected'));
+        if (target.classList.contains('svg-node')) target.classList.add('is-selected');
+        openInspector(target.dataset.select);
+      });
+
+      /* ---------- COMPARE TABLE FILTERS ---------- */
+      $$('#compareFilterGroup .pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          $$('#compareFilterGroup .pill').forEach(p => p.classList.remove('active'));
+          pill.classList.add('active');
+          const f = pill.dataset.filter;
+          $$('#compareTable tbody tr').forEach(row => {
+            row.style.display = (f === 'all' || row.dataset.cat === f) ? '' : 'none';
+          });
+        });
+      });
+
+      /* ---------- GLOBAL INSTANT SEARCH ---------- */
+      const searchInput = $('#globalSearch');
+      const searchResults = $('#searchResults');
+      searchInput.addEventListener('input', () => {
+        const q = searchInput.value.trim().toLowerCase();
+        if (!q) { searchResults.classList.remove('open'); return; }
+        const matches = Object.entries(DB).filter(([_, v]) =>
+          (v.name + ' ' + v.segments + ' ' + v.branches + ' ' + v.syndrome + ' ' + v.pearl).toLowerCase().includes(q)
+        ).slice(0, 8);
+        if (!matches.length) {
+          searchResults.innerHTML = '<div class="search-item"><span class="search-item-meta">No matching structures found.</span></div>';
+        } else {
+          searchResults.innerHTML = matches.map(([id, v]) => `
+            <div class="search-item" data-search-id="${id}">
+              <span><strong>${v.name}</strong><div class="search-item-meta">${v.tag}</div></span>
+              <span class="badge ${v.tagClass}">Jump</span>
+            </div>
+          `).join('');
+        }
+        searchResults.classList.add('open');
+      });
+      searchResults.addEventListener('click', e => {
+        const item = e.target.closest('[data-search-id]');
+        if (!item) return;
+        openInspector(item.dataset.searchId);
+        searchResults.classList.remove('open');
+        searchInput.value = '';
+      });
+      document.addEventListener('click', e => {
+        if (!e.target.closest('.search-wrap')) searchResults.classList.remove('open');
+      });
+
+      /* ---------- FLOW TOGGLES ---------- */
+      $('#toggleArterialFlow').addEventListener('click', function () {
+        this.classList.toggle('active');
+        $('#cowStage').classList.toggle('show-flow');
+      });
+      $('#toggleVenousFlow').addEventListener('click', function () {
+        this.classList.toggle('active');
+        $('#sinusStage').classList.toggle('show-flow');
+      });
+      let legacyOn = false;
+      $('#toggleLegacyNames').addEventListener('click', function () {
+        legacyOn = !legacyOn;
+        this.classList.toggle('active', legacyOn);
+        $('#lbl-sss').textContent = legacyOn ? 'Sup. Longit. Sinus' : 'Superior Sagittal Sinus (SSS)';
+        $('#lbl-transverse').textContent = legacyOn ? 'Lateral Sinus' : 'Transverse Sinus';
+        $('#lbl-torcular').textContent = legacyOn ? 'Torcular Herophili' : 'Confluence (Torcular)';
+      });
+
+      /* ---------- BORDERZONE OVERLAYS ---------- */
+      $('#toggleExtBZ').addEventListener('click', function () {
+        this.classList.toggle('active');
+        const show = this.classList.contains('active') ? 'inline' : 'none';
+        $('#bzExtLat1').style.display = show;
+        $('#bzExtLat2').style.display = show;
+      });
+      $('#toggleIntBZ').addEventListener('click', function () {
+        this.classList.toggle('active');
+        $('#bzIntMarker').style.display = this.classList.contains('active') ? 'inline' : 'none';
+      });
+
+      /* ---------- PERFORATOR HIGHLIGHTER ---------- */
+      const perfMap = {
+        heubner: ['nuc-caudate-l', 'nuc-alic'],
+        lenticulostriate: ['nuc-putamen', 'nuc-gp', 'nuc-caudate-l'],
+        acha: ['nuc-plic', 'nuc-gp'],
+        percheron: ['nuc-thal-l', 'nuc-thal-r']
+      };
+      function highlightPerforator(key) {
+        const all = ['nuc-caudate-l', 'nuc-caudate-r', 'nuc-alic', 'nuc-plic', 'nuc-putamen', 'nuc-gp', 'nuc-thal-l', 'nuc-thal-r'];
+        all.forEach(id => {
+          const el = $('#' + id);
+          if (el) el.setAttribute('fill', 'var(--bg-surface-alt)');
+        });
+        (perfMap[key] || []).forEach(id => {
+          const el = $('#' + id);
+          if (el) el.setAttribute('fill', key === 'percheron' ? 'var(--violet-soft)' : 'var(--deep-soft)');
+        });
+        openInspector(key);
+      }
+      $$('#perfButtons .pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          $$('#perfButtons .pill').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          highlightPerforator(btn.dataset.perf);
+        });
+      });
+
+      /* ---------- CAVERNOUS SINUS SIMULATION ---------- */
+      $('#simCavernousBtn').addEventListener('click', function () {
+        this.classList.toggle('active');
+        const active = this.classList.contains('active');
+        $('#cn6Dot').classList.toggle('sim-alert', active);
+        $('#cn6Dot').setAttribute('fill', active ? '#dc2626' : 'var(--violet)');
+        $('#simAlertBox').style.display = active ? 'block' : 'none';
+        if (active) openInspector('cn6');
+      });
+
+      /* ---------- LOCALIZATION QUIZ ENGINE ---------- */
+      let qFilter = 'all', qIdx = 0, score = 0, answered = 0, streak = 0;
+      const getFilteredQuiz = () => qFilter === 'all' ? QUIZ : QUIZ.filter(x => x.cat === qFilter);
+
+      function renderQuiz() {
+        const list = getFilteredQuiz();
+        $('#quizScore').textContent = `Score: ${score} / ${answered}`;
+        $('#quizStreak').textContent = `Streak: ${streak}`;
+        if (qIdx >= list.length) {
+          $('#quizBody').innerHTML = `<div class="ins-callout"><strong>Quiz Complete!</strong> You scored ${score} out of ${answered}. Click "Restart Quiz" to try again.</div>`;
+          return;
+        }
+        const item = list[qIdx];
+        $('#quizBody').innerHTML = `
+          <div style="font-size:12px;color:var(--text-muted);margin-bottom:6px">Question ${qIdx + 1} of ${list.length} · <span class="badge badge-mono badge-violet">${item.cat}</span></div>
+          <p style="font-size:14.5px;font-weight:600;margin:0 0 12px">${item.q}</p>
+          <div id="quizOpts">
+            ${item.opts.map((opt, i) => `<button class="quiz-option" data-opt="${i}"><strong>${String.fromCharCode(65 + i)}.</strong> <span>${opt}</span></button>`).join('')}
+          </div>
+          <div id="quizFeedbackWrap"></div>
+        `;
+        $$('.quiz-option').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const pick = Number(btn.dataset.opt);
+            const ok = pick === item.ans;
+            answered++;
+            if (ok) { score++; streak++; } else { streak = 0; }
+            $$('.quiz-option').forEach((b, i) => {
+              b.disabled = true;
+              if (i === item.ans) b.classList.add('correct');
+              else if (i === pick) b.classList.add('incorrect');
+            });
+            $('#quizScore').textContent = `Score: ${score} / ${answered}`;
+            $('#quizStreak').textContent = `Streak: ${streak}`;
+            $('#quizFeedbackWrap').innerHTML = `
+              <div class="quiz-feedback">
+                <strong>${ok ? 'Correct!' : 'Incorrect.'}</strong> ${item.exp}
+                <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+                  <button class="btn btn-sm active" id="viewInAtlasBtn">View in Atlas</button>
+                  <button class="btn btn-sm" id="nextQBtn">Next Question →</button>
+                </div>
+              </div>
+            `;
+            $('#viewInAtlasBtn').addEventListener('click', () => {
+              switchTab(item.targetTab);
+              openInspector(item.targetId);
+            });
+            $('#nextQBtn').addEventListener('click', () => { qIdx++; renderQuiz(); });
+          });
+        });
+      }
+      $$('#quizCatFilters .pill').forEach(p => {
+        p.addEventListener('click', () => {
+          $$('#quizCatFilters .pill').forEach(x => x.classList.remove('active'));
+          p.classList.add('active');
+          qFilter = p.dataset.qcat; qIdx = 0; score = 0; answered = 0; streak = 0;
+          renderQuiz();
+        });
+      });
+      $('#restartQuizBtn').addEventListener('click', () => { qIdx = 0; score = 0; answered = 0; streak = 0; renderQuiz(); });
+
+      /* Initialize default view */
+      highlightPerforator('heubner');
+      renderQuiz();
+      openInspector('cow');
+    })();
+  </script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    }
+  </script>
+</body>
+</html>
