@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#141b2d" />
-  <meta name="description" content="Offline cerebral arterial &amp; venous board-exam guide" />
+  <meta name="description" content="Offline cerebral arterial, venous &amp; ventricular board-exam guide" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
@@ -12,7 +12,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="NV Atlas" />
-  <title>NeuroVascular Atlas — Cerebral Arterial &amp; Venous Guide</title>
+  <title>NeuroVascular Atlas — Cerebral Arterial, Venous &amp; Ventricular Guide</title>
   <style>
     /* ============================================================
        DESIGN TOKENS & THEMING
@@ -41,6 +41,9 @@
       --deep-soft: #ccfbf1;
       --violet: #7c3aed;
       --violet-soft: #ede9fe;
+      --csf: #0891b2;
+      --csf-ink: #0e7490;
+      --csf-soft: #cffafe;
 
       --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
       --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.08);
@@ -68,6 +71,8 @@
       --watershed-soft: rgba(217, 119, 6, 0.2);
       --deep-soft: rgba(13, 148, 136, 0.2);
       --violet-soft: rgba(124, 58, 237, 0.22);
+      --csf-ink: #22d3ee;
+      --csf-soft: rgba(8, 145, 178, 0.28);
 
       --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
       --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
@@ -267,6 +272,7 @@
     }
     .tab-btn[data-tab="venous"].active { border-bottom-color: var(--venous); }
     .tab-btn[data-tab="territories"].active { border-bottom-color: var(--watershed); }
+    .tab-btn[data-tab="ventricles"].active { border-bottom-color: var(--csf); }
     .tab-btn[data-tab="quiz"].active { border-bottom-color: var(--violet); }
 
     /* ============================================================
@@ -338,6 +344,7 @@
     .badge-venous { background: var(--venous-soft); color: var(--venous); }
     .badge-watershed { background: var(--watershed-soft); color: var(--watershed); }
     .badge-deep { background: var(--deep-soft); color: var(--deep); }
+    .badge-csf { background: var(--csf-soft); color: var(--csf-ink); }
     .badge-violet { background: var(--violet-soft); color: var(--violet); }
 
     .pill-group {
@@ -690,6 +697,33 @@
     }
 
     /* ============================================================
+       VENTRICLES & CSF
+    ============================================================ */
+    .btn-csf.active { background: var(--csf); color: #fff; border-color: var(--csf); }
+    .mini-card.csf:hover { border-color: var(--csf); }
+    .svg-node.csf-node:hover { filter: drop-shadow(0 0 6px rgba(8, 145, 178, 0.6)); }
+    #csfGran circle { fill: var(--csf); stroke: #fff; stroke-width: 1.2; }
+    .ch-line { fill: none; stroke: var(--csf); stroke-width: var(--w); stroke-linecap: round; transition: stroke .25s, stroke-width .25s; }
+    .ch-shape { fill: var(--csf); stroke: var(--csf); stroke-width: 1; stroke-linejoin: round; transition: fill .25s, stroke .25s, stroke-width .25s; }
+    .dilated .ch-line { stroke: var(--watershed); stroke-width: calc(var(--w) + 9px); }
+    .dilated .ch-shape { fill: var(--watershed); stroke: var(--watershed); stroke-width: 9; }
+    @media (max-width: 600px) {
+      #csfStage { overflow-x: auto; padding: 6px; }
+      #csfStage svg { min-width: 480px; }
+      #csfStage .svg-label { font-size: 12.5px; }
+    }
+    .show-flow .flow-overlay.is-blocked { display: none; }
+    .legend-row { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; font-size: 12px; color: var(--text-secondary); }
+    .legend-row span { display: inline-flex; align-items: center; gap: 6px; }
+    .legend-row i { width: 10px; height: 10px; border-radius: 3px; }
+    .csf-steps { list-style: none; counter-reset: s; margin: 0 0 12px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
+    .csf-steps li { counter-increment: s; position: relative; padding: 10px 12px 10px 40px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--csf-soft); cursor: pointer; font-size: 13px; }
+    .csf-steps li::before { content: counter(s); position: absolute; left: 12px; top: 10px; font-weight: 800; color: var(--csf-ink); }
+    .csf-steps li.venous { background: var(--venous-soft); }
+    .csf-steps li:hover { border-color: var(--csf); }
+    .csf-steps span { display: block; font-size: 12px; color: var(--text-secondary); }
+
+    /* ============================================================
        QUIZ STYLES
     ============================================================ */
     .quiz-option {
@@ -750,13 +784,13 @@
         <div class="brand-icon">NV</div>
         <div>
           <h1>NeuroVascular Atlas</h1>
-          <div class="brand-sub">Cerebral Arterial &amp; Venous Board-Exam Guide</div>
+          <div class="brand-sub">Cerebral Arterial, Venous &amp; Ventricular Board-Exam Guide</div>
         </div>
       </div>
 
       <div class="search-wrap">
         <span class="search-icon">⌕</span>
-        <input id="globalSearch" class="search-input" type="text" placeholder="Search artery, vein, segment, CN VI, Heubner, Wallenberg..." autocomplete="off" />
+        <input id="globalSearch" class="search-input" type="text" placeholder="Search artery, vein, segment, CN VI, Heubner, hydrocephalus..." autocomplete="off" />
         <div id="searchResults" class="search-results"></div>
       </div>
 
@@ -775,7 +809,8 @@
       <button class="tab-btn" data-tab="arterial">2. Arterial System</button>
       <button class="tab-btn" data-tab="territories">3. Territories &amp; Perforators</button>
       <button class="tab-btn" data-tab="venous">4. Venous &amp; Cavernous</button>
-      <button class="tab-btn" data-tab="quiz">5. Localization Quiz</button>
+      <button class="tab-btn" data-tab="ventricles">5. Ventricles &amp; CSF</button>
+      <button class="tab-btn" data-tab="quiz">6. Localization Quiz</button>
     </nav>
   </header>
 
@@ -853,6 +888,11 @@
                   <td>Circle of Willis, leptomeningeal (pial) anastomoses, ECA–ICA anastomoses.</td>
                   <td>Anastomotic veins of Trolard and Labbé, cavernous sinus, intercavernous sinuses.</td>
                 </tr>
+                <tr data-cat="flow">
+                  <td><strong>Role in CSF Circulation</strong></td>
+                  <td>Choroidal arteries (AChA, posterior choroidal, PICA, AICA) feed the choroid plexus, which makes CSF.</td>
+                  <td>Dural sinuses, mainly the SSS, receive CSF through arachnoid granulations; high sinus pressure raises ICP.</td>
+                </tr>
                 <tr data-cat="pathology">
                   <td><strong>Typical Infarct Pattern</strong></td>
                   <td>Wedge-shaped or lacunar; early cytotoxic edema; respects arterial territories.</td>
@@ -884,6 +924,9 @@
             <button class="jump-chip" data-jump-tab="venous" data-select="cavernous-sinus"><span class="dot" style="background:var(--venous)"></span>Cavernous Sinus</button>
             <button class="jump-chip" data-jump-tab="venous" data-select="labbe"><span class="dot" style="background:var(--venous-accent)"></span>Vein of Labbé</button>
             <button class="jump-chip" data-jump-tab="venous" data-select="deep-veins"><span class="dot" style="background:var(--deep)"></span>Deep Venous System</button>
+            <button class="jump-chip" data-jump-tab="ventricles" data-jump-sub="vent-anatomy" data-select="aqueduct"><span class="dot" style="background:var(--csf)"></span>Cerebral Aqueduct</button>
+            <button class="jump-chip" data-jump-tab="ventricles" data-jump-sub="vent-pathology" data-select="hydro-obstructive"><span class="dot" style="background:var(--csf)"></span>Hydrocephalus</button>
+            <button class="jump-chip" data-jump-tab="ventricles" data-jump-sub="vent-pathology" data-select="nph"><span class="dot" style="background:var(--csf)"></span>NPH</button>
           </div>
         </div>
       </section>
@@ -1515,13 +1558,281 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 5: LOCALIZATION QUIZ ==================== -->
+      <!-- ==================== TAB 5: VENTRICLES & CSF ==================== -->
+      <section id="tab-ventricles" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <div class="sub-tabs" data-group="ventricles">
+              <button class="sub-tab-btn active" data-sub="vent-anatomy">Ventricular Anatomy</button>
+              <button class="sub-tab-btn" data-sub="vent-drainage">Drainage Pathway</button>
+              <button class="sub-tab-btn" data-sub="vent-physiology">CSF Physiology</button>
+              <button class="sub-tab-btn" data-sub="vent-pathology">Pathologies</button>
+            </div>
+            <button id="toggleCsfFlow" class="btn btn-sm btn-csf active">▶ CSF Flow</button>
+          </div>
+
+          <!-- Sub-panel: Anatomy SVG + obstruction simulator -->
+          <div id="sub-vent-anatomy" class="sub-panel active">
+            <div class="svg-toolbar">
+              <div>
+                <strong style="font-size:13px">Simulate a block at:</strong>
+                <div class="pill-group" id="csfBlockGroup" style="margin-top:6px">
+                  <button class="pill active" data-block="none">No block</button>
+                  <button class="pill" data-block="monro">Foramina of Monro</button>
+                  <button class="pill" data-block="aqueduct">Aqueduct</button>
+                  <button class="pill" data-block="outlets">4th ventricle outlets</button>
+                  <button class="pill" data-block="granulations">Arachnoid granulations</button>
+                </div>
+              </div>
+            </div>
+            <div class="svg-stage show-flow" id="csfStage">
+              <div class="recall-banner">Recall Mode Active: Labels are hidden. Click any chamber or foramen to identify it.</div>
+              <svg viewBox="84 0 560 430" role="img" aria-label="Ventricular system, lateral view, anterior to the left">
+                <!-- Subarachnoid space + brain -->
+                <g class="svg-node csf-node" data-select="sas">
+                  <path d="M100,240 C80,110 190,44 335,44 C500,44 600,130 585,240 C578,310 520,350 448,354 L440,418 L386,418 L376,332 C340,302 300,292 250,292 C170,292 108,290 100,240 Z" fill="var(--bg-surface)" stroke="var(--csf-soft)" stroke-width="14" stroke-linejoin="round"/>
+                  <path d="M100,240 C80,110 190,44 335,44 C500,44 600,130 585,240 C578,310 520,350 448,354 L440,418 L386,418 L376,332 C340,302 300,292 250,292 C170,292 108,290 100,240 Z" fill="none" stroke="var(--csf)" stroke-width="1" stroke-opacity=".6"/>
+                </g>
+                <ellipse cx="505" cy="288" rx="50" ry="36" fill="var(--bg-surface-alt)" stroke="var(--border-strong)" stroke-width="1.2"/>
+                <text x="512" y="292" text-anchor="middle" class="svg-label-sub">Cerebellum</text>
+
+                <!-- Superior sagittal sinus + granulations -->
+                <g class="svg-node venous-node" data-select="sss">
+                  <path d="M112,135 C155,58 240,27 335,27 C490,27 606,105 604,222" fill="none" stroke="var(--venous)" stroke-width="9" stroke-linecap="round"/>
+                  <text x="580" y="98" class="svg-label">SSS</text>
+                </g>
+                <g class="svg-node csf-node" id="csfGran" data-select="granulations">
+                  <path d="M262,38 L470,60" stroke="transparent" stroke-width="22"/>
+                  <circle cx="270" cy="37" r="6"/><circle cx="305" cy="34" r="6"/><circle cx="340" cy="33" r="6"/><circle cx="375" cy="35" r="6"/><circle cx="410" cy="39" r="6"/><circle cx="445" cy="47" r="6"/>
+                  <text x="340" y="15" text-anchor="middle" class="svg-label">Arachnoid granulations</text>
+                </g>
+
+                <!-- Lateral ventricle (temporal horn passes lateral to the midline chambers) -->
+                <g class="svg-node csf-node csf-chamber" data-chamber="lat" data-select="lat-ventricle">
+                  <path class="ch-line" style="--w:17px" d="M448,190 C455,240 395,268 312,264"/>
+                  <path class="ch-line" style="--w:17px" d="M446,182 C475,190 498,196 522,210"/>
+                  <path class="ch-line" style="--w:26px" d="M178,182 C192,134 265,120 340,124 C400,128 440,150 448,190"/>
+                </g>
+                <text x="150" y="150" text-anchor="middle" class="svg-label">Frontal</text>
+                <text x="150" y="163" text-anchor="middle" class="svg-label">horn</text>
+                <text x="330" y="102" text-anchor="middle" class="svg-label">Lateral ventricle (body)</text>
+                <text x="470" y="160" class="svg-label">Atrium</text>
+                <text x="514" y="232" text-anchor="middle" class="svg-label">Occipital horn</text>
+                <text x="290" y="284" text-anchor="end" class="svg-label">Temporal horn</text>
+
+                <!-- Third ventricle -->
+                <g class="svg-node csf-node csf-chamber" data-chamber="third" data-select="third-ventricle">
+                  <path class="ch-shape" d="M268,190 C295,174 350,174 374,192 L366,206 C340,212 306,218 290,236 L276,220 Z"/>
+                  <circle cx="325" cy="194" r="7" fill="var(--bg-surface)" stroke="var(--csf)" stroke-width="1"/>
+                </g>
+                <text x="258" y="214" text-anchor="end" class="svg-label">3rd ventricle</text>
+
+                <!-- Aqueduct + fourth -->
+                <g class="svg-node csf-node" data-select="aqueduct">
+                  <path d="M368,199 C386,212 394,230 402,254" fill="none" stroke="transparent" stroke-width="22"/>
+                  <path d="M368,199 C386,212 394,230 402,254" fill="none" stroke="var(--csf)" stroke-width="6"/>
+                </g>
+                <text x="372" y="238" text-anchor="end" class="svg-label">Aqueduct</text>
+                <g class="svg-node csf-node csf-chamber" data-chamber="fourth" data-select="fourth-ventricle">
+                  <path class="ch-shape" d="M401,250 L442,284 L412,318 C402,298 398,272 401,250 Z"/>
+                </g>
+                <text x="388" y="290" text-anchor="end" class="svg-label">4th ventricle</text>
+
+                <!-- Monro -->
+                <g class="svg-node csf-node" data-select="monro">
+                  <path d="M262,136 L284,188" stroke="transparent" stroke-width="24"/>
+                  <path d="M262,136 L284,188" stroke="var(--csf)" stroke-width="7"/>
+                </g>
+                <text x="288" y="164" class="svg-label">Foramen of Monro</text>
+
+                <!-- Outlets + cisterna magna -->
+                <g class="svg-node csf-node" data-select="outlets">
+                  <path d="M412,316 L440,338" stroke="transparent" stroke-width="22"/>
+                  <path d="M412,316 L440,338" stroke="var(--csf)" stroke-width="5"/>
+                  <ellipse cx="456" cy="341" rx="20" ry="8" fill="var(--csf)"/>
+                  <circle cx="410" cy="286" r="5" fill="var(--bg-surface)" stroke="var(--csf-ink)" stroke-width="2"/>
+                </g>
+                <path d="M462,350 L486,378" stroke="var(--border-strong)" stroke-width="1"/>
+                <text x="490" y="384" class="svg-label">Magendie → cisterna magna</text>
+                <path d="M406,290 L352,340" stroke="var(--border-strong)" stroke-width="1"/>
+                <text x="348" y="350" text-anchor="end" class="svg-label">Luschka (paired, lateral)</text>
+                <path d="M414,322 L414,416" stroke="var(--csf)" stroke-width="2" stroke-dasharray="3 4"/>
+                <text x="364" y="408" text-anchor="end" class="svg-label-sub">Central canal / spinal SAS</text>
+
+                <!-- Choroid plexus -->
+                <g class="svg-node" data-select="choroid-plexus" fill="none" stroke="var(--arterial-accent)" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 6">
+                  <path d="M272,130 C340,126 420,134 442,186 C450,232 400,262 340,263"/>
+                  <path d="M292,184 C318,178 344,180 362,190"/>
+                  <path d="M434,288 L416,309"/>
+                </g>
+
+                <!-- Flow, in order of travel -->
+                <g class="csf-flow" fill="none" stroke="#fff" stroke-width="2.5">
+                  <path class="flow-overlay" data-step="0" d="M182,178 C196,140 228,130 258,130"/>
+                  <path class="flow-overlay" data-step="0" d="M448,186 C438,152 398,130 340,126 C310,125 285,126 266,130"/>
+                  <path class="flow-overlay" data-step="1" d="M264,138 L286,190 C310,200 345,200 368,199"/>
+                  <path class="flow-overlay" data-step="2" d="M368,199 C386,212 394,230 402,254 L416,300"/>
+                  <path class="flow-overlay" data-step="3" d="M412,316 L440,338 L456,341"/>
+                </g>
+                <path class="flow-overlay" data-step="3" d="M456,354 C520,348 578,310 585,240 C596,140 510,54 400,46" fill="none" stroke="var(--csf-ink)" stroke-width="2.5"/>
+
+                <!-- Block marker -->
+                <g id="csfBlockMark" style="display:none;pointer-events:none">
+                  <circle r="12" fill="var(--arterial)" stroke="#fff" stroke-width="2"/>
+                  <path d="M-5,-5 L5,5 M5,-5 L-5,5" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+                </g>
+              </svg>
+            </div>
+            <div class="legend-row">
+              <span><i style="background:var(--csf)"></i>CSF space</span>
+              <span><i style="background:var(--arterial-accent)"></i>Choroid plexus</span>
+              <span><i style="background:var(--venous)"></i>Venous sinus</span>
+              <span><i style="background:var(--watershed)"></i>Dilated in simulation</span>
+            </div>
+            <div id="csfBlockInfo" class="ins-callout" style="margin-top:12px" aria-live="polite"></div>
+
+            <h3 class="card-title" style="margin:18px 0 8px">Walls and Neighbours</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Chamber</th><th>Key boundaries</th><th>Choroid plexus?</th></tr></thead>
+                <tbody>
+                  <tr class="clickable-row" data-select="lat-ventricle"><td><strong>Frontal horn</strong></td><td>Lateral: caudate head · Medial: septum pellucidum · Roof: corpus callosum</td><td>No</td></tr>
+                  <tr class="clickable-row" data-select="lat-ventricle"><td><strong>Body</strong></td><td>Floor: thalamus &amp; caudate body · Roof: corpus callosum</td><td>Yes</td></tr>
+                  <tr class="clickable-row" data-select="lat-ventricle"><td><strong>Atrium (trigone)</strong></td><td>Meeting point of the body, occipital and temporal horns</td><td>Yes, largest tuft (glomus)</td></tr>
+                  <tr class="clickable-row" data-select="lat-ventricle"><td><strong>Occipital horn</strong></td><td>Medial: calcar avis (calcarine sulcus) · Lateral: tapetum, optic radiation</td><td>No</td></tr>
+                  <tr class="clickable-row" data-select="lat-ventricle"><td><strong>Temporal horn</strong></td><td>Floor: hippocampus · Anterior tip: amygdala</td><td>Yes</td></tr>
+                  <tr class="clickable-row" data-select="third-ventricle"><td><strong>3rd ventricle</strong></td><td>Lateral: thalamus &amp; hypothalamus · Anterior: lamina terminalis</td><td>Yes, roof</td></tr>
+                  <tr class="clickable-row" data-select="aqueduct"><td><strong>Aqueduct</strong></td><td>Midbrain, between tectum and tegmentum</td><td>No</td></tr>
+                  <tr class="clickable-row" data-select="fourth-ventricle"><td><strong>4th ventricle</strong></td><td>Floor: pons &amp; medulla · Roof: cerebellum and medullary vela</td><td>Yes, roof &amp; lateral recesses</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Sub-panel: Drainage pathway -->
+          <div id="sub-vent-drainage" class="sub-panel">
+            <h3 class="card-title">CSF: from choroid plexus to venous blood</h3>
+            <p class="card-subtitle" style="margin-bottom:10px">Tap any step to inspect it.</p>
+            <ol class="csf-steps">
+              <li data-select="choroid-plexus"><strong>Choroid plexus</strong><span>Secretes most CSF</span></li>
+              <li data-select="lat-ventricle"><strong>Lateral ventricles</strong><span>Paired</span></li>
+              <li data-select="monro"><strong>Foramina of Monro</strong><span>Interventricular, paired</span></li>
+              <li data-select="third-ventricle"><strong>3rd ventricle</strong><span>Midline, diencephalon</span></li>
+              <li data-select="aqueduct"><strong>Cerebral aqueduct</strong><span>Sylvius; narrowest point</span></li>
+              <li data-select="fourth-ventricle"><strong>4th ventricle</strong><span>Pons / medulla / cerebellum</span></li>
+              <li data-select="outlets"><strong>Luschka &amp; Magendie</strong><span>Two lateral, one midline</span></li>
+              <li data-select="sas"><strong>Subarachnoid space</strong><span>Cisterns, convexity, spine</span></li>
+              <li data-select="granulations"><strong>Arachnoid granulations</strong><span>One-way, pressure-driven</span></li>
+              <li class="venous" data-select="sss"><strong>Superior sagittal sinus</strong><span>→ transverse → sigmoid → IJV</span></li>
+            </ol>
+            <div class="ins-callout">
+              <strong>Not the only exit:</strong> CSF also leaves along cranial and spinal nerve sheaths (notably through the cribriform plate) and through meningeal lymphatics to the cervical nodes. How much each route carries in humans is still debated. Boards still expect <strong>arachnoid granulations → SSS</strong>.
+            </div>
+
+            <div class="grid-2" style="margin-top:18px">
+              <div>
+                <h3 class="card-title" style="margin-bottom:8px;color:var(--arterial)">Arterial supply of the choroid plexus</h3>
+                <div class="table-wrap"><table>
+                  <thead><tr><th>Artery</th><th>Plexus supplied</th></tr></thead>
+                  <tbody>
+                    <tr class="clickable-row" data-select="acha"><td><strong>Anterior choroidal</strong> (ICA)</td><td>Temporal horn, atrium</td></tr>
+                    <tr class="clickable-row" data-select="pca"><td><strong>Lateral posterior choroidal</strong> (PCA)</td><td>Atrium, body</td></tr>
+                    <tr class="clickable-row" data-select="pca"><td><strong>Medial posterior choroidal</strong> (PCA)</td><td>Roof of 3rd ventricle, body near Monro</td></tr>
+                    <tr class="clickable-row" data-select="pica"><td><strong>PICA</strong></td><td>4th ventricle, midline</td></tr>
+                    <tr class="clickable-row" data-select="aica"><td><strong>AICA</strong></td><td>Lateral recess, foramen of Luschka</td></tr>
+                  </tbody>
+                </table></div>
+              </div>
+              <div>
+                <h3 class="card-title" style="margin-bottom:8px;color:var(--venous)">Venous drainage of the ventricular walls</h3>
+                <div class="table-wrap"><table>
+                  <thead><tr><th>Subependymal vein</th><th>Drains to</th></tr></thead>
+                  <tbody>
+                    <tr class="clickable-row" data-select="subependymal"><td><strong>Anterior septal</strong> (frontal horn)</td><td>Internal cerebral vein, at Monro</td></tr>
+                    <tr class="clickable-row" data-select="subependymal"><td><strong>Thalamostriate</strong> (body)</td><td>Internal cerebral vein, at Monro</td></tr>
+                    <tr class="clickable-row" data-select="subependymal"><td><strong>Superior choroidal</strong> (plexus)</td><td>Thalamostriate or internal cerebral vein</td></tr>
+                    <tr class="clickable-row" data-select="rosenthal"><td><strong>Inferior ventricular</strong> (temporal horn)</td><td>Basal vein of Rosenthal</td></tr>
+                    <tr class="clickable-row" data-select="galen"><td><strong>All of the above</strong></td><td>Vein of Galen → straight sinus</td></tr>
+                  </tbody>
+                </table></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub-panel: Physiology -->
+          <div id="sub-vent-physiology" class="sub-panel">
+            <div class="metrics-grid">
+              <div class="metric-card" data-select="csf-dynamics"><div class="metric-label">Total Volume (adult)</div><div class="metric-val" style="color:var(--csf-ink)">~150 mL</div><div class="metric-note">Only ~25 mL sits in the ventricles</div></div>
+              <div class="metric-card" data-select="csf-dynamics"><div class="metric-label">Production</div><div class="metric-val" style="color:var(--csf-ink)">~500 mL/day</div><div class="metric-note">~0.35 mL/min; replaced 3–4 times a day</div></div>
+              <div class="metric-card" data-select="csf-dynamics"><div class="metric-label">Opening Pressure (LP, on side)</div><div class="metric-val" style="color:var(--csf-ink)">~6–20 cmH₂O</div><div class="metric-note">Up to 25 can be normal in adults</div></div>
+              <div class="metric-card" data-select="monro-kellie"><div class="metric-label">Perfusion Pressure</div><div class="metric-val" style="color:var(--csf-ink)">CPP = MAP − ICP</div><div class="metric-note">Rising ICP lowers brain perfusion</div></div>
+            </div>
+            <div class="grid-3">
+              <div class="mini-card csf" data-select="choroid-plexus"><span class="badge badge-csf">Secretion</span><h4>Active and mostly pressure-independent</h4><p>Na⁺/K⁺-ATPase and carbonic anhydrase drive ion transport; water follows through AQP1. Acetazolamide slows it.</p></div>
+              <div class="mini-card csf" data-select="granulations"><span class="badge badge-csf">Absorption</span><h4>Passive and pressure-dependent</h4><p>CSF crosses when its pressure exceeds sinus pressure. High venous pressure (e.g. CVT) therefore raises ICP.</p></div>
+              <div class="mini-card csf" data-select="monro-kellie"><span class="badge badge-csf">Compliance</span><h4>Monro–Kellie doctrine</h4><p>Brain + blood + CSF share a fixed volume. CSF and venous blood are displaced first; then ICP climbs steeply.</p></div>
+            </div>
+            <h3 class="card-title" style="margin:18px 0 8px">CSF Profiles on Lumbar Puncture</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Pattern</th><th>Cells</th><th>Protein</th><th>Glucose</th><th>Opening pressure</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Normal adult</strong></td><td>≤5 WBC/µL, 0 RBC</td><td>~15–45 mg/dL</td><td>~60% of serum</td><td>Normal</td></tr>
+                  <tr><td><strong>Bacterial meningitis</strong></td><td>↑↑ neutrophils</td><td>↑↑</td><td>↓↓</td><td>↑</td></tr>
+                  <tr><td><strong>Viral meningitis</strong></td><td>↑ lymphocytes</td><td>Normal / ↑</td><td>Usually normal</td><td>Normal / ↑</td></tr>
+                  <tr><td><strong>TB / fungal</strong></td><td>↑ lymphocytes</td><td>↑↑</td><td>↓</td><td>↑</td></tr>
+                  <tr><td><strong>Subarachnoid hemorrhage</strong></td><td>RBCs not clearing; xanthochromia</td><td>↑</td><td>Usually normal</td><td>↑</td></tr>
+                  <tr><td><strong>Guillain–Barré</strong></td><td>Normal</td><td>↑ (albuminocytologic dissociation)</td><td>Normal</td><td>Normal</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="card-subtitle" style="margin-top:8px">Versus plasma: CSF has higher Cl⁻, lower K⁺, Ca²⁺, glucose and pH, similar Na⁺, and very little protein.</p>
+          </div>
+
+          <!-- Sub-panel: Pathologies -->
+          <div id="sub-vent-pathology" class="sub-panel">
+            <div class="ins-callout pitfall" style="margin:0 0 14px">
+              <strong>Safety trap:</strong> do not perform a lumbar puncture in obstructive hydrocephalus or with a mass causing shift. Removing CSF from below the block can precipitate herniation. Image first.
+            </div>
+            <h3 class="card-title" style="margin-bottom:8px">Hydrocephalus and its Mimics</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Type</th><th>Mechanism</th><th>Ventricles</th><th>Pressure</th><th>Management idea</th></tr></thead>
+                <tbody>
+                  <tr class="clickable-row" data-select="hydro-obstructive"><td><strong>Obstructive</strong> (non-communicating)</td><td>Block within the ventricles or their outlets</td><td>Large upstream of the block</td><td>↑</td><td>EVD if acute; remove cause; ETV or shunt</td></tr>
+                  <tr class="clickable-row" data-select="hydro-communicating"><td><strong>Communicating</strong></td><td>Impaired absorption or flow outside the ventricles</td><td>All four large</td><td>↑</td><td>Treat cause; drain or shunt</td></tr>
+                  <tr class="clickable-row" data-select="nph"><td><strong>Normal pressure</strong></td><td>Chronic communicating form</td><td>Large, out of proportion to sulci</td><td>Normal</td><td>Tap test, then VP shunt</td></tr>
+                  <tr class="clickable-row" data-select="ex-vacuo"><td><strong>Ex vacuo</strong></td><td>Brain tissue loss, not a CSF disorder</td><td>Large, with wide sulci</td><td>Normal</td><td>No shunt</td></tr>
+                  <tr class="clickable-row" data-select="iih"><td><strong>IIH</strong> (not hydrocephalus)</td><td>Raised ICP without mass or CVT</td><td>Normal or slit-like</td><td>↑ (≥25 cmH₂O)</td><td>Weight loss, acetazolamide</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <h3 class="card-title" style="margin:18px 0 8px">Localize the Lesion</h3>
+            <div class="grid-3">
+              <div class="mini-card csf" data-select="colloid-cyst"><span class="badge badge-csf">Foramen of Monro</span><h4>Colloid cyst</h4><p>Positional "thunderclap" headache, drop attacks, risk of sudden death. Both lateral ventricles dilate.</p></div>
+              <div class="mini-card csf" data-select="aqueductal-stenosis"><span class="badge badge-csf">Aqueduct</span><h4>Aqueductal stenosis</h4><p>Lateral and 3rd ventricles dilate; 4th stays normal. Common congenital cause.</p></div>
+              <div class="mini-card csf" data-select="pineal-mass"><span class="badge badge-csf">Aqueduct / Tectum</span><h4>Pineal region mass</h4><p>Parinaud syndrome (upgaze palsy) plus hydrocephalus.</p></div>
+              <div class="mini-card csf" data-select="fourth-tumors"><span class="badge badge-csf">4th Ventricle</span><h4>Medulloblastoma, ependymoma</h4><p>Child with morning vomiting, ataxia and papilledema.</p></div>
+              <div class="mini-card csf" data-select="dandy-walker"><span class="badge badge-csf">4th Ventricle / Vermis</span><h4>Dandy–Walker malformation</h4><p>Vermian hypoplasia, cystic 4th ventricle, large posterior fossa.</p></div>
+              <div class="mini-card csf" data-select="chiari"><span class="badge badge-csf">Foramen Magnum</span><h4>Chiari malformations</h4><p>Type I: tonsils down, syrinx. Type II: myelomeningocele, hydrocephalus.</p></div>
+              <div class="mini-card csf" data-select="ivh"><span class="badge badge-arterial">Hemorrhage</span><h4>Intraventricular hemorrhage</h4><p>Preterm germinal matrix bleed; in adults, extension from deep ICH or aneurysm.</p></div>
+              <div class="mini-card csf" data-select="cpp"><span class="badge badge-arterial">Choroid Plexus</span><h4>Choroid plexus papilloma</h4><p>Overproduction of CSF. Children: lateral ventricle. Adults: 4th ventricle.</p></div>
+              <div class="mini-card csf" data-select="ventriculitis"><span class="badge badge-watershed">Infection</span><h4>Ventriculitis</h4><p>After drains, shunts or meningitis. Layering debris and ependymal enhancement.</p></div>
+              <div class="mini-card csf" data-select="sih"><span class="badge badge-violet">Low Pressure</span><h4>Intracranial hypotension</h4><p>Headache worse upright. Spinal CSF leak, brain sag, dural enhancement.</p></div>
+              <div class="mini-card venous" data-select="cvt-icp"><span class="badge badge-venous">Venous Link</span><h4>Sinus thrombosis and ICP</h4><p>Blocked sinus outflow impairs CSF absorption. It can look exactly like IIH.</p></div>
+              <div class="mini-card csf" data-select="csf-diversion"><span class="badge badge-deep">Treatment</span><h4>EVD, ETV and shunts</h4><p>Which bypass fits which block, and what goes wrong.</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 6: LOCALIZATION QUIZ ==================== -->
       <section id="tab-quiz" class="tab-panel">
         <div class="card">
           <div class="card-header">
             <div>
               <h2 class="card-title">Board-Style Neurovascular Localization Quiz</h2>
-              <p class="card-subtitle">10 high-yield vignettes spanning arterial territories, perforators, brainstem, and venous thrombosis.</p>
+              <p class="card-subtitle">16 high-yield vignettes spanning arterial territories, perforators, brainstem, venous thrombosis, and CSF disorders.</p>
             </div>
             <div class="stats-bar">
               <span class="badge badge-violet" id="quizScore">Score: 0 / 0</span>
@@ -1530,10 +1841,11 @@
             </div>
           </div>
           <div class="pill-group" id="quizCatFilters" style="margin-bottom:14px">
-            <button class="pill active" data-qcat="all">All (10)</button>
+            <button class="pill active" data-qcat="all">All (16)</button>
             <button class="pill" data-qcat="arterial">Arterial</button>
             <button class="pill" data-qcat="perforator">Perforator &amp; Brainstem</button>
             <button class="pill" data-qcat="venous">Venous</button>
+            <button class="pill" data-qcat="csf">Ventricles &amp; CSF</button>
           </div>
           <div id="quizBody"></div>
         </div>
@@ -1757,7 +2069,7 @@
         'terr-pca': { name: 'PCA Cortical Territory', tag: 'Territory · Posterior', tagClass: 'badge-arterial', segments: 'P2–P4', branches: 'Calcarine, parieto-occipital', supplied: 'Occipital visual cortex, inferior temporal lobe, splenium.', syndrome: 'Homonymous hemianopia (macular sparing); dominant splenium → alexia without agraphia.', imaging: 'Medial occipital lobe DWI restriction.', pearl: 'Patient can write a sentence but cannot read what they just wrote.' },
         'bz-external': { name: 'External Borderzones', tag: 'Watershed · Amber', tagClass: 'badge-watershed', segments: 'ACA–MCA & MCA–PCA junctions', branches: 'Distal-most pial arterioles', supplied: 'Parasagittal strip (ACA–MCA); parieto-occipito-temporal junction (MCA–PCA).', syndrome: 'Proximal arm/shoulder > distal weakness ("man-in-a-barrel"); transcortical aphasias.', imaging: 'Cortical wedge strips along territorial boundaries.', pearl: 'Triggered by systemic hypotension or severe carotid stenosis.' },
         'bz-internal': { name: 'Internal Borderzone', tag: 'Watershed · Amber', tagClass: 'badge-watershed', segments: 'Deep vs. superficial boundary', branches: 'Medullary vs. lenticulostriate', supplied: 'Centrum semiovale and corona radiata.', syndrome: 'Fluctuating hemodynamic limb weakness.', imaging: 'Classic "rosary-bead" linear DWI infarcts.', pearl: 'High association with severe proximal ICA stenosis.' },
-        sss: { name: 'Superior Sagittal Sinus (SSS)', tag: 'Venous · Dural Sinus', tagClass: 'badge-venous', segments: 'Runs along upper attached margin of falx cerebri', branches: 'Receives superior cerebral (bridging) veins & Vein of Trolard.', supplied: 'Drains superolateral and medial convexities to torcular (typically favoring right transverse sinus).', syndrome: 'CVT: bilateral/alternating parasagittal hemorrhagic infarcts, headache, papilledema, seizures.', imaging: 'Empty delta sign on contrast CT/MRV.', pearl: 'Bridging veins crossing the subdural space shear → subdural hematoma.' },
+        sss: { name: 'Superior Sagittal Sinus (SSS)', tag: 'Venous · Dural Sinus', tagClass: 'badge-venous', segments: 'Runs along upper attached margin of falx cerebri', branches: 'Receives superior cerebral (bridging) veins, Vein of Trolard, and CSF via arachnoid granulations.', supplied: 'Drains superolateral and medial convexities to torcular (typically favoring right transverse sinus).', syndrome: 'CVT: bilateral/alternating parasagittal hemorrhagic infarcts, headache, papilledema, seizures.', imaging: 'Empty delta sign on contrast CT/MRV.', pearl: 'Bridging veins crossing the subdural space shear → subdural hematoma.' },
         iss: { name: 'Inferior Sagittal Sinus (ISS)', tag: 'Venous · Dural Sinus', tagClass: 'badge-venous', segments: 'Free inferior margin of falx cerebri', branches: 'Joins Great Vein of Galen to form Straight Sinus.', supplied: 'Drains medial cerebral cortex and corpus callosum.', syndrome: 'Rare isolated thrombosis; usually part of deep venous CVT.', imaging: 'Best seen on contrast-enhanced sagittal MRV.', pearl: 'ISS + Vein of Galen = Straight Sinus.' },
         'straight-sinus': { name: 'Straight Sinus', tag: 'Venous · Dural Sinus', tagClass: 'badge-venous', segments: 'Falx–tentorium junction', branches: 'Formed by Vein of Galen + ISS.', supplied: 'Primary outflow of the deep venous system.', syndrome: 'Thrombosis → bilateral thalamic/basal ganglia edema or hemorrhage.', imaging: 'Hyperdense straight sinus on non-contrast CT (cord sign).', pearl: 'Typically drains preferentially toward the left transverse sinus.' },
         torcular: { name: 'Confluence of Sinuses (Torcular Herophili)', tag: 'Venous · Hub', tagClass: 'badge-venous', segments: 'Internal occipital protuberance', branches: 'Junction of SSS, straight sinus, occipital sinus, and transverse sinuses.', supplied: 'Major venous convergence hub.', syndrome: 'Rare thrombosis causes severe intracranial hypertension.', imaging: 'Frequent normal anatomical asymmetry.', pearl: 'Legacy name: Torcular Herophili.' },
@@ -1771,10 +2083,41 @@
         'cavernous-sinus': { name: 'Cavernous Sinus', tag: 'Venous · Skull Base', tagClass: 'badge-venous', segments: 'Paired, flanking sella turcica / pituitary', branches: 'Receives: sup./inf. ophthalmic v., sphenoparietal sinus, superficial MCA v. Drains: sup./inf. petrosal sinuses.', supplied: 'Orbit, anterior/middle skull base.', syndrome: 'Painful ophthalmoplegia (CN VI earliest), proptosis, chemosis, V1/V2 sensory loss.', imaging: 'Loss of normal lateral wall concavity on coronal MRI.', pearl: 'Remember mid-face/sinus infection spread via valveless ophthalmic veins.' },
         cn6: { name: 'CN VI (Abducens Nerve)', tag: 'Cranial Nerve · Inside Lumen', tagClass: 'badge-violet', segments: 'Runs FREE inside cavernous sinus lumen medial to lateral wall', branches: 'Innervates lateral rectus muscle.', supplied: 'Horizontal eye abduction.', syndrome: 'Earliest cranial nerve palsy in cavernous sinus compression/thrombosis.', imaging: 'Adjacent to C4 internal carotid artery.', pearl: 'Because CN VI is not protected in the lateral dural wall, it fails FIRST.' },
         'cn-wall': { name: 'Lateral Wall CNs (III, IV, V1, V2)', tag: 'Cranial Nerves · Dural Wall', tagClass: 'badge-deep', segments: 'Superior → Inferior: CN III → CN IV → CN V1 → CN V2', branches: 'Embedded within the lateral dural wall of the cavernous sinus.', supplied: 'Extraocular muscles (III, IV) & upper/mid-face sensation (V1, V2).', syndrome: 'Ophthalmoplegia with facial numbness in V1/V2 distribution.', imaging: 'Protected relative to CN VI inside lumen.', pearl: 'V3 is NOT inside the cavernous sinus.' },
-        'cn-v3': { name: 'CN V3 (Mandibular Nerve)', tag: 'Cranial Nerve · Outside Sinus', tagClass: 'badge-watershed', segments: 'Exits skull via Foramen Ovale', branches: 'Sensory to lower jaw & motor to mastication.', supplied: 'Mandibular region.', syndrome: 'SPARED in pure cavernous sinus syndrome!', imaging: 'Located inferior/lateral to cavernous sinus.', pearl: 'Classic board trap: jaw numbness does NOT localize to the cavernous sinus.' }
+        'cn-v3': { name: 'CN V3 (Mandibular Nerve)', tag: 'Cranial Nerve · Outside Sinus', tagClass: 'badge-watershed', segments: 'Exits skull via Foramen Ovale', branches: 'Sensory to lower jaw & motor to mastication.', supplied: 'Mandibular region.', syndrome: 'SPARED in pure cavernous sinus syndrome!', imaging: 'Located inferior/lateral to cavernous sinus.', pearl: 'Classic board trap: jaw numbness does NOT localize to the cavernous sinus.' },
+
+        /* ----- Ventricles & CSF ----- */
+        'lat-ventricle': { kind: 'anat', name: 'Lateral Ventricles', tag: 'Ventricle · Paired', tagClass: 'badge-csf', segments: 'C-shaped, one per hemisphere: frontal horn, body, atrium (trigone), occipital horn, temporal horn.', branches: 'Drain through the foramina of Monro into the 3rd ventricle. The septum pellucidum separates the frontal horns.', supplied: 'Contain most of the choroid plexus (body, atrium, temporal horn). The frontal and occipital horns have none.', syndrome: 'Dilation stretches periventricular white matter, including leg and bladder fibers → gait trouble and incontinence.', imaging: 'Temporal horn enlargement is an early sign of hydrocephalus. Mild left–right asymmetry is a common normal variant.', pearl: 'Lost caudate head bulge into the frontal horn = Huntington disease ("boxcar" ventricles).' },
+        monro: { kind: 'anat', name: 'Foramen of Monro (Interventricular)', tag: 'CSF Channel · Paired', tagClass: 'badge-csf', segments: 'Between the column of the fornix (anterior) and the anterior thalamus (posterior).', branches: 'Joins each lateral ventricle to the 3rd ventricle. Choroid plexus passes through it.', supplied: 'The thalamostriate and septal veins meet the internal cerebral vein here (venous angle).', syndrome: 'One side blocked: that lateral ventricle dilates. Both blocked (e.g. colloid cyst): both dilate, 3rd and 4th do not.', imaging: 'The venous angle marks the foramen on venography; useful surgical landmark.', pearl: 'Fornix injury at Monro during surgery causes memory loss.' },
+        'third-ventricle': { kind: 'anat', name: 'Third Ventricle', tag: 'Ventricle · Midline', tagClass: 'badge-csf', segments: 'Slit between the thalami (above) and hypothalamus (below). Anterior wall: lamina terminalis.', branches: 'Receives CSF from Monro; drains into the aqueduct. Recesses: optic, infundibular, pineal, suprapineal.', supplied: 'Choroid plexus in its roof, fed by the medial posterior choroidal arteries. Internal cerebral veins run in the roof.', syndrome: 'Dilation can compress the chiasm, hypothalamus and tectum → visual, endocrine and upgaze problems.', imaging: 'Ballooned (convex) walls and a bowed-down floor suggest obstructive hydrocephalus.', pearl: 'Its thin floor is opened in endoscopic third ventriculostomy (ETV).' },
+        aqueduct: { kind: 'anat', name: 'Cerebral Aqueduct (of Sylvius)', tag: 'CSF Channel · Midbrain', tagClass: 'badge-csf', segments: 'Midbrain, between tectum (dorsal) and tegmentum (ventral), ringed by periaqueductal gray.', branches: 'Connects the 3rd and 4th ventricles.', supplied: 'Narrowest part of the ventricular system; has no choroid plexus.', syndrome: 'Blockage → triventricular hydrocephalus: both lateral ventricles and the 3rd dilate, 4th stays normal.', imaging: 'Sagittal T2: a dark flow void is normal. Its absence suggests obstruction. Cine phase-contrast MRI shows flow.', pearl: 'Narrowest channel = classic site of intraventricular obstruction.' },
+        'fourth-ventricle': { kind: 'anat', name: 'Fourth Ventricle', tag: 'Ventricle · Posterior Fossa', tagClass: 'badge-csf', segments: 'Floor (rhomboid fossa): dorsal pons and medulla. Roof: cerebellum with the superior and inferior medullary vela.', branches: 'In: aqueduct. Out: two foramina of Luschka (lateral), one of Magendie (midline), and the central canal.', supplied: 'Choroid plexus in the roof and lateral recesses (PICA, AICA).', syndrome: 'Compression by a swollen cerebellar infarct, hemorrhage or tumor → acute obstructive hydrocephalus and brainstem compression.', imaging: 'Always check that it is midline and open in any posterior fossa lesion.', pearl: 'Area postrema (vomiting center trigger) sits at its caudal floor and lacks a blood–brain barrier.' },
+        outlets: { kind: 'anat', name: 'Foramina of Luschka & Magendie', tag: 'CSF Channel · Outlets', tagClass: 'badge-csf', segments: 'Luschka: paired, at the lateral recesses, opening to the cerebellopontine angle. Magendie: single, midline.', branches: 'Magendie opens into the cisterna magna; Luschka into the CPA / prepontine region.', supplied: 'Only natural exits from the ventricles to the subarachnoid space.', syndrome: 'Blockage (tumor, post-infectious scarring, atresia) → all four ventricles dilate.', imaging: 'All four ventricles are large, so it can be mistaken for communicating hydrocephalus. Inspect the outlets.', pearl: '<strong>L</strong>uschka = <strong>L</strong>ateral. <strong>M</strong>agendie = <strong>M</strong>edial.' },
+        sas: { kind: 'anat', name: 'Subarachnoid Space & Cisterns', tag: 'CSF Space', tagClass: 'badge-csf', segments: 'Between arachnoid and pia, over the brain and down to about S2 in adults.', branches: 'Cisterna magna, prepontine, interpeduncular, ambient, quadrigeminal, suprasellar, lumbar cistern.', supplied: 'Carries the major cerebral arteries and veins; most CSF is here, not in the ventricles.', syndrome: 'Blood or pus here blocks CSF circulation and absorption → communicating hydrocephalus.', imaging: 'Effaced basal cisterns on CT = raised ICP or impending herniation.', pearl: 'Adult cord ends at about L1–L2, so lumbar puncture is done at L3–L4 or L4–L5.' },
+        granulations: { kind: 'anat', name: 'Arachnoid Granulations', tag: 'CSF → Venous Outflow', tagClass: 'badge-venous', segments: 'Arachnoid tufts pushing through dura into the venous sinuses, mainly the superior sagittal sinus.', branches: 'CSF → SSS → transverse → sigmoid → internal jugular vein.', supplied: 'Classic site of CSF absorption. Flow is one-way and depends on CSF pressure exceeding sinus pressure.', syndrome: 'Clogged by blood or protein (SAH, meningitis), or opposed by high sinus pressure (CVT) → CSF backs up.', imaging: 'A giant granulation is a round, CSF-like filling defect in a sinus. Do not mistake it for thrombus.', pearl: 'This is where the ventricular and venous systems meet.' },
+        'choroid-plexus': { kind: 'anat', name: 'Choroid Plexus', tag: 'CSF Production', tagClass: 'badge-csf', segments: 'Lateral ventricles (body, atrium, temporal horn), roof of the 3rd, roof and lateral recesses of the 4th.', branches: 'Anterior choroidal (ICA), medial and lateral posterior choroidal (PCA), PICA, AICA.', supplied: 'Makes most CSF. Fenestrated capillaries, but tight junctions between epithelial cells form the blood–CSF barrier.', syndrome: 'Papilloma overproduces CSF; hemorrhage and infection can start here.', imaging: 'Calcified glomus in the atrium is a common normal finding in adults on CT.', pearl: 'Not found in the frontal horns, occipital horns or aqueduct.' },
+        subependymal: { kind: 'anat', name: 'Subependymal Veins & Venous Angle', tag: 'Venous · Ventricular Wall', tagClass: 'badge-venous', segments: 'Run under the ependyma: anterior septal, thalamostriate, superior choroidal, atrial, inferior ventricular veins.', branches: 'Septal + thalamostriate → internal cerebral vein at Monro. Inferior ventricular → basal vein of Rosenthal.', supplied: 'Drain ventricular walls, deep white matter and basal ganglia to the vein of Galen.', syndrome: 'In preterm infants, a germinal matrix bleed can obstruct these veins → periventricular hemorrhagic (venous) infarction.', imaging: 'The thalamostriate vein marks the caudate–thalamus groove on venography.', pearl: 'Ventricular walls drain to the deep system; the CSF itself drains to the SSS.' },
+        'csf-dynamics': { kind: 'phys', name: 'CSF Dynamics', tag: 'Physiology', tagClass: 'badge-csf', segments: 'Volume ~150 mL, production ~500 mL/day (~0.35 mL/min), turnover 3–4 times a day.', branches: 'Pulsatile: arterial pulsation and breathing move CSF to and fro, with slow net flow outward.', supplied: 'Buoyancy, shock absorption, waste clearance, stable ion environment, ICP buffering.', syndrome: 'Excess: headache, vomiting, papilledema, CN VI palsy. Too little: headache on standing.', imaging: 'Measure opening pressure lying on the side with legs relaxed; sitting or straining reads falsely high.', pearl: 'Production stays nearly constant as pressure rises; absorption does the adjusting.' },
+        'monro-kellie': { kind: 'phys', name: 'Monro–Kellie Doctrine & ICP', tag: 'Physiology', tagClass: 'badge-csf', segments: 'The skull is rigid: brain (~80%) + blood (~10%) + CSF (~10%) = constant volume.', branches: 'Normal adult ICP ~7–15 mmHg lying down; treatment is usually considered above ~20–22 mmHg.', supplied: 'Compensation: CSF moves to the spinal space, venous blood is squeezed out. Then small volumes cause large ICP jumps.', syndrome: 'Cushing response (late): hypertension with wide pulse pressure, bradycardia, irregular breathing.', imaging: 'Effaced sulci, cisterns and ventricles mean the reserve is used up.', pearl: 'CPP = MAP − ICP. A falling GCS with a "stable" blood pressure may still mean falling perfusion.' },
+        'hydro-obstructive': { kind: 'path', name: 'Obstructive (Non-Communicating) Hydrocephalus', tag: 'Hydrocephalus', tagClass: 'badge-watershed', segments: 'Block inside the ventricular system. Everything upstream dilates; everything downstream does not.', branches: 'Colloid cyst, aqueductal stenosis, pineal or tectal mass, posterior fossa tumor, cerebellar stroke, IVH clot.', supplied: 'Headache worse in the morning, vomiting, papilledema, CN VI palsy, reduced consciousness. Infants: large head, full fontanelle, sunsetting eyes.', syndrome: 'Acute: external ventricular drain. Definitive: remove the lesion, ETV or shunt.', imaging: 'Periventricular (transependymal) edema suggests an acute, high-pressure process.', pearl: 'Find the first normal-sized ventricle: the block is just above it.' },
+        'hydro-communicating': { kind: 'path', name: 'Communicating Hydrocephalus', tag: 'Hydrocephalus', tagClass: 'badge-watershed', segments: 'Ventricles connect to the subarachnoid space, but CSF is not absorbed or cannot circulate outside.', branches: 'Subarachnoid hemorrhage, meningitis (especially TB), IVH, leptomeningeal cancer; rarely overproduction.', supplied: 'Raised-ICP symptoms or slow cognitive decline after the trigger event.', syndrome: 'Treat the cause; temporary drainage; shunt if it persists.', imaging: 'All four ventricles enlarge. Exclude a block at the 4th ventricle outlets, which looks the same.', pearl: 'Aneurysm patient drowsy days after SAH: think hydrocephalus as well as vasospasm.' },
+        nph: { kind: 'path', name: 'Normal Pressure Hydrocephalus (NPH)', tag: 'Hydrocephalus · Older Adults', tagClass: 'badge-watershed', segments: 'Chronic communicating hydrocephalus with normal opening pressure.', branches: 'Idiopathic, or secondary to earlier SAH, meningitis or trauma.', supplied: 'Triad: gait disturbance ("magnetic", usually first), urinary urgency/incontinence, dementia. "Wobbly, wet, wacky."', syndrome: 'High-volume tap test (30–50 mL): gait improvement predicts benefit from a VP shunt.', imaging: 'Evans index >0.3, callosal angle <90°, tight high-convexity sulci with wide Sylvian fissures (DESH).', pearl: 'Gait responds best to shunting; established dementia responds least.' },
+        'ex-vacuo': { kind: 'path', name: 'Hydrocephalus Ex Vacuo', tag: 'Mimic · Atrophy', tagClass: 'badge-watershed', segments: 'Ventricles expand to fill space left by lost brain tissue. CSF flow and pressure are normal.', branches: 'Alzheimer disease, Huntington disease, old stroke, trauma, advanced HIV.', supplied: 'Symptoms come from the underlying disease.', syndrome: 'No CSF diversion; treat the underlying condition.', imaging: 'Sulci widen along with the ventricles. In NPH the high-convexity sulci are tight instead.', pearl: 'Large ventricles + large sulci = atrophy until proven otherwise.' },
+        iih: { kind: 'path', name: 'Idiopathic Intracranial Hypertension (IIH)', tag: 'Raised ICP · Normal Ventricles', tagClass: 'badge-violet', segments: 'High ICP with no mass, hydrocephalus or venous thrombosis. Often linked to transverse sinus stenosis.', branches: 'Women of childbearing age with obesity; tetracyclines, vitamin A derivatives, growth hormone.', supplied: 'Headache, transient visual obscurations, pulsatile tinnitus, papilledema, CN VI palsy.', syndrome: 'Weight loss, acetazolamide. If vision is threatened: optic nerve sheath fenestration, shunt or, in selected cases, venous stenting.', imaging: 'Normal or slit ventricles, empty sella, flattened posterior globes. MRV is required to exclude CVT.', pearl: 'Opening pressure ≥25 cmH₂O with normal CSF content. Untreated risk is permanent vision loss.' },
+        'colloid-cyst': { kind: 'path', name: 'Colloid Cyst', tag: 'Block · Foramen of Monro', tagClass: 'badge-csf', segments: 'Benign cyst in the anterior roof of the 3rd ventricle; blocks both foramina of Monro, sometimes intermittently.', branches: 'Developmental; usually found in adults.', supplied: 'Sudden headaches that vary with head position, drop attacks, sudden loss of consciousness.', syndrome: 'Resection if symptomatic or obstructing; urgent ventricular drainage if acute.', imaging: 'Round, usually hyperdense on CT, at Monro. Both lateral ventricles dilate; 3rd and 4th do not.', pearl: 'A benign lesion that can cause sudden death.' },
+        'aqueductal-stenosis': { kind: 'path', name: 'Aqueductal Stenosis', tag: 'Block · Aqueduct', tagClass: 'badge-csf', segments: 'Narrowed aqueduct stops flow from the 3rd to the 4th ventricle.', branches: 'Congenital (including X-linked L1CAM), congenital infection, gliosis after hemorrhage, tectal glioma.', supplied: 'Infant: enlarging head, sunsetting eyes. Adult: chronic headache, gait or cognitive change.', syndrome: 'ETV is often preferred, since absorption downstream is intact; otherwise VP shunt.', imaging: 'Lateral + 3rd ventricles large, 4th normal. Look for a tectal mass.', pearl: 'X-linked form: boy with hydrocephalus and adducted thumbs.' },
+        'pineal-mass': { kind: 'path', name: 'Pineal Region Mass & Parinaud Syndrome', tag: 'Block · Aqueduct / Tectum', tagClass: 'badge-csf', segments: 'Mass compresses the tectum and aqueduct.', branches: 'Germinoma (most common, young males), pineal parenchymal tumors, other germ cell tumors.', supplied: 'Upgaze palsy, light–near dissociation, convergence–retraction nystagmus, lid retraction, plus raised ICP.', syndrome: 'ETV with biopsy in one procedure where suitable; germinomas are very radiosensitive.', imaging: 'Triventricular hydrocephalus. Check serum/CSF AFP and β-hCG.', pearl: 'The vein of Galen and internal cerebral veins drape this region, which makes surgery hazardous.' },
+        'fourth-tumors': { kind: 'path', name: 'Fourth Ventricle Tumors', tag: 'Block · 4th Ventricle', tagClass: 'badge-csf', segments: 'Posterior fossa mass fills or compresses the 4th ventricle.', branches: 'Medulloblastoma (vermis/roof, child), ependymoma (floor), pilocytic astrocytoma (cerebellar cyst + nodule); in adults, metastasis.', supplied: 'Morning headache and vomiting, truncal ataxia, papilledema, CN VI palsy.', syndrome: 'Resection; perioperative EVD or ETV if needed; further therapy by tumor type.', imaging: 'Ependymoma squeezes out through Luschka and Magendie ("plastic"). Medulloblastoma can seed the CSF: image the spine.', pearl: 'Projectile vomiting in a child without GI signs needs neuroimaging.' },
+        'dandy-walker': { kind: 'path', name: 'Dandy–Walker Malformation', tag: 'Congenital', tagClass: 'badge-violet', segments: 'Vermis fails to develop fully; the 4th ventricle balloons into a posterior fossa cyst.', branches: 'Associated with chromosomal disorders, callosal agenesis and cardiac defects.', supplied: 'Infant with macrocephaly, delayed motor milestones, ataxia.', syndrome: 'Shunt the ventricles, the cyst, or both, if hydrocephalus develops.', imaging: 'Large posterior fossa with raised torcula and tentorium.', pearl: 'Dandy–Walker: BIG posterior fossa. Chiari II: SMALL posterior fossa.' },
+        chiari: { kind: 'path', name: 'Chiari Malformations (I & II)', tag: 'Congenital · Foramen Magnum', tagClass: 'badge-violet', segments: 'Hindbrain herniation crowds the foramen magnum and disturbs CSF flow.', branches: 'Type I: tonsils ≥5 mm below foramen magnum ± syringomyelia. Type II: vermis and brainstem descend, with myelomeningocele.', supplied: 'I: cough headache, neck pain, cape-like pain/temperature loss. II: infant with spina bifida, hydrocephalus, apnea or poor feeding.', syndrome: 'I: decompression if symptomatic. II: close the spinal defect; many need a shunt or ETV.', imaging: 'Low tonsils also occur in intracranial hypotension. Look for brain sag before calling it Chiari I.', pearl: 'Syrinx in a young adult: check the foramen magnum.' },
+        ivh: { kind: 'path', name: 'Intraventricular Hemorrhage (IVH)', tag: 'Hemorrhage', tagClass: 'badge-arterial', segments: 'Blood blocks the narrow channels early and scars the granulations later.', branches: 'Preterm: germinal matrix (caudothalamic groove), highest risk <32 weeks. Adult: hypertensive thalamic/caudate ICH, aneurysm, AVM, trauma.', supplied: 'Preterm: often silent, or apnea and full fontanelle. Adult: headache, vomiting, falling consciousness.', syndrome: 'Supportive care; EVD for acute hydrocephalus; some need a permanent shunt.', imaging: 'Preterm grades: I germinal matrix only; II IVH, no dilation; III IVH with dilation; IV parenchymal involvement (venous infarct).', pearl: 'Preterm infants are screened with cranial ultrasound through the anterior fontanelle.' },
+        cpp: { kind: 'path', name: 'Choroid Plexus Papilloma', tag: 'Overproduction', tagClass: 'badge-arterial', segments: 'WHO grade 1 tumor of choroid plexus epithelium that oversecretes CSF; may also obstruct.', branches: 'Mostly young children. Carcinoma is linked to Li–Fraumeni syndrome (TP53).', supplied: 'Infant with rapidly enlarging head and raised ICP.', syndrome: 'Complete resection is usually curative; it is very vascular.', imaging: 'Lobulated, avidly enhancing "cauliflower" mass. Child: atrium of lateral ventricle. Adult: 4th ventricle.', pearl: 'The classic example of hydrocephalus from too much CSF.' },
+        ventriculitis: { kind: 'path', name: 'Ventriculitis', tag: 'Infection', tagClass: 'badge-watershed', segments: 'Infection of the ependyma and ventricular CSF.', branches: 'EVD or shunt infection (staphylococci, Gram-negatives), meningitis, ruptured brain abscess.', supplied: 'Fever, falling consciousness, meningism; may be subtle in a patient with a drain.', syndrome: 'Remove or replace the hardware, IV antibiotics; intraventricular antibiotics in selected cases.', imaging: 'Debris layering in the occipital horns that restricts on DWI, plus ependymal enhancement.', pearl: 'Abscess with sudden collapse: suspect rupture into the ventricle.' },
+        sih: { kind: 'path', name: 'Spontaneous Intracranial Hypotension', tag: 'Low CSF Volume', tagClass: 'badge-violet', segments: 'Spinal CSF leak lowers CSF volume; the brain sags and veins engorge to compensate (Monro–Kellie).', branches: 'Dural tear, nerve root diverticulum, CSF–venous fistula; connective tissue disorders.', supplied: 'Headache worse upright and better lying down, neck pain, muffled hearing, CN VI palsy.', syndrome: 'Bed rest and fluids, epidural blood patch, then targeted repair.', imaging: 'SEEPS: Subdural collections, Enhancement of pachymeninges, Engorged veins, Pituitary enlargement, Sagging brain.', pearl: 'Opening pressure may be normal, so a normal reading does not exclude it.' },
+        'cvt-icp': { kind: 'path', name: 'Venous Sinus Thrombosis & Raised ICP', tag: 'Venous–CSF Link', tagClass: 'badge-venous', segments: 'Clot raises sinus pressure → CSF cannot cross the granulations, and brain blood volume rises.', branches: 'Estrogen, pregnancy/puerperium, thrombophilia, dehydration, mastoiditis.', supplied: 'May be only headache, papilledema and CN VI palsy, with no focal deficit.', syndrome: 'Anticoagulation, even with hemorrhagic venous infarction. Protect vision.', imaging: 'Ventricles are usually normal or small, because pressure rises on both sides. Order CTV/MRV before diagnosing IIH.', pearl: 'Deep venous thrombosis can cause hydrocephalus when swollen thalami block the 3rd ventricle.' },
+        'csf-diversion': { kind: 'path', name: 'CSF Diversion: EVD, ETV, Shunt', tag: 'Treatment', tagClass: 'badge-deep', segments: 'Bypass the block, or bypass absorption.', branches: 'EVD: temporary, usually right frontal (Kocher point). ETV: opens the 3rd ventricle floor to the interpeduncular cistern. VP shunt: ventricle to peritoneum.', supplied: 'Shunt failure looks like the original hydrocephalus: headache, vomiting, drowsiness, upgaze palsy.', syndrome: 'ETV suits blocks at or below the aqueduct with working absorption. Shunts suit communicating forms and NPH.', imaging: 'Compare with the baseline scan: some failing shunts do not show larger ventricles. Overdrainage → subdurals, slit ventricles.', pearl: 'The basilar artery lies just beneath the ETV opening: its injury is the most feared complication.' }
       };
 
-      /* ---------- QUIZ DATA (10 QUESTIONS) ---------- */
+      /* ---------- QUIZ DATA (16 QUESTIONS) ---------- */
       const QUIZ = [
         { cat:'arterial', q:'A 68-year-old man develops acute contralateral leg weakness (greater than arm), urinary incontinence, and profound abulia. Which artery is most likely occluded?', opts:['MCA superior division','Anterior cerebral artery (ACA)','MCA inferior division','Posterior cerebral artery (PCA)'], ans:1, exp:'ACA supplies the medial frontal/parietal paracentral lobule (leg > arm) and medial frontal cortex (abulia, urinary incontinence).', targetTab:'territories', targetId:'terr-aca' },
         { cat:'arterial', q:'A patient presents with fluent, nonsensical speech (Wernicke\'s aphasia) and impaired comprehension, with NO limb weakness. Which vessel is most likely affected?', opts:['Dominant MCA superior division','Dominant MCA stem (M1)','Dominant MCA inferior division','ACA A2 segment'], ans:2, exp:'Dominant MCA inferior division supplies Wernicke\'s area (superior/middle temporal) while sparing the primary motor cortex.', targetTab:'territories', targetId:'terr-mca-inf' },
@@ -1785,7 +2128,13 @@
         { cat:'perforator', q:'A patient with vertigo, ipsilateral Horner\'s syndrome, and crossed pain/temp loss ALSO has ipsilateral facial droop (CN VII) and acute sensorineural hearing loss (CN VIII). Which artery is occluded?', opts:['PICA','AICA','SCA','ASA'], ans:1, exp:'AICA supplies the lateral inferior pons and typically gives off the labyrinthine (internal auditory) artery, distinguishing it from Wallenberg (PICA).', targetTab:'arterial', targetId:'aica' },
         { cat:'venous', q:'A postpartum woman presents with severe headache, seizures, and non-contrast CT showing bilateral parasagittal frontal-parietal hemorrhagic infarcts. Most likely occluded structure?', opts:['Superior sagittal sinus (SSS)','Straight sinus','Left transverse sinus','Cavernous sinus'], ans:0, exp:'SSS thrombosis produces bilateral/alternating parasagittal hemorrhagic infarcts with prominent vasogenic edema and seizures.', targetTab:'venous', targetId:'sss' },
         { cat:'venous', q:'A patient with severe sinusitis develops painful ophthalmoplegia. Which cranial nerve is most vulnerable EARLY, and which trigeminal division is typically SPARED?', opts:['CN III affected first; V1 spared','CN VI affected first; V3 spared','CN IV affected first; V2 spared','CN V1 affected first; VI spared'], ans:1, exp:'CN VI runs free inside the cavernous sinus lumen and fails earliest. CN V3 exits via foramen ovale outside the sinus and is spared.', targetTab:'venous', targetId:'cn6' },
-        { cat:'venous', q:'On MRV, a healthy patient has a very small left transverse sinus with no headache or parenchymal lesion. What is the single best next step to avoid misdiagnosing CVT?', opts:['Start lifelong anticoagulation','Check bony transverse/sigmoid groove on CT','Order immediate DSA','Treat as Artery of Percheron'], ans:1, exp:'Unilateral hypoplasia/aplasia occurs in ~20–39% (right dominant ~58–68%). A small bony groove on CT confirms benign hypoplasia.', targetTab:'venous', targetId:'transverse-sinus' }
+        { cat:'venous', q:'On MRV, a healthy patient has a very small left transverse sinus with no headache or parenchymal lesion. What is the single best next step to avoid misdiagnosing CVT?', opts:['Start lifelong anticoagulation','Check bony transverse/sigmoid groove on CT','Order immediate DSA','Treat as Artery of Percheron'], ans:1, exp:'Unilateral hypoplasia/aplasia occurs in ~20–39% (right dominant ~58–68%). A small bony groove on CT confirms benign hypoplasia.', targetTab:'venous', targetId:'transverse-sinus' },
+        { cat:'csf', q:'An infant has an enlarging head. MRI shows dilated lateral and third ventricles with a normal-sized fourth ventricle. Where is the obstruction?', opts:['Foramen of Monro','Cerebral aqueduct','Foramina of Luschka and Magendie','Arachnoid granulations'], ans:1, exp:'Everything upstream of a block dilates. Large lateral + 3rd with a normal 4th ventricle places it at the aqueduct.', targetTab:'ventricles', targetSub:'vent-pathology', targetId:'aqueductal-stenosis' },
+        { cat:'csf', q:'A 38-year-old has sudden severe headaches that change with head position and has had drop attacks. CT shows a round hyperdense lesion in the anterior roof of the third ventricle. Which ventricles are expected to be dilated?', opts:['Fourth only','All four','Both lateral ventricles only','Lateral and third ventricles'], ans:2, exp:'A colloid cyst blocks both foramina of Monro, so both lateral ventricles dilate while the 3rd and 4th do not.', targetTab:'ventricles', targetSub:'vent-pathology', targetId:'colloid-cyst' },
+        { cat:'csf', q:'A 74-year-old has a shuffling "magnetic" gait, urinary urgency and slowed thinking. MRI shows ventriculomegaly with tight high-convexity sulci; opening pressure is 14 cmH₂O. Which finding best predicts benefit from a shunt?', opts:['Papilledema','Better gait after removing 30–50 mL of CSF','Wide sulci over the convexity','Raised CSF protein'], ans:1, exp:'This is normal pressure hydrocephalus. Improved gait after a high-volume tap predicts shunt response. Wide convexity sulci would suggest atrophy instead.', targetTab:'ventricles', targetSub:'vent-pathology', targetId:'nph' },
+        { cat:'csf', q:'Ten days after an aneurysmal subarachnoid hemorrhage a patient becomes drowsy. CT shows all four ventricles are enlarged. What is the main mechanism?', opts:['CSF overproduction','Aqueductal stenosis','Impaired CSF absorption at the arachnoid granulations','Loss of brain tissue'], ans:2, exp:'Blood products impair CSF circulation and absorption, causing communicating hydrocephalus with all four ventricles enlarged.', targetTab:'ventricles', targetSub:'vent-pathology', targetId:'hydro-communicating' },
+        { cat:'csf', q:'A 27-year-old woman with obesity, taking an estrogen-containing contraceptive, has headache, papilledema and a CN VI palsy. CT is normal with small ventricles. What must be done before diagnosing IIH?', opts:['MR or CT venography','EEG','Carotid ultrasound','Endoscopic third ventriculostomy'], ans:0, exp:'Venous sinus thrombosis raises sinus pressure, blocks CSF absorption and can look identical to IIH. Venography must exclude it.', targetTab:'ventricles', targetSub:'vent-pathology', targetId:'cvt-icp' },
+        { cat:'csf', q:'Where is choroid plexus normally ABSENT?', opts:['Atrium of the lateral ventricle','Roof of the third ventricle','Temporal horn','Occipital horn'], ans:3, exp:'The occipital horns, frontal horns and aqueduct have no choroid plexus. The atrium holds the largest tuft (glomus).', targetTab:'ventricles', targetSub:'vent-anatomy', targetId:'choroid-plexus' }
       ];
 
       /* ---------- HELPERS ---------- */
@@ -1831,13 +2180,25 @@
         });
       });
 
+      function switchSub(name) {
+        const btn = $(`.sub-tab-btn[data-sub="${name}"]`);
+        if (btn) btn.click();
+      }
+
       /* ---------- INSPECTOR PANEL ---------- */
+      const FIELD_LABELS = {
+        vessel: ['Segments / Pathway', 'Key Branches / Tributaries', 'Supplied / Drained Structures', 'Classic Clinical Syndrome'],
+        anat: ['Location & Boundaries', 'Connections', 'Contents & Function', 'When It Goes Wrong'],
+        phys: ['Key Numbers', 'How It Works', 'Purpose / Compensation', 'Clinical Effect'],
+        path: ['Mechanism', 'Causes & Associations', 'Clinical Picture', 'Management']
+      };
       const inspector = $('#inspector');
       const inspectorContent = $('#inspectorContent');
 
       function openInspector(id) {
         const item = DB[id];
         if (!item) return;
+        const labels = FIELD_LABELS[item.kind || 'vessel'];
         inspectorContent.innerHTML = `
           <div class="inspector-header">
             <div>
@@ -1846,10 +2207,10 @@
             </div>
             <button class="inspector-close" id="closeInspector" aria-label="Close">×</button>
           </div>
-          <div class="ins-section"><div class="ins-label">Segments / Pathway</div><p class="ins-text">${item.segments}</p></div>
-          <div class="ins-section"><div class="ins-label">Key Branches / Tributaries</div><p class="ins-text">${item.branches}</p></div>
-          <div class="ins-section"><div class="ins-label">Supplied / Drained Structures</div><p class="ins-text">${item.supplied}</p></div>
-          <div class="ins-section"><div class="ins-label">Classic Clinical Syndrome</div><p class="ins-text">${item.syndrome}</p></div>
+          <div class="ins-section"><div class="ins-label">${labels[0]}</div><p class="ins-text">${item.segments}</p></div>
+          <div class="ins-section"><div class="ins-label">${labels[1]}</div><p class="ins-text">${item.branches}</p></div>
+          <div class="ins-section"><div class="ins-label">${labels[2]}</div><p class="ins-text">${item.supplied}</p></div>
+          <div class="ins-section"><div class="ins-label">${labels[3]}</div><p class="ins-text">${item.syndrome}</p></div>
           <div class="ins-callout pitfall"><strong>Imaging Note / Pitfall:</strong> ${item.imaging}</div>
           <div class="ins-callout"><strong>High-Yield Pearl:</strong> ${item.pearl}</div>
         `;
@@ -1868,6 +2229,7 @@
         if (!target) return;
         const jumpTab = target.getAttribute('data-jump-tab');
         if (jumpTab) switchTab(jumpTab);
+        if (target.dataset.jumpSub) switchSub(target.dataset.jumpSub);
         $$('.is-selected').forEach(el => el.classList.remove('is-selected'));
         if (target.classList.contains('svg-node')) target.classList.add('is-selected');
         openInspector(target.dataset.select);
@@ -1892,7 +2254,7 @@
         const q = searchInput.value.trim().toLowerCase();
         if (!q) { searchResults.classList.remove('open'); return; }
         const matches = Object.entries(DB).filter(([_, v]) =>
-          (v.name + ' ' + v.segments + ' ' + v.branches + ' ' + v.syndrome + ' ' + v.pearl).toLowerCase().includes(q)
+          (v.name + ' ' + v.segments + ' ' + v.branches + ' ' + v.syndrome + ' ' + v.pearl + ' ' + (v.kind ? v.tag + ' ' + v.supplied : '')).toLowerCase().includes(q)
         ).slice(0, 8);
         if (!matches.length) {
           searchResults.innerHTML = '<div class="search-item"><span class="search-item-meta">No matching structures found.</span></div>';
@@ -1984,6 +2346,32 @@
         if (active) openInspector('cn6');
       });
 
+      /* ---------- CSF FLOW & OBSTRUCTION SIMULATOR ---------- */
+      $('#toggleCsfFlow').addEventListener('click', function () {
+        this.classList.toggle('active');
+        $('#csfStage').classList.toggle('show-flow');
+      });
+      const CSF_BLOCKS = {
+        none: { step: 9, dilated: [], text: '<strong>Normal flow:</strong> lateral ventricles → Monro → 3rd ventricle → aqueduct → 4th ventricle → Luschka / Magendie → subarachnoid space → arachnoid granulations → superior sagittal sinus. Pick a block above to see which chambers enlarge.' },
+        monro: { step: 0, at: [273, 162], dilated: ['lat'], text: '<strong>Both foramina of Monro blocked</strong> (e.g. colloid cyst): both lateral ventricles dilate; 3rd and 4th stay normal. If only one side is blocked, only that lateral ventricle dilates.' },
+        aqueduct: { step: 1, at: [389, 221], dilated: ['lat', 'third'], text: '<strong>Aqueduct blocked</strong> (aqueductal stenosis, pineal or tectal mass): lateral and 3rd ventricles dilate; 4th stays normal. Obstructive, triventricular pattern.' },
+        outlets: { step: 2, at: [424, 325], dilated: ['lat', 'third', 'fourth'], text: '<strong>4th ventricle outlets blocked</strong> (tumor, scarring after infection): all four ventricles dilate. Still obstructive, because CSF cannot leave the ventricles.' },
+        granulations: { step: 3, at: [358, 36], dilated: ['lat', 'third', 'fourth'], text: '<strong>Absorption impaired</strong> (after subarachnoid hemorrhage or meningitis): all four ventricles dilate, but they still connect to the subarachnoid space. This is communicating hydrocephalus.' }
+      };
+      function setCsfBlock(key) {
+        const b = CSF_BLOCKS[key];
+        $$('#csfBlockGroup .pill').forEach(p => p.classList.toggle('active', p.dataset.block === key));
+        $$('#csfStage .csf-chamber').forEach(c => c.classList.toggle('dilated', b.dilated.includes(c.dataset.chamber)));
+        $$('#csfStage .flow-overlay').forEach(f => f.classList.toggle('is-blocked', Number(f.dataset.step) > b.step));
+        const mark = $('#csfBlockMark');
+        mark.style.display = b.at ? 'inline' : 'none';
+        if (b.at) mark.setAttribute('transform', `translate(${b.at[0]},${b.at[1]})`);
+        $('#csfBlockInfo').innerHTML = b.text;
+        $('#csfBlockInfo').classList.toggle('pitfall', key !== 'none');
+      }
+      $$('#csfBlockGroup .pill').forEach(p => p.addEventListener('click', () => setCsfBlock(p.dataset.block)));
+      setCsfBlock('none');
+
       /* ---------- LOCALIZATION QUIZ ENGINE ---------- */
       let qFilter = 'all', qIdx = 0, score = 0, answered = 0, streak = 0;
       const getFilteredQuiz = () => qFilter === 'all' ? QUIZ : QUIZ.filter(x => x.cat === qFilter);
@@ -2029,6 +2417,7 @@
             `;
             $('#viewInAtlasBtn').addEventListener('click', () => {
               switchTab(item.targetTab);
+              if (item.targetSub) switchSub(item.targetSub);
               openInspector(item.targetId);
             });
             $('#nextQBtn').addEventListener('click', () => { qIdx++; renderQuiz(); });

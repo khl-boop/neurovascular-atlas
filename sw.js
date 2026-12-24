@@ -1,5 +1,5 @@
 // Bump VERSION whenever you change any file, so phones pick up the update.
-const VERSION = 'nv-atlas-v1';
+const VERSION = 'nv-atlas-v2';
 const FILES = [
   './',
   './index.html',
