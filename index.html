@@ -4,15 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#141b2d" />
-  <meta name="description" content="Offline cerebral arterial, venous &amp; ventricular board-exam guide" />
+  <meta name="description" content="Offline neurology board-exam guide: cerebral vessels, ventricles &amp; cranial nerves" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="NV Atlas" />
-  <title>NeuroVascular Atlas — Cerebral Arterial, Venous &amp; Ventricular Guide</title>
+  <meta name="apple-mobile-web-app-title" content="NeuroAtlas" />
+  <title>NeuroAtlas — Vessels, Ventricles &amp; Cranial Nerves</title>
   <style>
     /* ============================================================
        DESIGN TOKENS & THEMING
@@ -273,6 +273,7 @@
     .tab-btn[data-tab="venous"].active { border-bottom-color: var(--venous); }
     .tab-btn[data-tab="territories"].active { border-bottom-color: var(--watershed); }
     .tab-btn[data-tab="ventricles"].active { border-bottom-color: var(--csf); }
+    .tab-btn[data-tab="cranial"].active { border-bottom-color: var(--watershed); }
     .tab-btn[data-tab="quiz"].active { border-bottom-color: var(--violet); }
 
     /* ============================================================
@@ -724,6 +725,29 @@
     .csf-steps span { display: block; font-size: 12px; color: var(--text-secondary); }
 
     /* ============================================================
+       CRANIAL NERVES
+    ============================================================ */
+    .mini-card.cn:hover { border-color: var(--violet); }
+    .svg-node.cn-node:hover { filter: drop-shadow(0 0 6px rgba(124, 58, 237, 0.6)); }
+    #cnStage svg { max-height: 640px; }
+    .cn-art { fill: var(--arterial); font-size: 10px; paint-order: stroke; stroke: var(--bg-surface); stroke-width: 3px; }
+    .lab-stage { margin: 10px 0; }
+    .lab-stage svg { max-height: 300px; }
+    .eye-move { transition: transform .35s ease; }
+    @keyframes eyeBeat { 0%, 100% { transform: translateX(0); } 70% { transform: translateX(-7px); } }
+    .beating { animation: eyeBeat .55s linear infinite; }
+    @media (prefers-reduced-motion: reduce) { .beating { animation: none; } .eye-move { transition: none; } }
+    .vis-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; align-items: center; }
+    .vf-q { fill: #fff; stroke: #c3cbd6; stroke-width: 1; transition: fill .25s; }
+    .vf-q.lost { fill: #1e293b; }
+    .vf-mac { fill: #fff; }
+    @media (max-width: 600px) {
+      #cnStage { overflow-x: auto; padding: 6px; }
+      #cnStage svg { min-width: 560px; }
+      #cnStage .svg-label { font-size: 12.5px; }
+    }
+
+    /* ============================================================
        QUIZ STYLES
     ============================================================ */
     .quiz-option {
@@ -781,16 +805,16 @@
   <header class="app-header">
     <div class="header-top">
       <div class="brand">
-        <div class="brand-icon">NV</div>
+        <div class="brand-icon">N</div>
         <div>
-          <h1>NeuroVascular Atlas</h1>
-          <div class="brand-sub">Cerebral Arterial, Venous &amp; Ventricular Board-Exam Guide</div>
+          <h1>NeuroAtlas</h1>
+          <div class="brand-sub">Vessels, Ventricles &amp; Cranial Nerves · Board-Exam Guide</div>
         </div>
       </div>
 
       <div class="search-wrap">
         <span class="search-icon">⌕</span>
-        <input id="globalSearch" class="search-input" type="text" placeholder="Search artery, vein, segment, CN VI, Heubner, hydrocephalus..." autocomplete="off" />
+        <input id="globalSearch" class="search-input" type="text" placeholder="Search artery, vein, CN VII, Horner, hydrocephalus..." autocomplete="off" />
         <div id="searchResults" class="search-results"></div>
       </div>
 
@@ -810,7 +834,8 @@
       <button class="tab-btn" data-tab="territories">3. Territories &amp; Perforators</button>
       <button class="tab-btn" data-tab="venous">4. Venous &amp; Cavernous</button>
       <button class="tab-btn" data-tab="ventricles">5. Ventricles &amp; CSF</button>
-      <button class="tab-btn" data-tab="quiz">6. Localization Quiz</button>
+      <button class="tab-btn" data-tab="cranial">6. Cranial Nerves</button>
+      <button class="tab-btn" data-tab="quiz">7. Localization Quiz</button>
     </nav>
   </header>
 
@@ -927,6 +952,10 @@
             <button class="jump-chip" data-jump-tab="ventricles" data-jump-sub="vent-anatomy" data-select="aqueduct"><span class="dot" style="background:var(--csf)"></span>Cerebral Aqueduct</button>
             <button class="jump-chip" data-jump-tab="ventricles" data-jump-sub="vent-pathology" data-select="hydro-obstructive"><span class="dot" style="background:var(--csf)"></span>Hydrocephalus</button>
             <button class="jump-chip" data-jump-tab="ventricles" data-jump-sub="vent-pathology" data-select="nph"><span class="dot" style="background:var(--csf)"></span>NPH</button>
+            <button class="jump-chip" data-jump-tab="cranial" data-jump-sub="cn-map" data-select="cn3"><span class="dot" style="background:var(--violet)"></span>CN III &amp; Brainstem Map</button>
+            <button class="jump-chip" data-jump-tab="cranial" data-jump-sub="cn-lab" data-select="ino"><span class="dot" style="background:var(--violet)"></span>Eye Movement Lab</button>
+            <button class="jump-chip" data-jump-tab="cranial" data-jump-sub="cn-path" data-select="bells"><span class="dot" style="background:var(--violet)"></span>Bell Palsy</button>
+            <button class="jump-chip" data-jump-tab="cranial" data-jump-sub="cn-path" data-select="horner"><span class="dot" style="background:var(--violet)"></span>Horner Syndrome</button>
           </div>
         </div>
       </section>
@@ -1826,13 +1855,275 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 6: LOCALIZATION QUIZ ==================== -->
+      <!-- ==================== TAB 6: CRANIAL NERVES ==================== -->
+      <section id="tab-cranial" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <div class="sub-tabs" data-group="cranial">
+              <button class="sub-tab-btn active" data-sub="cn-map">Brainstem Map</button>
+              <button class="sub-tab-btn" data-sub="cn-table">Nerves I–XII</button>
+              <button class="sub-tab-btn" data-sub="cn-lab">Eye &amp; Vision Lab</button>
+              <button class="sub-tab-btn" data-sub="cn-nuclei">Nuclei, Foramina &amp; Reflexes</button>
+              <button class="sub-tab-btn" data-sub="cn-path">Syndromes &amp; Pathologies</button>
+            </div>
+          </div>
+
+          <div id="sub-cn-map" class="sub-panel active">
+            <div class="svg-toolbar">
+              <span class="card-subtitle">Front view of the brainstem. Tap a nerve or its label.</span>
+              <button id="toggleCnArteries" class="btn btn-sm btn-arterial" aria-pressed="false">Show arteries</button>
+            </div>
+            <div class="svg-stage" id="cnStage">
+              <div class="recall-banner">Recall Mode Active: Labels are hidden. Click any nerve to identify it.</div>
+              <svg viewBox="0 0 600 530" role="img" aria-label="Ventral brainstem with cranial nerves I to XII">
+<g fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="2" stroke-linejoin="round">
+<path d="M236,440 C240,380 226,350 224,322 L336,322 C334,350 320,380 324,440 L310,522 L250,522 Z"/>
+<path d="M222,214 C222,190 214,166 226,146 L270,150 L280,196 L290,150 L334,146 C346,166 338,190 338,214 Z"/>
+<path d="M194,226 C206,204 354,204 366,226 C380,262 372,300 350,318 C310,328 250,328 210,318 C188,300 180,262 194,226 Z"/>
+<ellipse cx="242" cy="358" rx="9" ry="24"/><ellipse cx="318" cy="358" rx="9" ry="24"/>
+<path d="M280,324 L280,520 M268,326 L272,420 M292,326 L288,420" fill="none" stroke-width="1.2"/><circle cx="280" cy="138" r="6"/></g>
+<text x="280" y="180" text-anchor="middle" class="svg-label-sub" style="font-size:8.5px">Midbrain</text><text x="218" y="286" text-anchor="middle" class="svg-label-sub">Pons</text><text x="280" y="400" text-anchor="middle" class="svg-label-sub">Medulla</text><text x="280" y="494" text-anchor="middle" class="svg-label-sub">Cord</text>
+<g class="svg-node cn-node" data-select="cn1" fill="none" stroke="var(--deep)" stroke-linecap="round"><g><path d="M258,86 C246,66 240,46 236,24" stroke="transparent" stroke-width="16"/><path d="M258,86 C246,66 240,46 236,24" stroke-width="8"/></g><g transform="translate(560,0) scale(-1,1)"><path d="M258,86 C246,66 240,46 236,24" stroke="transparent" stroke-width="16"/><path d="M258,86 C246,66 240,46 236,24" stroke-width="8"/></g></g>
+<g class="svg-node" data-select="cn1"><rect x="106" y="16" width="112" height="19" fill="transparent"/><text x="214" y="30" text-anchor="end" class="svg-label">I Olfactory</text></g>
+<text x="346" y="30" class="svg-label-sub cn-exit">Cribriform plate</text>
+<g class="svg-node cn-node" data-select="cn2" fill="none" stroke="var(--deep)" stroke-linecap="round"><g><path d="M278,112 C258,102 236,88 208,74" stroke="transparent" stroke-width="16"/><path d="M278,112 C258,102 236,88 208,74" stroke-width="12"/><path d="M276,114 C254,124 234,132 216,146" stroke="transparent" stroke-width="16"/><path d="M276,114 C254,124 234,132 216,146" stroke-width="12"/></g><g transform="translate(560,0) scale(-1,1)"><path d="M278,112 C258,102 236,88 208,74" stroke="transparent" stroke-width="16"/><path d="M278,112 C258,102 236,88 208,74" stroke-width="12"/><path d="M276,114 C254,124 234,132 216,146" stroke="transparent" stroke-width="16"/><path d="M276,114 C254,124 234,132 216,146" stroke-width="12"/></g></g>
+<g class="svg-node" data-select="cn2"><rect x="88" y="68" width="112" height="19" fill="transparent"/><text x="196" y="82" text-anchor="end" class="svg-label">II Optic</text></g>
+<text x="364" y="82" class="svg-label-sub cn-exit">Optic canal</text>
+<g class="svg-node cn-node" data-select="cn3" fill="none" stroke="var(--watershed)" stroke-linecap="round"><g><path d="M270,202 C256,188 226,174 178,158" stroke="transparent" stroke-width="16"/><path d="M270,202 C256,188 226,174 178,158" stroke-width="6"/></g><g transform="translate(560,0) scale(-1,1)"><path d="M270,202 C256,188 226,174 178,158" stroke="transparent" stroke-width="16"/><path d="M270,202 C256,188 226,174 178,158" stroke-width="6"/></g></g>
+<g class="svg-node" data-select="cn3"><rect x="60" y="148" width="112" height="19" fill="transparent"/><text x="168" y="162" text-anchor="end" class="svg-label">III Oculomotor</text></g>
+<text x="392" y="162" class="svg-label-sub cn-exit">Sup. orbital fissure</text>
+<g class="svg-node cn-node" data-select="cn4" fill="none" stroke="var(--watershed)" stroke-linecap="round"><g><path d="M221,186 C208,194 196,196 178,194" stroke="transparent" stroke-width="16"/><path d="M221,186 C208,194 196,196 178,194" stroke-width="3.5"/></g><g transform="translate(560,0) scale(-1,1)"><path d="M221,186 C208,194 196,196 178,194" stroke="transparent" stroke-width="16"/><path d="M221,186 C208,194 196,196 178,194" stroke-width="3.5"/></g></g>
+<g class="svg-node" data-select="cn4"><rect x="60" y="178" width="112" height="19" fill="transparent"/><text x="168" y="192" text-anchor="end" class="svg-label">IV Trochlear</text></g>
+<text x="392" y="192" class="svg-label-sub cn-exit">Sup. orbital fissure</text>
+<g class="svg-node cn-node" data-select="cn5" fill="none" stroke="var(--violet)" stroke-linecap="round"><g><path d="M193,250 L160,240" stroke="transparent" stroke-width="16"/><path d="M193,250 L160,240" stroke-width="11"/><path d="M160,240 L138,226 M160,240 L134,242 M160,240 L138,258" stroke="transparent" stroke-width="16"/><path d="M160,240 L138,226 M160,240 L134,242 M160,240 L138,258" stroke-width="4.95"/></g><g transform="translate(560,0) scale(-1,1)"><path d="M193,250 L160,240" stroke="transparent" stroke-width="16"/><path d="M193,250 L160,240" stroke-width="11"/><path d="M160,240 L138,226 M160,240 L134,242 M160,240 L138,258" stroke="transparent" stroke-width="16"/><path d="M160,240 L138,226 M160,240 L134,242 M160,240 L138,258" stroke-width="4.95"/></g></g>
+<g class="svg-node" data-select="cn5"><rect x="16" y="232" width="112" height="19" fill="transparent"/><text x="124" y="246" text-anchor="end" class="svg-label">V Trigeminal</text></g>
+<text x="436" y="246" class="svg-label-sub cn-exit">SOF · Rotundum · Ovale</text>
+<g class="svg-node cn-node" data-select="cn6" fill="none" stroke="var(--watershed)" stroke-linecap="round"><g><path d="M266,314 C254,290 246,262 236,226" stroke="transparent" stroke-width="16"/><path d="M266,314 C254,290 246,262 236,226" stroke-width="5"/></g><g transform="translate(560,0) scale(-1,1)"><path d="M266,314 C254,290 246,262 236,226" stroke="transparent" stroke-width="16"/><path d="M266,314 C254,290 246,262 236,226" stroke-width="5"/></g></g>
+<g class="svg-node cn-node" data-select="cn7" fill="none" stroke="var(--violet)" stroke-linecap="round"><g><path d="M208,308 L150,284" stroke="transparent" stroke-width="16"/><path d="M208,308 L150,284" stroke-width="6"/></g><g transform="translate(560,0) scale(-1,1)"><path d="M208,308 L150,284" stroke="transparent" stroke-width="16"/><path d="M208,308 L150,284" stroke-width="6"/></g></g>
+<g class="svg-node" data-select="cn7"><rect x="34" y="272" width="112" height="19" fill="transparent"/><text x="142" y="286" text-anchor="end" class="svg-label">VII Facial</text></g>
+<text x="418" y="286" class="svg-label-sub cn-exit">Int. acoustic → stylomastoid</text>
+<g class="svg-node cn-node" data-select="cn8" fill="none" stroke="var(--deep)" stroke-linecap="round"><g><path d="M206,316 L150,310" stroke="transparent" stroke-width="16"/><path d="M206,316 L150,310" stroke-width="6"/></g><g transform="translate(560,0) scale(-1,1)"><path d="M206,316 L150,310" stroke="transparent" stroke-width="16"/><path d="M206,316 L150,310" stroke-width="6"/></g></g>
+<g class="svg-node" data-select="cn8"><rect x="34" y="299" width="112" height="19" fill="transparent"/><text x="142" y="313" text-anchor="end" class="svg-label">VIII Vestibulocochlear</text></g>
+<text x="418" y="313" class="svg-label-sub cn-exit">Int. acoustic meatus</text>
+<g class="svg-node cn-node" data-select="cn9" fill="none" stroke="var(--violet)" stroke-linecap="round"><g><path d="M229,342 L150,336" stroke="transparent" stroke-width="16"/><path d="M229,342 L150,336" stroke-width="5"/></g><g transform="translate(560,0) scale(-1,1)"><path d="M229,342 L150,336" stroke="transparent" stroke-width="16"/><path d="M229,342 L150,336" stroke-width="5"/></g></g>
+<g class="svg-node" data-select="cn9"><rect x="34" y="326" width="112" height="19" fill="transparent"/><text x="142" y="340" text-anchor="end" class="svg-label">IX Glossopharyngeal</text></g>
+<text x="418" y="340" class="svg-label-sub cn-exit">Jugular foramen</text>
+<g class="svg-node cn-node" data-select="cn10" fill="none" stroke="var(--violet)" stroke-linecap="round"><g><path d="M228,356 L150,362" stroke="transparent" stroke-width="16"/><path d="M228,356 L150,362" stroke-width="7"/></g><g transform="translate(560,0) scale(-1,1)"><path d="M228,356 L150,362" stroke="transparent" stroke-width="16"/><path d="M228,356 L150,362" stroke-width="7"/></g></g>
+<g class="svg-node" data-select="cn10"><rect x="34" y="352" width="112" height="19" fill="transparent"/><text x="142" y="366" text-anchor="end" class="svg-label">X Vagus</text></g>
+<text x="418" y="366" class="svg-label-sub cn-exit">Jugular foramen</text>
+<g class="svg-node cn-node" data-select="cn11" fill="none" stroke="var(--watershed)" stroke-linecap="round"><g><path d="M252,500 C234,470 222,430 196,404 L150,388" stroke="transparent" stroke-width="16"/><path d="M252,500 C234,470 222,430 196,404 L150,388" stroke-width="5"/><path d="M250,474 L236,466 M248,452 L226,444" stroke="transparent" stroke-width="16"/><path d="M250,474 L236,466 M248,452 L226,444" stroke-width="2.25"/></g><g transform="translate(560,0) scale(-1,1)"><path d="M252,500 C234,470 222,430 196,404 L150,388" stroke="transparent" stroke-width="16"/><path d="M252,500 C234,470 222,430 196,404 L150,388" stroke-width="5"/><path d="M250,474 L236,466 M248,452 L226,444" stroke="transparent" stroke-width="16"/><path d="M250,474 L236,466 M248,452 L226,444" stroke-width="2.25"/></g></g>
+<g class="svg-node" data-select="cn11"><rect x="34" y="378" width="112" height="19" fill="transparent"/><text x="142" y="392" text-anchor="end" class="svg-label">XI Accessory</text></g>
+<text x="418" y="392" class="svg-label-sub cn-exit">Jugular foramen</text>
+<g class="svg-node cn-node" data-select="cn12" fill="none" stroke="var(--watershed)" stroke-linecap="round"><g><path d="M260,372 C248,392 232,414 176,424" stroke="transparent" stroke-width="16"/><path d="M260,372 C248,392 232,414 176,424" stroke-width="5"/></g><g transform="translate(560,0) scale(-1,1)"><path d="M260,372 C248,392 232,414 176,424" stroke="transparent" stroke-width="16"/><path d="M260,372 C248,392 232,414 176,424" stroke-width="5"/></g></g>
+<g class="svg-node" data-select="cn12"><rect x="60" y="416" width="112" height="19" fill="transparent"/><text x="168" y="430" text-anchor="end" class="svg-label">XII Hypoglossal</text></g>
+<text x="392" y="430" class="svg-label-sub cn-exit">Hypoglossal canal</text>
+<path d="M130,264 L242,262" stroke="var(--border-strong)" stroke-width="1.2"/><g class="svg-node" data-select="cn6"><rect x="40" y="255" width="90" height="18" fill="transparent"/><text x="124" y="268" text-anchor="end" class="svg-label">VI Abducens</text></g><text x="436" y="268" class="svg-label-sub cn-exit">Sup. orbital fissure</text>
+<g id="cnArteries" style="display:none" fill="none" stroke="var(--arterial)" stroke-linecap="round">
+<g class="svg-node" data-select="basilar"><path d="M280,322 L280,186" stroke-width="8"/></g>
+<g class="svg-node" data-select="vertebral"><path d="M280,322 C272,350 262,380 246,412 M280,322 C288,350 298,380 314,412" stroke-width="6"/></g>
+<g class="svg-node" data-select="pca"><path d="M280,186 C262,166 236,158 206,148 M280,186 C298,166 324,158 354,148" stroke-width="5"/></g>
+<g class="svg-node" data-select="sca"><path d="M280,214 C256,208 230,206 204,208 M280,214 C304,208 330,206 356,208" stroke-width="4"/></g>
+<g class="svg-node" data-select="aica"><path d="M280,298 C250,300 220,296 186,300 M280,298 C310,300 340,296 374,300" stroke-width="4"/></g>
+<g class="svg-node" data-select="pica"><path d="M265,366 C240,380 216,372 204,350 M295,366 C320,380 344,372 356,350" stroke-width="4"/></g>
+<g class="svg-node" data-select="pcoma"><path d="M242,160 C238,148 240,138 246,126 M318,160 C322,148 320,138 314,126" stroke-width="3.5"/></g>
+<g stroke="none"><text x="360" y="150" class="svg-label cn-art">PCA</text><text x="362" y="212" class="svg-label cn-art">SCA</text><text x="288" y="256" class="svg-label cn-art">Basilar</text><text x="324" y="128" class="svg-label cn-art">PComA</text><text x="336" y="386" class="svg-label cn-art">PICA</text><text x="318" y="418" class="svg-label cn-art">Vertebral</text><text x="296" y="312" class="svg-label cn-art">AICA</text></g></g></svg>
+            </div>
+            <div class="legend-row">
+              <span><i style="background:var(--deep)"></i>Sensory (I, II, VIII)</span>
+              <span><i style="background:var(--watershed)"></i>Motor (III, IV, VI, XI, XII)</span>
+              <span><i style="background:var(--violet)"></i>Mixed (V, VII, IX, X)</span>
+            </div>
+            <div class="ins-callout" style="margin-top:12px"><strong>Where they attach:</strong> I and II belong to the forebrain. Then midbrain III, IV · pons V, with VI, VII, VIII at the pontomedullary junction · medulla IX, X, XII · cervical cord XI. Motor nuclei whose number divides into 12 (III, IV, VI, XII) sit near the <strong>midline</strong>.</div>
+          </div>
+
+          <div id="sub-cn-table" class="sub-panel">
+            <p class="card-subtitle" style="margin-bottom:10px">Tap a row for anatomy, associated structures, bedside test, causes and pearls.</p>
+            <div class="table-wrap"><table>
+              <thead><tr><th>Nerve</th><th>Type</th><th>Skull exit</th><th>Bedside test</th><th>Lesion sign</th></tr></thead>
+              <tbody>
+                <tr class="clickable-row" data-select="cn1"><td><strong>I Olfactory</strong></td><td>Special sensory (smell)</td><td>Cribriform plate</td><td>Each nostril separately with a familiar, non-irritant smell</td><td>Anosmia; food seems tasteless</td></tr>
+                <tr class="clickable-row" data-select="cn2"><td><strong>II Optic</strong></td><td>Special sensory (vision)</td><td>Optic canal</td><td>Acuity, color, fields, pupils, fundus</td><td>Monocular visual loss, RAPD</td></tr>
+                <tr class="clickable-row" data-select="cn3"><td><strong>III Oculomotor</strong></td><td>Motor + parasympathetic</td><td>Superior orbital fissure</td><td>Eye movements, lids, pupils</td><td>"Down and out" eye, ptosis, dilated pupil</td></tr>
+                <tr class="clickable-row" data-select="cn4"><td><strong>IV Trochlear</strong></td><td>Motor</td><td>Superior orbital fissure</td><td>Look down while the eye is turned in</td><td>Vertical diplopia, worse on stairs or reading</td></tr>
+                <tr class="clickable-row" data-select="cn5"><td><strong>V Trigeminal</strong></td><td>Sensory (face) + motor (chewing)</td><td>V1: sup. orbital fissure · V2: f. rotundum · V3: f. ovale</td><td>Light touch and pin in V1–V3, corneal reflex, jaw</td><td>Facial numbness; jaw deviates TOWARD the lesion</td></tr>
+                <tr class="clickable-row" data-select="cn6"><td><strong>VI Abducens</strong></td><td>Motor</td><td>Superior orbital fissure</td><td>Look outward with each eye</td><td>Horizontal diplopia, worse at distance and looking to the affected side</td></tr>
+                <tr class="clickable-row" data-select="cn7"><td><strong>VII Facial</strong></td><td>Motor, taste, parasympathetic</td><td>Internal acoustic meatus → stylomastoid foramen</td><td>Raise brows, close eyes, smile, puff cheeks</td><td>LMN: whole half of face. UMN: forehead spared</td></tr>
+                <tr class="clickable-row" data-select="cn8"><td><strong>VIII Vestibulocochlear</strong></td><td>Special sensory (hearing, balance)</td><td>Internal acoustic meatus (does not leave the skull)</td><td>Whispered voice, Rinne, Weber, head impulse</td><td>Hearing loss, tinnitus, vertigo, nystagmus</td></tr>
+                <tr class="clickable-row" data-select="cn9"><td><strong>IX Glossopharyngeal</strong></td><td>Sensory, taste, motor, parasympathetic</td><td>Jugular foramen</td><td>Gag reflex (afferent), palate sensation</td><td>Reduced gag, loss of posterior tongue taste</td></tr>
+                <tr class="clickable-row" data-select="cn10"><td><strong>X Vagus</strong></td><td>Motor, parasympathetic, sensory</td><td>Jugular foramen</td><td>Say "ah", voice, cough, swallow</td><td>Uvula deviates AWAY from the lesion; hoarse voice</td></tr>
+                <tr class="clickable-row" data-select="cn11"><td><strong>XI Accessory</strong></td><td>Motor</td><td>Enters f. magnum, exits jugular foramen</td><td>Turn head against resistance; shrug</td><td>Weak shrug; weak turning to the OPPOSITE side</td></tr>
+                <tr class="clickable-row" data-select="cn12"><td><strong>XII Hypoglossal</strong></td><td>Motor</td><td>Hypoglossal canal</td><td>Tongue at rest, then protruded</td><td>LMN: deviates TOWARD the lesion, wasted, fasciculating</td></tr>
+              </tbody>
+            </table></div>
+          </div>
+
+          <div id="sub-cn-lab" class="sub-panel">
+            <h3 class="card-title">Eye Movement Simulator</h3>
+            <p class="card-subtitle" style="margin-bottom:8px">You are facing the patient, so the patient's RIGHT eye is on your left. Every lesion is on the patient's right.</p>
+            <div class="pill-group" id="eyeLesion">
+              <button class="pill active" data-lesion="normal">Normal</button><button class="pill" data-lesion="cn3">CN III palsy</button><button class="pill" data-lesion="cn4">CN IV palsy</button><button class="pill" data-lesion="cn6">CN VI palsy</button><button class="pill" data-lesion="ino">INO</button><button class="pill" data-lesion="horner">Horner</button>
+            </div>
+            <div class="svg-stage lab-stage">
+              <svg viewBox="0 36 420 116" role="img" aria-label="Simulated eye positions">
+                <defs><clipPath id="clipR"><path d="M50,80 Q115,20 180,80 Q115,135 50,80 Z"/></clipPath><clipPath id="clipL"><path d="M240,80 Q305,20 370,80 Q305,135 240,80 Z"/></clipPath></defs>
+                <path d="M50,80 Q115,20 180,80 Q115,135 50,80 Z" fill="#fff"/><g clip-path="url(#clipR)"><g id="eyeR" class="eye-move"><g id="eyeRbeat"><circle cx="115" cy="78" r="21" fill="#5b7f95" stroke="#2f4a5a" stroke-width="2"/><circle id="pupilR" cx="115" cy="78" r="8" fill="#0b0f16"/><circle cx="109" cy="71" r="3" fill="#fff"/></g></g><g id="lidR" class="eye-move"><path d="M45,-20 H185 V78 Q115,22 45,78 Z" fill="var(--border-strong)"/></g></g><path d="M50,80 Q115,20 180,80 Q115,135 50,80 Z" fill="none" stroke="var(--text-secondary)" stroke-width="2.5"/><path d="M240,80 Q305,20 370,80 Q305,135 240,80 Z" fill="#fff"/><g clip-path="url(#clipL)"><g id="eyeL" class="eye-move"><g id="eyeLbeat"><circle cx="305" cy="78" r="21" fill="#5b7f95" stroke="#2f4a5a" stroke-width="2"/><circle id="pupilL" cx="305" cy="78" r="8" fill="#0b0f16"/><circle cx="299" cy="71" r="3" fill="#fff"/></g></g><g id="lidL" class="eye-move"><path d="M235,-20 H375 V78 Q305,22 235,78 Z" fill="var(--border-strong)"/></g></g><path d="M240,80 Q305,20 370,80 Q305,135 240,80 Z" fill="none" stroke="var(--text-secondary)" stroke-width="2.5"/><text x="115" y="146" text-anchor="middle" class="svg-label" style="opacity:1">Patient's right</text><text x="305" y="146" text-anchor="middle" class="svg-label" style="opacity:1">Patient's left</text>
+              </svg>
+            </div>
+            <div class="pill-group" id="eyeGaze">
+              <button class="pill active" data-gaze="c">Straight</button><button class="pill" data-gaze="r">Patient's right</button><button class="pill" data-gaze="l">Patient's left</button><button class="pill" data-gaze="u">Up</button><button class="pill" data-gaze="d">Down</button>
+            </div>
+            <div class="ins-callout" id="eyeInfo" aria-live="polite" style="margin-top:12px"></div>
+
+            <h3 class="card-title" style="margin-top:22px">Visual Pathway Simulator</h3>
+            <p class="card-subtitle" style="margin-bottom:8px">Pathway seen from above. Fields are drawn as the patient sees them. Dark = lost vision.</p>
+            <div class="pill-group" id="visSite">
+              <button class="pill active" data-site="none">Intact</button><button class="pill" data-site="nerve">Right optic nerve</button><button class="pill" data-site="chiasm">Chiasm</button><button class="pill" data-site="tract">Right optic tract</button><button class="pill" data-site="meyer">Right Meyer loop</button><button class="pill" data-site="parietal">Right parietal radiation</button><button class="pill" data-site="cortex">Right occipital (PCA)</button>
+            </div>
+            <div class="svg-stage lab-stage">
+              <div class="vis-grid">
+              <svg viewBox="110 10 340 370" role="img" aria-label="Visual pathway from eyes to occipital cortex">
+                <g fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="2"><circle cx="200" cy="45" r="24"/><circle cx="360" cy="45" r="24"/></g>
+                <g fill="none" stroke-width="4" stroke-linecap="round">
+                  <g stroke="var(--venous)"><path d="M212,64 C222,108 250,132 282,150 C310,168 330,190 342,215"/><path d="M372,64 C366,108 340,130 326,154 C336,172 348,192 354,214"/><path d="M354,234 C440,232 436,310 312,352"/><path d="M344,236 C346,284 334,316 306,342"/></g>
+                  <g stroke="var(--watershed)"><path d="M348,64 C338,108 310,132 278,150 C250,168 230,190 218,215"/><path d="M188,64 C194,108 220,130 234,154 C224,172 212,192 206,214"/><path d="M206,234 C120,232 124,310 248,352"/><path d="M216,236 C214,284 226,316 254,342"/></g>
+                </g>
+                <g fill="var(--bg-surface-alt)" stroke="var(--border-strong)" stroke-width="2"><ellipse cx="348" cy="225" rx="17" ry="11"/><ellipse cx="212" cy="225" rx="17" ry="11"/><rect x="284" y="342" width="36" height="24" rx="8"/><rect x="240" y="342" width="36" height="24" rx="8"/></g>
+                <text x="200" y="49" text-anchor="middle" class="svg-label">Left</text><text x="360" y="49" text-anchor="middle" class="svg-label">Right</text>
+                <text x="280" y="124" text-anchor="middle" class="svg-label">Chiasm</text><text x="374" y="218" class="svg-label">LGN</text><text x="280" y="335" text-anchor="middle" class="svg-label">V1</text><text x="418" y="330" text-anchor="middle" class="svg-label">Meyer loop</text>
+                <g id="visMark" style="display:none;pointer-events:none"><circle r="11" fill="var(--arterial)" stroke="#fff" stroke-width="2"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+              </svg>
+              <svg viewBox="0 0 300 170" role="img" aria-label="Visual fields of both eyes">
+                <path class="vf-q" data-q="Llu" d="M75,78 V18 A60,60 0 0 0 15,78 Z"/><path class="vf-q" data-q="Lru" d="M75,78 V18 A60,60 0 0 1 135,78 Z"/><path class="vf-q" data-q="Lld" d="M75,78 V138 A60,60 0 0 1 15,78 Z"/><path class="vf-q" data-q="Lrd" d="M75,78 V138 A60,60 0 0 0 135,78 Z"/><circle class="vf-mac" cx="75" cy="78" r="12" style="display:none"/><circle cx="75" cy="78" r="60" fill="none" stroke="var(--border-strong)" stroke-width="2"/><path class="vf-q" data-q="Rlu" d="M225,78 V18 A60,60 0 0 0 165,78 Z"/><path class="vf-q" data-q="Rru" d="M225,78 V18 A60,60 0 0 1 285,78 Z"/><path class="vf-q" data-q="Rld" d="M225,78 V138 A60,60 0 0 1 165,78 Z"/><path class="vf-q" data-q="Rrd" d="M225,78 V138 A60,60 0 0 0 285,78 Z"/><circle class="vf-mac" cx="225" cy="78" r="12" style="display:none"/><circle cx="225" cy="78" r="60" fill="none" stroke="var(--border-strong)" stroke-width="2"/>
+                <text x="75" y="162" text-anchor="middle" class="svg-label" style="opacity:1">Left eye</text><text x="225" y="162" text-anchor="middle" class="svg-label" style="opacity:1">Right eye</text>
+              </svg>
+              </div>
+            </div>
+            <div class="legend-row"><span><i style="background:var(--venous)"></i>Left visual field → right brain</span><span><i style="background:var(--watershed)"></i>Right visual field → left brain</span></div>
+            <div class="ins-callout" id="visInfo" aria-live="polite" style="margin-top:12px"></div>
+
+            <h3 class="card-title" style="margin:22px 0 8px">Unequal Pupils</h3>
+            <div class="table-wrap"><table>
+              <thead><tr><th>Pattern</th><th>Pupil</th><th>Clue</th></tr></thead>
+              <tbody>
+                <tr class="clickable-row" data-select="cn3"><td><strong>CN III compression</strong></td><td>Large, poorly reactive</td><td>Ptosis, down-and-out eye. Emergency</td></tr>
+                <tr class="clickable-row" data-select="horner"><td><strong>Horner</strong></td><td>Small, reactive</td><td>Difference greater in the dark; mild ptosis</td></tr>
+                <tr class="clickable-row" data-select="cn2"><td><strong>RAPD (Marcus Gunn)</strong></td><td>Equal size</td><td>Both dilate when light swings to the bad eye</td></tr>
+                <tr><td><strong>Adie tonic pupil</strong></td><td>Large, slow</td><td>Better to near than light; absent ankle jerks</td></tr>
+                <tr><td><strong>Argyll Robertson</strong></td><td>Small, irregular, both sides</td><td>Accommodates but does not react to light; neurosyphilis</td></tr>
+                <tr><td><strong>Drug-induced mydriasis</strong></td><td>Very large, fixed</td><td>No ptosis or eye movement problem; does not constrict to pilocarpine 1%</td></tr>
+              </tbody></table></div>
+          </div>
+
+          <div id="sub-cn-nuclei" class="sub-panel">
+            <h3 class="card-title" style="margin-bottom:8px">Brainstem Level by Level</h3>
+            <div class="table-wrap"><table>
+              <thead><tr><th>Level</th><th>Nuclei</th><th>Main supply</th></tr></thead>
+              <tbody>
+                <tr class="clickable-row" data-select="weber"><td><strong>Upper midbrain</strong></td><td>III, Edinger–Westphal; red nucleus nearby</td><td>PCA (P1), basilar tip</td></tr>
+                <tr class="clickable-row" data-select="cn4"><td><strong>Lower midbrain</strong></td><td>IV; MLF</td><td>PCA, SCA</td></tr>
+                <tr class="clickable-row" data-select="cn5"><td><strong>Mid pons</strong></td><td>V motor and principal sensory</td><td>Basilar, SCA, AICA</td></tr>
+                <tr class="clickable-row" data-select="pontine"><td><strong>Lower pons</strong></td><td>VI, VII, superior salivatory; VIII at the junction</td><td>Basilar, AICA</td></tr>
+                <tr class="clickable-row" data-select="medullary"><td><strong>Lateral medulla</strong></td><td>Ambiguus (IX, X), solitarius, spinal V, vestibular</td><td>Vertebral, PICA</td></tr>
+                <tr class="clickable-row" data-select="medullary"><td><strong>Medial medulla</strong></td><td>XII</td><td>Anterior spinal, vertebral</td></tr>
+                <tr class="clickable-row" data-select="cn11"><td><strong>Cord C1–C5</strong></td><td>Spinal accessory (XI)</td><td>Anterior spinal</td></tr>
+              </tbody></table></div>
+
+            <h3 class="card-title" style="margin:18px 0 8px">Skull Base Foramina</h3>
+            <div class="table-wrap"><table>
+              <thead><tr><th>Opening</th><th>Nerves</th><th>Also passing through</th></tr></thead>
+              <tbody>
+                <tr class="clickable-row" data-select="cn1"><td><strong>Cribriform plate</strong></td><td>I</td><td>Anterior ethmoidal vessels nearby</td></tr>
+                <tr class="clickable-row" data-select="cn2"><td><strong>Optic canal</strong></td><td>II</td><td>Ophthalmic artery</td></tr>
+                <tr class="clickable-row" data-select="sof"><td><strong>Superior orbital fissure</strong></td><td>III, IV, V1, VI</td><td>Superior ophthalmic vein, sympathetic fibers</td></tr>
+                <tr class="clickable-row" data-select="cn5"><td><strong>Foramen rotundum</strong></td><td>V2</td><td>–</td></tr>
+                <tr class="clickable-row" data-select="cn-v3"><td><strong>Foramen ovale</strong></td><td>V3, lesser petrosal (IX)</td><td>Accessory meningeal artery</td></tr>
+                <tr><td><strong>Foramen spinosum</strong></td><td>Meningeal branch of V3</td><td>Middle meningeal artery (epidural hematoma)</td></tr>
+                <tr class="clickable-row" data-select="cpa"><td><strong>Internal acoustic meatus</strong></td><td>VII, VIII</td><td>Labyrinthine artery</td></tr>
+                <tr class="clickable-row" data-select="cn7"><td><strong>Stylomastoid foramen</strong></td><td>VII (motor)</td><td>Stylomastoid artery</td></tr>
+                <tr class="clickable-row" data-select="jugular"><td><strong>Jugular foramen</strong></td><td>IX, X, XI</td><td>Sigmoid sinus → IJV, inferior petrosal sinus</td></tr>
+                <tr class="clickable-row" data-select="cn12"><td><strong>Hypoglossal canal</strong></td><td>XII</td><td>–</td></tr>
+                <tr class="clickable-row" data-select="cn11"><td><strong>Foramen magnum</strong></td><td>XI (spinal root, going up)</td><td>Medulla, vertebral and spinal arteries</td></tr>
+              </tbody></table></div>
+
+            <div class="grid-2" style="margin-top:18px">
+              <div><h3 class="card-title" style="margin-bottom:8px">Brainstem Reflexes</h3>
+                <div class="table-wrap"><table>
+                  <thead><tr><th>Reflex</th><th>In</th><th>Out</th><th>Level</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Pupillary light</strong></td><td>II</td><td>III (both sides)</td><td>Midbrain</td></tr>
+                    <tr><td><strong>Corneal</strong></td><td>V1</td><td>VII (both sides)</td><td>Pons</td></tr>
+                    <tr><td><strong>Jaw jerk</strong></td><td>V3</td><td>V3</td><td>Pons</td></tr>
+                    <tr><td><strong>Vestibulo-ocular</strong></td><td>VIII</td><td>III, IV, VI</td><td>Pons–midbrain</td></tr>
+                    <tr><td><strong>Lacrimation</strong></td><td>V1</td><td>VII</td><td>Pons</td></tr>
+                    <tr><td><strong>Gag</strong></td><td>IX</td><td>X</td><td>Medulla</td></tr>
+                    <tr><td><strong>Cough</strong></td><td>X</td><td>X</td><td>Medulla</td></tr>
+                  </tbody></table></div></div>
+              <div><h3 class="card-title" style="margin-bottom:8px">Parasympathetic Outflow</h3>
+                <div class="table-wrap"><table>
+                  <thead><tr><th>Nerve</th><th>Ganglion</th><th>Target</th></tr></thead>
+                  <tbody>
+                    <tr class="clickable-row" data-select="cn3"><td><strong>III</strong></td><td>Ciliary</td><td>Pupil sphincter, ciliary muscle</td></tr>
+                    <tr class="clickable-row" data-select="cn7"><td><strong>VII</strong></td><td>Pterygopalatine</td><td>Lacrimal, nasal glands</td></tr>
+                    <tr class="clickable-row" data-select="cn7"><td><strong>VII</strong></td><td>Submandibular</td><td>Submandibular, sublingual glands</td></tr>
+                    <tr class="clickable-row" data-select="cn9"><td><strong>IX</strong></td><td>Otic</td><td>Parotid gland</td></tr>
+                    <tr class="clickable-row" data-select="cn10"><td><strong>X</strong></td><td>In or near the organ</td><td>Heart, lungs, gut</td></tr>
+                  </tbody></table></div></div>
+            </div>
+          </div>
+
+          <div id="sub-cn-path" class="sub-panel">
+            <div class="ins-callout pitfall" style="margin:0 0 14px"><strong>Do not miss:</strong> painful CN III palsy with a large pupil (aneurysm), painful Horner (carotid dissection), visual loss with jaw claudication (giant cell arteritis), vertigo with a normal head impulse (stroke), and any bulbar weakness with shallow breathing.</div>
+            <h3 class="card-title" style="margin-bottom:8px">UMN or LMN? Which Way Does It Point?</h3>
+            <div class="table-wrap"><table>
+              <thead><tr><th>Nerve</th><th>LMN lesion</th><th>UMN lesion</th></tr></thead>
+              <tbody>
+                <tr class="clickable-row" data-select="cn5"><td><strong>V</strong> jaw</td><td>Deviates toward the lesion</td><td>Little deviation; brisk jaw jerk if bilateral</td></tr>
+                <tr class="clickable-row" data-select="cn7"><td><strong>VII</strong> face</td><td>Same side, forehead included</td><td>Opposite lower face, forehead spared</td></tr>
+                <tr class="clickable-row" data-select="cn10"><td><strong>X</strong> uvula</td><td>Away from the lesion</td><td>Toward the lesion, often transient</td></tr>
+                <tr class="clickable-row" data-select="cn11"><td><strong>XI</strong> head turn</td><td>Weak turning away from the lesion</td><td>Weak turning away from the lesion (toward the paretic limbs)</td></tr>
+                <tr class="clickable-row" data-select="cn12"><td><strong>XII</strong> tongue</td><td>Toward the lesion, wasted</td><td>Away from the lesion, not wasted</td></tr>
+              </tbody></table></div>
+            <h3 class="card-title" style="margin:18px 0 8px">Brainstem Syndromes</h3>
+            <div class="grid-3">
+              <div class="mini-card cn" data-select="weber"><span class="badge badge-arterial">Midbrain</span><h4>Weber, Benedikt &amp; Claude Syndromes</h4><p>CN III palsy with crossed weakness, ataxia or tremor.</p></div>
+              <div class="mini-card cn" data-select="ino"><span class="badge badge-violet">Pons / Midbrain</span><h4>Internuclear Ophthalmoplegia (INO)</h4><p>Failure to adduct, nystagmus in the other eye.</p></div>
+              <div class="mini-card cn" data-select="pontine"><span class="badge badge-arterial">Pons</span><h4>Ventral &amp; Dorsal Pontine Syndromes</h4><p>CN VI/VII palsy with crossed hemiparesis; locked-in state.</p></div>
+              <div class="mini-card cn" data-select="medullary"><span class="badge badge-arterial">Medulla</span><h4>Medullary Syndromes Compared</h4><p>Wallenberg versus Dejerine at a glance.</p></div>
+              <div class="mini-card cn" data-select="pineal-mass"><span class="badge badge-violet">Dorsal Midbrain</span><h4>Parinaud Syndrome</h4><p>Upgaze palsy, light–near dissociation.</p></div>
+            </div>
+            <h3 class="card-title" style="margin:18px 0 8px">Skull Base Syndromes</h3>
+            <div class="grid-3">
+              <div class="mini-card cn" data-select="sof"><span class="badge badge-violet">Orbit</span><h4>Superior Orbital Fissure &amp; Orbital Apex Syndromes</h4><p>III, IV, V1, VI ± II.</p></div>
+              <div class="mini-card cn" data-select="cpa"><span class="badge badge-violet">CPA</span><h4>Cerebellopontine Angle Syndrome</h4><p>VIII → V → VII → cerebellum.</p></div>
+              <div class="mini-card cn" data-select="jugular"><span class="badge badge-violet">Lower Nerves</span><h4>Jugular Foramen &amp; Lower Nerve Syndromes</h4><p>Vernet, Collet–Sicard, Villaret.</p></div>
+              <div class="mini-card cn" data-select="gradenigo"><span class="badge badge-watershed">Petrous Apex</span><h4>Gradenigo Syndrome (Petrous Apicitis)</h4><p>Otitis, V1 pain, CN VI palsy.</p></div>
+              <div class="mini-card cn" data-select="cavernous-sinus"><span class="badge badge-violet">Cavernous Sinus</span><h4>Cavernous Sinus Syndrome</h4><p>VI first, then III, IV, V1, V2.</p></div>
+            </div>
+            <h3 class="card-title" style="margin:18px 0 8px">Nerve Disorders and Mimics</h3>
+            <div class="grid-3">
+              <div class="mini-card cn" data-select="uncal"><span class="badge badge-watershed">Midbrain</span><h4>Uncal Herniation</h4><p>Blown pupil plus drowsiness.</p></div>
+              <div class="mini-card cn" data-select="horner"><span class="badge badge-deep">Sympathetic</span><h4>Horner Syndrome</h4><p>Ptosis, miosis, anhidrosis.</p></div>
+              <div class="mini-card cn" data-select="optic-neuritis"><span class="badge badge-deep">CN II</span><h4>Optic Neuritis</h4><p>Painful visual loss in a young adult.</p></div>
+              <div class="mini-card cn" data-select="aion"><span class="badge badge-arterial">CN II</span><h4>Ischemic Optic Neuropathy &amp; Giant Cell Arteritis</h4><p>Sudden painless loss; do not miss GCA.</p></div>
+              <div class="mini-card cn" data-select="papilledema"><span class="badge badge-watershed">CN II</span><h4>Papilledema</h4><p>Swollen discs from raised ICP.</p></div>
+              <div class="mini-card cn" data-select="tn"><span class="badge badge-deep">CN V</span><h4>Trigeminal Neuralgia</h4><p>Seconds-long shocks set off by touch.</p></div>
+              <div class="mini-card cn" data-select="bells"><span class="badge badge-deep">CN VII</span><h4>Bell Palsy &amp; Ramsay Hunt Syndrome</h4><p>LMN facial weakness within 72 hours.</p></div>
+              <div class="mini-card cn" data-select="vertigo"><span class="badge badge-deep">CN VIII</span><h4>Acute Vertigo: HINTS</h4><p>Is it the ear or a stroke?</p></div>
+              <div class="mini-card cn" data-select="bulbar"><span class="badge badge-watershed">IX–XII</span><h4>Bulbar vs. Pseudobulbar Palsy</h4><p>LMN or UMN dysarthria and dysphagia.</p></div>
+              <div class="mini-card cn" data-select="mg"><span class="badge badge-violet">Mimic</span><h4>Myasthenia Gravis (Nerve Palsy Mimic)</h4><p>Fatigable ptosis and diplopia, normal pupils.</p></div>
+              <div class="mini-card cn" data-select="multi-cn"><span class="badge badge-watershed">Several</span><h4>Multiple Cranial Neuropathies</h4><p>Think meninges, skull base, GBS.</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 7: LOCALIZATION QUIZ ==================== -->
       <section id="tab-quiz" class="tab-panel">
         <div class="card">
           <div class="card-header">
             <div>
-              <h2 class="card-title">Board-Style Neurovascular Localization Quiz</h2>
-              <p class="card-subtitle">16 high-yield vignettes spanning arterial territories, perforators, brainstem, venous thrombosis, and CSF disorders.</p>
+              <h2 class="card-title">Board-Style Localization Quiz</h2>
+              <p class="card-subtitle">26 high-yield vignettes spanning arterial territories, perforators, brainstem, venous thrombosis, CSF disorders, and cranial nerves.</p>
             </div>
             <div class="stats-bar">
               <span class="badge badge-violet" id="quizScore">Score: 0 / 0</span>
@@ -1841,11 +2132,12 @@
             </div>
           </div>
           <div class="pill-group" id="quizCatFilters" style="margin-bottom:14px">
-            <button class="pill active" data-qcat="all">All (16)</button>
+            <button class="pill active" data-qcat="all">All (26)</button>
             <button class="pill" data-qcat="arterial">Arterial</button>
             <button class="pill" data-qcat="perforator">Perforator &amp; Brainstem</button>
             <button class="pill" data-qcat="venous">Venous</button>
             <button class="pill" data-qcat="csf">Ventricles &amp; CSF</button>
+            <button class="pill" data-qcat="cranial">Cranial Nerves</button>
           </div>
           <div id="quizBody"></div>
         </div>
@@ -1860,7 +2152,7 @@
       <div id="inspectorContent">
         <div class="inspector-empty">
           <strong>Interactive Inspector</strong><br><br>
-          Click any artery, vein, sinus, territory, cranial nerve, or table row to view segments, key branches, supplied/drained structures, clinical syndromes, and imaging pearls.
+          Click any artery, vein, sinus, ventricle, territory, cranial nerve, or table row to view segments, key branches, supplied/drained structures, clinical syndromes, and imaging pearls.
         </div>
       </div>
     </aside>
@@ -2081,7 +2373,6 @@
         rosenthal: { name: 'Basal Veins of Rosenthal', tag: 'Venous · Deep', tagClass: 'badge-deep', segments: 'Deep MCA + Anterior Cerebral v. sweep around midbrain', branches: 'Drains into Great Vein of Galen.', supplied: 'Medial temporal lobe, midbrain, deep structures.', syndrome: 'Involved in deep venous thrombosis syndromes.', imaging: 'Courses along ambient cistern.', pearl: 'Part of the deep venous outflow into Vein of Galen.' },
         galen: { name: 'Great Cerebral Vein of Galen', tag: 'Venous · Deep', tagClass: 'badge-deep', segments: 'Unpaired midline vein behind splenium', branches: 'Paired ICVs + Basal veins of Rosenthal → joins ISS → Straight Sinus.', supplied: 'Central deep brain venous outflow.', syndrome: 'Vein of Galen malformation in neonates causes high-output cardiac failure.', imaging: 'Look in quadrigeminal cistern on sagittal MRI.', pearl: 'Key convergence node for deep cerebral veins.' },
         'cavernous-sinus': { name: 'Cavernous Sinus', tag: 'Venous · Skull Base', tagClass: 'badge-venous', segments: 'Paired, flanking sella turcica / pituitary', branches: 'Receives: sup./inf. ophthalmic v., sphenoparietal sinus, superficial MCA v. Drains: sup./inf. petrosal sinuses.', supplied: 'Orbit, anterior/middle skull base.', syndrome: 'Painful ophthalmoplegia (CN VI earliest), proptosis, chemosis, V1/V2 sensory loss.', imaging: 'Loss of normal lateral wall concavity on coronal MRI.', pearl: 'Remember mid-face/sinus infection spread via valveless ophthalmic veins.' },
-        cn6: { name: 'CN VI (Abducens Nerve)', tag: 'Cranial Nerve · Inside Lumen', tagClass: 'badge-violet', segments: 'Runs FREE inside cavernous sinus lumen medial to lateral wall', branches: 'Innervates lateral rectus muscle.', supplied: 'Horizontal eye abduction.', syndrome: 'Earliest cranial nerve palsy in cavernous sinus compression/thrombosis.', imaging: 'Adjacent to C4 internal carotid artery.', pearl: 'Because CN VI is not protected in the lateral dural wall, it fails FIRST.' },
         'cn-wall': { name: 'Lateral Wall CNs (III, IV, V1, V2)', tag: 'Cranial Nerves · Dural Wall', tagClass: 'badge-deep', segments: 'Superior → Inferior: CN III → CN IV → CN V1 → CN V2', branches: 'Embedded within the lateral dural wall of the cavernous sinus.', supplied: 'Extraocular muscles (III, IV) & upper/mid-face sensation (V1, V2).', syndrome: 'Ophthalmoplegia with facial numbness in V1/V2 distribution.', imaging: 'Protected relative to CN VI inside lumen.', pearl: 'V3 is NOT inside the cavernous sinus.' },
         'cn-v3': { name: 'CN V3 (Mandibular Nerve)', tag: 'Cranial Nerve · Outside Sinus', tagClass: 'badge-watershed', segments: 'Exits skull via Foramen Ovale', branches: 'Sensory to lower jaw & motor to mastication.', supplied: 'Mandibular region.', syndrome: 'SPARED in pure cavernous sinus syndrome!', imaging: 'Located inferior/lateral to cavernous sinus.', pearl: 'Classic board trap: jaw numbness does NOT localize to the cavernous sinus.' },
 
@@ -2114,10 +2405,43 @@
         ventriculitis: { kind: 'path', name: 'Ventriculitis', tag: 'Infection', tagClass: 'badge-watershed', segments: 'Infection of the ependyma and ventricular CSF.', branches: 'EVD or shunt infection (staphylococci, Gram-negatives), meningitis, ruptured brain abscess.', supplied: 'Fever, falling consciousness, meningism; may be subtle in a patient with a drain.', syndrome: 'Remove or replace the hardware, IV antibiotics; intraventricular antibiotics in selected cases.', imaging: 'Debris layering in the occipital horns that restricts on DWI, plus ependymal enhancement.', pearl: 'Abscess with sudden collapse: suspect rupture into the ventricle.' },
         sih: { kind: 'path', name: 'Spontaneous Intracranial Hypotension', tag: 'Low CSF Volume', tagClass: 'badge-violet', segments: 'Spinal CSF leak lowers CSF volume; the brain sags and veins engorge to compensate (Monro–Kellie).', branches: 'Dural tear, nerve root diverticulum, CSF–venous fistula; connective tissue disorders.', supplied: 'Headache worse upright and better lying down, neck pain, muffled hearing, CN VI palsy.', syndrome: 'Bed rest and fluids, epidural blood patch, then targeted repair.', imaging: 'SEEPS: Subdural collections, Enhancement of pachymeninges, Engorged veins, Pituitary enlargement, Sagging brain.', pearl: 'Opening pressure may be normal, so a normal reading does not exclude it.' },
         'cvt-icp': { kind: 'path', name: 'Venous Sinus Thrombosis & Raised ICP', tag: 'Venous–CSF Link', tagClass: 'badge-venous', segments: 'Clot raises sinus pressure → CSF cannot cross the granulations, and brain blood volume rises.', branches: 'Estrogen, pregnancy/puerperium, thrombophilia, dehydration, mastoiditis.', supplied: 'May be only headache, papilledema and CN VI palsy, with no focal deficit.', syndrome: 'Anticoagulation, even with hemorrhagic venous infarction. Protect vision.', imaging: 'Ventricles are usually normal or small, because pressure rises on both sides. Order CTV/MRV before diagnosing IIH.', pearl: 'Deep venous thrombosis can cause hydrocephalus when swollen thalami block the 3rd ventricle.' },
-        'csf-diversion': { kind: 'path', name: 'CSF Diversion: EVD, ETV, Shunt', tag: 'Treatment', tagClass: 'badge-deep', segments: 'Bypass the block, or bypass absorption.', branches: 'EVD: temporary, usually right frontal (Kocher point). ETV: opens the 3rd ventricle floor to the interpeduncular cistern. VP shunt: ventricle to peritoneum.', supplied: 'Shunt failure looks like the original hydrocephalus: headache, vomiting, drowsiness, upgaze palsy.', syndrome: 'ETV suits blocks at or below the aqueduct with working absorption. Shunts suit communicating forms and NPH.', imaging: 'Compare with the baseline scan: some failing shunts do not show larger ventricles. Overdrainage → subdurals, slit ventricles.', pearl: 'The basilar artery lies just beneath the ETV opening: its injury is the most feared complication.' }
+        'csf-diversion': { kind: 'path', name: 'CSF Diversion: EVD, ETV, Shunt', tag: 'Treatment', tagClass: 'badge-deep', segments: 'Bypass the block, or bypass absorption.', branches: 'EVD: temporary, usually right frontal (Kocher point). ETV: opens the 3rd ventricle floor to the interpeduncular cistern. VP shunt: ventricle to peritoneum.', supplied: 'Shunt failure looks like the original hydrocephalus: headache, vomiting, drowsiness, upgaze palsy.', syndrome: 'ETV suits blocks at or below the aqueduct with working absorption. Shunts suit communicating forms and NPH.', imaging: 'Compare with the baseline scan: some failing shunts do not show larger ventricles. Overdrainage → subdurals, slit ventricles.', pearl: 'The basilar artery lies just beneath the ETV opening: its injury is the most feared complication.' },
+
+        /* ----- Cranial nerves ----- */
+        cn1: { kind: 'nerve', name: "CN I · Olfactory Nerve", tag: "Special sensory (smell)", tagClass: 'badge-deep', segments: "Bipolar neurons in the upper nasal mucosa → cribriform plate (ethmoid) → olfactory bulb → tract under the frontal lobe → piriform cortex, amygdala, entorhinal cortex.", branches: "SVA (smell) only. The one sense that reaches cortex without first relaying in the thalamus.", supplied: "Smell, and much of what is perceived as flavor.", syndrome: "One-sided anosmia suggests a structural lesion; two-sided is usually nasal disease, infection, trauma or degeneration.", test: "One nostril at a time: coffee, vanilla, soap. Avoid ammonia, which stimulates CN V.", assoc: "Orbital surface of the frontal lobe (gyrus rectus), ethmoid sinuses, ACA/AComA.", causes: "Head trauma (shearing at the cribriform plate), viral infection including COVID-19, olfactory groove meningioma, Parkinson and Lewy body disease, Alzheimer disease, Kallmann syndrome.", imaging: "Clear watery nasal discharge after trauma = CSF leak through the cribriform plate until excluded (β2-transferrin).", pearl: "Anosmia can precede the motor signs of Parkinson disease by years." },
+        cn2: { kind: 'nerve', name: "CN II · Optic Nerve", tag: "Special sensory (vision)", tagClass: 'badge-deep', segments: "Retinal ganglion cells → optic disc → optic canal (with the ophthalmic artery) → chiasm → optic tract → lateral geniculate body → optic radiations → V1.", branches: "SSA (vision). Nasal retinal fibers cross at the chiasm; temporal fibers stay on the same side.", supplied: "Vision, and the afferent limb of the pupillary light reflex (to the pretectal nuclei).", syndrome: "Reduced acuity, faded color (red desaturation), central scotoma, relative afferent pupillary defect.", test: "Snellen acuity, color plates, confrontation fields, swinging flashlight test, fundoscopy.", assoc: "ICA and ophthalmic artery, pituitary (below the chiasm), posterior ciliary arteries (optic nerve head).", causes: "Optic neuritis (MS, NMOSD, MOGAD), ischemic optic neuropathy, giant cell arteritis, papilledema, glaucoma, pituitary tumor, optic glioma (NF1).", imaging: "MRI brain and orbits with contrast and fat suppression shows optic nerve enhancement.", pearl: "CN II is a CNS tract: myelinated by oligodendrocytes and wrapped in meninges. Hence MS attacks it and raised ICP swells the disc." },
+        cn3: { kind: 'nerve', name: "CN III · Oculomotor Nerve", tag: "Motor + parasympathetic", tagClass: 'badge-watershed', segments: "Midbrain at the superior colliculus → interpeduncular fossa, between the PCA and SCA → beside the PComA → lateral wall of the cavernous sinus → superior orbital fissure.", branches: "GSE: superior division (superior rectus, levator); inferior division (medial and inferior recti, inferior oblique). GVE: Edinger–Westphal nucleus → ciliary ganglion → pupil sphincter and ciliary muscle.", supplied: "Most eye movements, lid elevation, pupil constriction, accommodation.", syndrome: "Eye rests down and out, with ptosis and, if parasympathetic fibers are hit, a large unreactive pupil.", test: "H-pattern pursuit, lid position, light and near responses, anisocoria in bright and dim light.", assoc: "PComA, PCA, SCA, uncus and tentorial edge, red nucleus, cerebral peduncle.", causes: "PComA aneurysm, uncal herniation, diabetic microvascular palsy, midbrain stroke, cavernous sinus disease, pituitary apoplexy.", imaging: "Pupil involved or partial palsy: urgent CTA/MRA for PComA aneurysm.", pearl: "Pupil fibers run on the surface: compression hits the pupil early. Diabetic ischemia hits the core and usually spares it." },
+        cn4: { kind: 'nerve', name: "CN IV · Trochlear Nerve", tag: "Motor", tagClass: 'badge-watershed', segments: "Midbrain at the inferior colliculus → fibers cross → exits the dorsal midbrain → curls around the peduncle → lateral wall of the cavernous sinus → superior orbital fissure (outside the annulus).", branches: "GSE to a single muscle: superior oblique (via the trochlea).", supplied: "Intorsion, and depression of the adducted eye.", syndrome: "Affected eye sits higher (hypertropia). Patient tilts the head AWAY from the affected side to fuse the images.", test: "Three-step test: which eye is higher; worse on gaze to the opposite side; worse on head tilt to the same side.", assoc: "Free edge of the tentorium, SCA and PCA, superior medullary velum.", causes: "Head trauma (most common acquired cause), congenital palsy that decompensates, microvascular disease, dorsal midbrain lesion.", imaging: "Old photographs showing a head tilt support a congenital palsy.", pearl: "Only nerve to exit dorsally, longest intracranial course, thinnest. A nucleus lesion affects the opposite eye." },
+        cn5: { kind: 'nerve', name: "CN V · Trigeminal Nerve", tag: "Sensory (face) + motor (chewing)", tagClass: 'badge-violet', segments: "Lateral mid-pons → trigeminal (Gasserian) ganglion in Meckel cave → V1, V2, V3.", branches: "GSA nuclei: mesencephalic (jaw proprioception), principal (touch), spinal (pain and temperature, reaching the upper cervical cord). SVE motor nucleus → V3 only.", supplied: "Sensation of face, cornea, sinuses, teeth, supratentorial dura and anterior 2/3 of tongue (touch, not taste). Motor: masseter, temporalis, pterygoids, mylohyoid, anterior digastric, tensor tympani, tensor veli palatini.", syndrome: "Numbness by division = peripheral. \"Onion-skin\" loss around the mouth = spinal nucleus. Weak pterygoid pushes the open jaw toward the lesion.", test: "Cotton and pin in each division, corneal reflex (afferent V1), jaw opening against resistance, jaw jerk.", assoc: "SCA (loops against the root), petrous apex, cavernous sinus (V1, V2 in the lateral wall).", causes: "Trigeminal neuralgia, herpes zoster (often V1), schwannoma, MS plaque, lateral medullary stroke, perineural tumor spread.", imaging: "High-resolution T2 (CISS/FIESTA) shows vascular contact with the root.", pearl: "Brisk jaw jerk = upper motor neuron lesion above the pons. True facial numbness spares the angle of the jaw (C2–C3)." },
+        cn6: { kind: 'nerve', name: "CN VI · Abducens Nerve", tag: "Motor", tagClass: 'badge-watershed', segments: "Nucleus in the dorsal caudal pons, looped by CN VII (facial colliculus) → pontomedullary junction → up the clivus → Dorello canal → free inside the cavernous sinus beside the C4 ICA → superior orbital fissure.", branches: "GSE to the lateral rectus. The nucleus also drives the opposite medial rectus through the MLF.", supplied: "Abduction of the eye; the nucleus coordinates horizontal gaze to its own side.", syndrome: "NERVE lesion: that eye cannot abduct. NUCLEUS lesion: neither eye looks to that side (ipsilateral gaze palsy).", test: "Full horizontal pursuit; ask whether diplopia is worse far away (VI) or close up (III, medial rectus).", assoc: "Basilar artery and AICA, clivus, petrous apex, cavernous ICA.", causes: "Raised or low ICP, microvascular disease, cavernous sinus thrombosis, petrous apicitis (Gradenigo), clival tumor, MS, Wernicke encephalopathy, trauma.", imaging: "Bilateral CN VI palsy: check for raised ICP and clival or meningeal disease.", pearl: "\"False localizing sign\" of raised ICP. In the cavernous sinus it usually fails FIRST, because it lies in the lumen rather than the lateral wall." },
+        cn7: { kind: 'nerve', name: "CN VII · Facial Nerve", tag: "Motor, taste, parasympathetic", tagClass: 'badge-violet', segments: "Pons, looping around the CN VI nucleus → cerebellopontine angle → internal acoustic meatus → facial canal (geniculate ganglion) → stylomastoid foramen → parotid gland, where it divides.", branches: "SVE: facial motor nucleus. GVE: superior salivatory nucleus. SVA: taste to the solitary nucleus. Branches: greater petrosal, nerve to stapedius, chorda tympani, then Temporal, Zygomatic, Buccal, Marginal mandibular, Cervical.", supplied: "Facial expression, stapedius, posterior digastric, stylohyoid. Tears, submandibular and sublingual saliva. Taste from the anterior 2/3 of the tongue.", syndrome: "LMN: forehead weak too, eye will not close. Added loss of tears, hyperacusis or loss of taste places the lesion inside the canal.", test: "Brows, tight eye closure, smile, cheeks; ask about loud sounds, taste and dry eye. Inspect the ear for vesicles.", assoc: "CN VIII and labyrinthine artery (internal meatus), middle ear, parotid gland (it runs through but does not supply it).", causes: "Bell palsy, Ramsay Hunt syndrome, Lyme disease, sarcoidosis, Guillain–Barré, vestibular schwannoma, parotid tumor, temporal bone fracture, pontine stroke.", imaging: "Slow onset, no recovery by about 3–4 months, or other nerve signs: MRI with contrast to look for tumor.", pearl: "Forehead spared = UMN, because the upper face has input from both hemispheres. Bilateral palsy: think Lyme, GBS, sarcoid." },
+        cn8: { kind: 'nerve', name: "CN VIII · Vestibulocochlear Nerve", tag: "Special sensory (hearing, balance)", tagClass: 'badge-deep', segments: "Cochlea (spiral ganglion) and vestibular apparatus (Scarpa ganglion) → internal acoustic meatus → cerebellopontine angle → pontomedullary junction.", branches: "SSA. Cochlear nuclei → superior olive → lateral lemniscus → inferior colliculus → medial geniculate body → Heschl gyrus. Vestibular nuclei → MLF, cerebellum, spinal cord.", supplied: "Hearing; head rotation (semicircular canals), linear acceleration and gravity (utricle, saccule).", syndrome: "One-sided sensorineural loss = cochlea or nerve. Above the cochlear nuclei hearing is bilateral, so a single central lesion rarely causes deafness.", test: "Rinne and Weber. Sensorineural: air > bone, Weber to the GOOD ear. Conductive: bone > air, Weber to the BAD ear. Dix–Hallpike for BPPV.", assoc: "CN VII, labyrinthine artery (usually from AICA), flocculus of the cerebellum.", causes: "Vestibular schwannoma, vestibular neuritis, labyrinthitis, Ménière disease, noise, age, aminoglycosides, cisplatin, AICA stroke.", imaging: "Asymmetric sensorineural hearing loss: MRI of the internal auditory canals with contrast.", pearl: "Bilateral vestibular schwannomas = NF2-related schwannomatosis." },
+        cn9: { kind: 'nerve', name: "CN IX · Glossopharyngeal Nerve", tag: "Sensory, taste, motor, parasympathetic", tagClass: 'badge-violet', segments: "Lateral medulla, behind the olive → jugular foramen → between ICA and IJV → pharynx and tongue base.", branches: "SVE: nucleus ambiguus. GVE: inferior salivatory nucleus → lesser petrosal → otic ganglion. Solitary nucleus: taste, carotid body and sinus. Spinal trigeminal nucleus: ear.", supplied: "Stylopharyngeus. Parotid saliva. Taste and touch from the posterior 1/3 of the tongue. Pharynx, middle ear, carotid sinus (pressure) and body (oxygen).", syndrome: "Isolated palsy is rare and subtle; usually lost together with X and XI.", test: "Touch each side of the pharynx and compare the sensation; watch the palate rise (efferent CN X).", assoc: "Internal carotid artery, internal jugular vein, CN X and XI, PICA.", causes: "Jugular foramen tumor (glomus, schwannoma, metastasis), skull base fracture, lateral medullary stroke, glossopharyngeal neuralgia.", imaging: "MRI skull base with contrast; CT shows erosion of the jugular foramen.", pearl: "Glossopharyngeal neuralgia: stabbing throat or ear pain on swallowing, sometimes with bradycardia or syncope." },
+        cn10: { kind: 'nerve', name: "CN X · Vagus Nerve", tag: "Motor, parasympathetic, sensory", tagClass: 'badge-violet', segments: "Lateral medulla → jugular foramen → carotid sheath → thorax and abdomen, as far as the splenic flexure.", branches: "SVE: nucleus ambiguus. GVE: dorsal motor nucleus (heart: mainly nucleus ambiguus). GVA and taste: solitary nucleus. Branches: pharyngeal, superior laryngeal, recurrent laryngeal.", supplied: "Palate (except tensor veli palatini), pharynx (except stylopharyngeus), larynx. Parasympathetic to heart, lungs and gut. Sensation from larynx and viscera; epiglottic taste.", syndrome: "Palate droops on the affected side and the uvula is pulled to the healthy side. Hoarse, nasal speech, dysphagia, weak \"bovine\" cough.", test: "Watch palate and uvula during \"ah\"; listen to voice and cough; water swallow test; laryngoscopy.", assoc: "Common and internal carotid arteries, IJV; left recurrent laryngeal hooks the aortic arch, the right hooks the subclavian artery.", causes: "Lateral medullary stroke, thyroid or carotid surgery, lung apex or mediastinal tumor, aortic aneurysm, ALS, skull base tumor.", imaging: "Unexplained vocal cord palsy: image from skull base to aortic arch (to the aortopulmonary window on the left).", pearl: "Nucleus ambiguus lesion (dysphagia, hoarseness) is specific to the LATERAL medulla: PICA / vertebral territory." },
+        cn11: { kind: 'nerve', name: "CN XI · Accessory Nerve", tag: "Motor", tagClass: 'badge-watershed', segments: "Upper cervical cord (about C1–C5) → up through the foramen magnum → out through the jugular foramen → posterior triangle of the neck.", branches: "Motor from the spinal accessory nucleus. The \"cranial root\" joins and functions as part of the vagus.", supplied: "Sternocleidomastoid (turns the head to the opposite side) and trapezius (shrugs, rotates the scapula).", syndrome: "Drooping shoulder, difficulty raising the arm above the horizontal, mild lateral winging.", test: "Right SCM: turn head to the LEFT against your hand. Shrug against resistance.", assoc: "Internal jugular vein, posterior triangle lymph nodes, vertebral artery at the foramen magnum.", causes: "Lymph node biopsy or neck dissection (most common), jugular foramen lesions, trauma, syringomyelia.", imaging: "Winging: accessory (trapezius) is worse on arm abduction; long thoracic (serratus) is worse on pushing forward.", pearl: "A hemispheric stroke weakens the SCM on the SAME side as the lesion and the trapezius on the opposite side." },
+        cn12: { kind: 'nerve', name: "CN XII · Hypoglossal Nerve", tag: "Motor", tagClass: 'badge-watershed', segments: "Medulla (paramedian) → between pyramid and olive → hypoglossal canal → passes across the ICA and ECA → tongue.", branches: "GSE to all intrinsic tongue muscles and the genioglossus, hyoglossus and styloglossus.", supplied: "Tongue movement. Exception: palatoglossus is supplied by CN X.", syndrome: "LMN: tongue points to the lesion, with atrophy and fasciculations. UMN: points away from the lesion, no wasting.", test: "Look for fasciculations at rest inside the mouth, then protrude, then push into each cheek.", assoc: "Anterior spinal and vertebral arteries, internal carotid artery, occipital condyle.", causes: "Medial medullary stroke, carotid dissection, skull base metastasis, ALS, syringobulbia, carotid endarterectomy.", imaging: "Isolated LMN palsy: MRI skull base with contrast and vessel imaging for carotid dissection.", pearl: "The tongue \"licks the wound\": it points to the side of an LMN lesion." },
+        'uncal': { kind: 'path', name: "Uncal Herniation", tag: "Herniation · CN III", tagClass: 'badge-watershed', segments: "The medial temporal lobe slides over the tentorial edge and compresses CN III, then the midbrain.", branches: "Epidural or subdural hematoma, large MCA stroke, tumor, abscess.", supplied: "Ipsilateral dilated pupil, falling consciousness, contralateral hemiparesis. Same-side hemiparesis if the opposite peduncle hits the tentorium (Kernohan notch).", syndrome: "Emergency: head up, airway, hyperosmolar therapy, brief hyperventilation as a bridge, neurosurgery.", imaging: "PCA compression can add an occipital infarct. Duret hemorrhages are secondary brainstem bleeds.", pearl: "A new blown pupil in a drowsy patient is herniation until proven otherwise." },
+        'weber': { kind: 'path', name: "Weber, Benedikt & Claude Syndromes", tag: "Midbrain Stroke", tagClass: 'badge-arterial', segments: "Paramedian midbrain infarct catching the CN III fascicle plus a neighboring tract.", branches: "PCA (P1) or basilar tip perforator occlusion; less often hemorrhage, tumor, MS.", supplied: "All: ipsilateral CN III palsy. Weber: contralateral hemiparesis (peduncle). Claude: contralateral ataxia (cerebellar outflow). Benedikt: contralateral tremor or involuntary movement ± weakness (red nucleus).", syndrome: "Acute stroke pathway and secondary prevention.", imaging: "Small midbrain DWI lesion; assess the basilar tip on CTA.", pearl: "<strong>W</strong>eber = <strong>W</strong>eakness." },
+        'ino': { kind: 'path', name: "Internuclear Ophthalmoplegia (INO)", tag: "Pons / Midbrain · MLF", tagClass: 'badge-violet', segments: "A medial longitudinal fasciculus lesion disconnects the CN VI nucleus from the opposite CN III nucleus.", branches: "Young or bilateral: multiple sclerosis. Older or one-sided: small-vessel stroke.", supplied: "The eye on the lesion side fails to ADDUCT; the other eye shows abducting nystagmus. Convergence is often preserved.", syndrome: "Treat the cause.", imaging: "MRI of the dorsal pons and midbrain. Myasthenia can imitate INO.", pearl: "INO is named after the eye that cannot adduct. Add an ipsilateral gaze palsy = \"one-and-a-half\" syndrome." },
+        'pontine': { kind: 'path', name: "Ventral & Dorsal Pontine Syndromes", tag: "Pontine Stroke", tagClass: 'badge-arterial', segments: "Basilar branch infarct at the level of the CN VI and VII nuclei or fascicles.", branches: "Basilar perforator disease or thrombosis, hemorrhage, demyelination, glioma.", supplied: "Millard–Gubler (ventral): ipsilateral CN VII (± VI) palsy + contralateral hemiparesis. Foville (dorsal): adds ipsilateral gaze palsy. Locked-in: bilateral ventral pons; only vertical gaze and blinking remain.", syndrome: "Basilar occlusion is an emergency: thrombolysis and thrombectomy assessment.", imaging: "CT often misses it. Obtain CTA and MRI DWI.", pearl: "Crossed signs (face one side, body the other) = brainstem." },
+        'medullary': { kind: 'path', name: "Medullary Syndromes Compared", tag: "Medullary Stroke", tagClass: 'badge-arterial', segments: "Medial and lateral medulla have separate blood supplies and separate nerve nuclei.", branches: "Lateral: vertebral artery or PICA, including dissection. Medial: anterior spinal or vertebral branches.", supplied: "Lateral (Wallenberg): Horner, ipsilateral face and contralateral body pain/temperature loss, dysphagia, hoarseness, ataxia, vertigo. Medial (Dejerine): ipsilateral tongue weakness, contralateral hemiparesis and vibration/position loss.", syndrome: "Stroke care; swallow assessment before any oral intake.", imaging: "Neck pain in a young patient: look for vertebral dissection.", pearl: "Lateral medulla has no limb weakness. Medial medulla has no Horner." },
+        'sof': { kind: 'path', name: "Superior Orbital Fissure & Orbital Apex Syndromes", tag: "Skull Base", tagClass: 'badge-violet', segments: "III, IV, V1 and VI pass through the fissure together. At the orbital apex CN II is added.", branches: "Tumor, trauma, fungal sinusitis (mucormycosis), Tolosa–Hunt, thyroid eye disease (apex crowding).", supplied: "Fissure: ophthalmoplegia, ptosis, forehead numbness, vision intact. Apex: the same PLUS visual loss. Cavernous sinus: may add V2 and Horner.", syndrome: "Treat the cause; invasive fungal disease needs urgent surgery and antifungals.", imaging: "MRI orbits and cavernous sinus with contrast and fat suppression.", pearl: "Ask two questions: is vision lost (apex)? Is the cheek numb (cavernous)?" },
+        'cpa': { kind: 'path', name: "Cerebellopontine Angle Syndrome", tag: "Skull Base", tagClass: 'badge-violet', segments: "A mass at the angle compresses VIII first, then V and VII, then cerebellum and brainstem.", branches: "Vestibular schwannoma (most common), meningioma, epidermoid cyst.", supplied: "Slowly progressive one-sided hearing loss, tinnitus, imbalance; then reduced corneal reflex and facial numbness. Facial weakness is late.", syndrome: "Observation, radiosurgery or microsurgery by size, hearing and age.", imaging: "Schwannoma: \"ice-cream cone\" widening the meatus. Meningioma: dural tail. Epidermoid: bright on DWI.", pearl: "A lost corneal reflex with hearing loss points to the CPA." },
+        'jugular': { kind: 'path', name: "Jugular Foramen & Lower Nerve Syndromes", tag: "Skull Base", tagClass: 'badge-violet', segments: "IX, X and XI leave together through the jugular foramen; XII is next door in its own canal.", branches: "Glomus jugulare (paraganglioma), schwannoma, meningioma, metastasis, trauma, jugular thrombosis, carotid dissection.", supplied: "Vernet: IX, X, XI. Collet–Sicard: IX, X, XI, XII. Villaret: IX–XII + Horner. Dysphagia, hoarseness, weak shoulder, reduced gag.", syndrome: "Protect airway and swallow; surgery, radiotherapy or embolization by cause.", imaging: "Glomus tumor: \"salt and pepper\" on MRI, vascular, with pulsatile tinnitus.", pearl: "Adding XII means the lesion extends beyond the jugular foramen." },
+        'gradenigo': { kind: 'path', name: "Gradenigo Syndrome (Petrous Apicitis)", tag: "Skull Base", tagClass: 'badge-watershed', segments: "Infection of the petrous apex irritates V and compresses VI in Dorello canal.", branches: "Complicated otitis media or mastoiditis.", supplied: "Triad: ear discharge, facial or retro-orbital pain (V1), CN VI palsy.", syndrome: "IV antibiotics ± surgical drainage.", imaging: "CT for bone erosion, MRI for abscess; check for sigmoid sinus thrombosis.", pearl: "Otitis + pain behind the eye + cannot abduct." },
+        'horner': { kind: 'path', name: "Horner Syndrome", tag: "Sympathetic Pathway", tagClass: 'badge-deep', segments: "Loss of oculosympathetic supply anywhere along a three-neuron path: hypothalamus → C8–T2 cord → superior cervical ganglion → eye along the ICA.", branches: "1st order: lateral medullary stroke, cord lesion. 2nd order: Pancoast tumor, chest or neck surgery. 3rd order: carotid dissection, cavernous sinus, cluster headache.", supplied: "Mild ptosis, small pupil (anisocoria greater in the DARK), reduced sweating. Whole-body half: 1st; face: 2nd; little or none: 3rd.", syndrome: "Treat the cause.", imaging: "Acute painful Horner = carotid dissection: urgent CTA or MRA of head and neck.", pearl: "Horner: small pupil, slight ptosis. CN III palsy: large pupil, marked ptosis." },
+        'optic-neuritis': { kind: 'path', name: "Optic Neuritis", tag: "Pathology · CN II", tagClass: 'badge-deep', segments: "Inflammatory demyelination of the optic nerve.", branches: "MS (typical), NMOSD (aquaporin-4), MOGAD, sarcoidosis, syphilis.", supplied: "Subacute one-sided visual loss with pain on eye movement, red desaturation, RAPD. The disc looks normal in about two thirds (retrobulbar).", syndrome: "IV methylprednisolone speeds recovery but does not change final vision in typical cases. NMOSD needs prompt aggressive treatment.", imaging: "MRI brain for demyelinating lesions predicts MS risk. Test AQP4 and MOG antibodies in atypical, severe or bilateral cases.", pearl: "\"The patient sees nothing and the doctor sees nothing\" = retrobulbar neuritis." },
+        'aion': { kind: 'path', name: "Ischemic Optic Neuropathy & Giant Cell Arteritis", tag: "Pathology · CN II", tagClass: 'badge-arterial', segments: "Infarction of the optic nerve head (posterior ciliary arteries).", branches: "Arteritic: giant cell arteritis, age >50. Non-arteritic: small crowded disc, diabetes, hypertension, sleep apnea.", supplied: "Sudden painless visual loss, swollen disc, altitudinal field defect. GCA adds headache, scalp tenderness, jaw claudication, polymyalgia.", syndrome: "Suspected GCA: give high-dose steroids IMMEDIATELY, before biopsy.", imaging: "ESR, CRP, platelets; temporal artery ultrasound or biopsy (stays useful for a couple of weeks on steroids).", pearl: "Untreated GCA can blind the second eye within days." },
+        'papilledema': { kind: 'path', name: "Papilledema", tag: "Pathology · CN II", tagClass: 'badge-watershed', segments: "Raised ICP transmits along the optic nerve sheath, stalls axonal flow and swells BOTH discs.", branches: "Mass, hydrocephalus, IIH, venous sinus thrombosis, malignant hypertension (similar appearance).", supplied: "Early: normal acuity, enlarged blind spot, transient dimming on standing. Late: field constriction and blindness.", syndrome: "Find and treat the cause urgently.", imaging: "Neuroimaging including venography before lumbar puncture.", pearl: "Papilledema spares early acuity; optic neuritis does not. Foster Kennedy: atrophy in one eye, papilledema in the other (frontal mass)." },
+        'tn': { kind: 'path', name: "Trigeminal Neuralgia", tag: "Pathology · CN V", tagClass: 'badge-deep', segments: "Vascular compression (usually SCA) demyelinates the trigeminal root entry zone.", branches: "Classical: vascular loop. Secondary: MS, CPA tumor.", supplied: "Electric-shock pain lasting seconds, usually V2/V3, triggered by touch, chewing, brushing or wind. Examination is normal between attacks.", syndrome: "First line: carbamazepine or oxcarbazepine. Refractory: microvascular decompression, percutaneous procedures or radiosurgery.", imaging: "MRI in all patients to exclude MS and tumor.", pearl: "Young, bilateral, or with sensory loss: look for MS or a mass." },
+        'bells': { kind: 'path', name: "Bell Palsy & Ramsay Hunt Syndrome", tag: "Pathology · CN VII", tagClass: 'badge-deep', segments: "Acute swelling of CN VII in the facial canal. Ramsay Hunt: varicella-zoster reactivation in the geniculate ganglion.", branches: "Bell: idiopathic, probably HSV-related; more frequent in pregnancy and diabetes.", supplied: "LMN face weakness over hours to 72 h, ± ear pain, hyperacusis, altered taste. Ramsay Hunt adds ear or palate vesicles, hearing loss and vertigo.", syndrome: "Prednisone within 72 h; eye drops, ointment and taping at night. Severe: consider adding an antiviral. Ramsay Hunt: antiviral + steroid.", imaging: "Typical cases need no imaging. Atypical: MRI and Lyme testing where relevant.", pearl: "Protect the cornea. Recovery with miswiring causes synkinesis and \"crocodile tears\"." },
+        'vertigo': { kind: 'path', name: "Acute Vertigo: HINTS", tag: "Pathology · CN VIII", tagClass: 'badge-deep', segments: "A vestibular nerve lesion or a brainstem/cerebellar lesion unbalances the vestibular nuclei.", branches: "Peripheral: vestibular neuritis, labyrinthitis, BPPV, Ménière. Central: PICA or AICA stroke, MS.", supplied: "Peripheral: abnormal head impulse, one-direction nystagmus, no skew. Central: ANY of normal head impulse, direction-changing nystagmus, skew deviation.", syndrome: "Neuritis: short symptomatic treatment then vestibular rehabilitation. BPPV: Epley maneuver. Central: stroke pathway.", imaging: "Early DWI can miss posterior fossa stroke in the first 24–48 h.", pearl: "Use HINTS only during continuous vertigo with nystagmus. New hearing loss can mean AICA stroke." },
+        'bulbar': { kind: 'path', name: "Bulbar vs. Pseudobulbar Palsy", tag: "Pathology · IX–XII", tagClass: 'badge-watershed', segments: "Bulbar: LMN lesion of medullary nuclei or nerves. Pseudobulbar: bilateral UMN (corticobulbar) lesions.", branches: "Bulbar: ALS, GBS, myasthenia (junction), medullary stroke, syringobulbia. Pseudobulbar: bilateral strokes, ALS, MS, PSP.", supplied: "Bulbar: wasted fasciculating tongue, absent gag, nasal speech. Pseudobulbar: stiff spastic tongue, brisk jaw jerk and gag, emotional lability.", syndrome: "Swallow and respiratory assessment first; then treat the cause.", imaging: "ALS can show both patterns together.", pearl: "Brisk jaw jerk = pseudobulbar." },
+        'mg': { kind: 'path', name: "Myasthenia Gravis (Nerve Palsy Mimic)", tag: "Mimic · Junction", tagClass: 'badge-violet', segments: "Antibodies against the acetylcholine receptor (or MuSK) at the neuromuscular junction.", branches: "Autoimmune; associated with thymic hyperplasia or thymoma.", supplied: "Fatigable ptosis and variable diplopia that fits no single nerve, with NORMAL pupils; bulbar and limb weakness.", syndrome: "Pyridostigmine, immunosuppression, thymectomy when indicated. Crisis: ventilatory support with IVIG or plasma exchange.", imaging: "CT chest for thymoma. Antibodies, repetitive stimulation, single-fiber EMG. Ice pack improves ptosis.", pearl: "Pupils are normal in myasthenia. Check forced vital capacity if bulbar." },
+        'multi-cn': { kind: 'path', name: "Multiple Cranial Neuropathies", tag: "Pathology · Several Nerves", tagClass: 'badge-watershed', segments: "Disease of meninges, skull base or peripheral nerves picks off several nerves at once.", branches: "Meningitis (TB, fungal, carcinomatous), sarcoidosis, Lyme, GBS / Miller Fisher, lymphoma, nasopharyngeal carcinoma, basilar aneurysm, botulism.", supplied: "Nerves fail in anatomical clusters or bilaterally. Miller Fisher: ophthalmoplegia, ataxia, areflexia (anti-GQ1b).", syndrome: "Treat the cause; monitor breathing and swallowing in GBS and botulism.", imaging: "MRI with contrast of brain and skull base, then CSF including cytology; repeat if negative.", pearl: "Descending paralysis with DILATED pupils = botulism." }
       };
 
-      /* ---------- QUIZ DATA (16 QUESTIONS) ---------- */
+      /* ---------- QUIZ DATA (26 QUESTIONS) ---------- */
       const QUIZ = [
         { cat:'arterial', q:'A 68-year-old man develops acute contralateral leg weakness (greater than arm), urinary incontinence, and profound abulia. Which artery is most likely occluded?', opts:['MCA superior division','Anterior cerebral artery (ACA)','MCA inferior division','Posterior cerebral artery (PCA)'], ans:1, exp:'ACA supplies the medial frontal/parietal paracentral lobule (leg > arm) and medial frontal cortex (abulia, urinary incontinence).', targetTab:'territories', targetId:'terr-aca' },
         { cat:'arterial', q:'A patient presents with fluent, nonsensical speech (Wernicke\'s aphasia) and impaired comprehension, with NO limb weakness. Which vessel is most likely affected?', opts:['Dominant MCA superior division','Dominant MCA stem (M1)','Dominant MCA inferior division','ACA A2 segment'], ans:2, exp:'Dominant MCA inferior division supplies Wernicke\'s area (superior/middle temporal) while sparing the primary motor cortex.', targetTab:'territories', targetId:'terr-mca-inf' },
@@ -2134,7 +2458,17 @@
         { cat:'csf', q:'A 74-year-old has a shuffling "magnetic" gait, urinary urgency and slowed thinking. MRI shows ventriculomegaly with tight high-convexity sulci; opening pressure is 14 cmH₂O. Which finding best predicts benefit from a shunt?', opts:['Papilledema','Better gait after removing 30–50 mL of CSF','Wide sulci over the convexity','Raised CSF protein'], ans:1, exp:'This is normal pressure hydrocephalus. Improved gait after a high-volume tap predicts shunt response. Wide convexity sulci would suggest atrophy instead.', targetTab:'ventricles', targetSub:'vent-pathology', targetId:'nph' },
         { cat:'csf', q:'Ten days after an aneurysmal subarachnoid hemorrhage a patient becomes drowsy. CT shows all four ventricles are enlarged. What is the main mechanism?', opts:['CSF overproduction','Aqueductal stenosis','Impaired CSF absorption at the arachnoid granulations','Loss of brain tissue'], ans:2, exp:'Blood products impair CSF circulation and absorption, causing communicating hydrocephalus with all four ventricles enlarged.', targetTab:'ventricles', targetSub:'vent-pathology', targetId:'hydro-communicating' },
         { cat:'csf', q:'A 27-year-old woman with obesity, taking an estrogen-containing contraceptive, has headache, papilledema and a CN VI palsy. CT is normal with small ventricles. What must be done before diagnosing IIH?', opts:['MR or CT venography','EEG','Carotid ultrasound','Endoscopic third ventriculostomy'], ans:0, exp:'Venous sinus thrombosis raises sinus pressure, blocks CSF absorption and can look identical to IIH. Venography must exclude it.', targetTab:'ventricles', targetSub:'vent-pathology', targetId:'cvt-icp' },
-        { cat:'csf', q:'Where is choroid plexus normally ABSENT?', opts:['Atrium of the lateral ventricle','Roof of the third ventricle','Temporal horn','Occipital horn'], ans:3, exp:'The occipital horns, frontal horns and aqueduct have no choroid plexus. The atrium holds the largest tuft (glomus).', targetTab:'ventricles', targetSub:'vent-anatomy', targetId:'choroid-plexus' }
+        { cat:'csf', q:'Where is choroid plexus normally ABSENT?', opts:['Atrium of the lateral ventricle','Roof of the third ventricle','Temporal horn','Occipital horn'], ans:3, exp:'The occipital horns, frontal horns and aqueduct have no choroid plexus. The atrium holds the largest tuft (glomus).', targetTab:'ventricles', targetSub:'vent-anatomy', targetId:'choroid-plexus' },
+        { cat:'cranial', q:'A 52-year-old has sudden severe headache, right ptosis, a right eye resting down and out, and a dilated unreactive right pupil. What is the most urgent test?', opts:['HbA1c','CT angiography of the head','Acetylcholine receptor antibodies','Lumbar puncture without imaging'], ans:1, exp:'A painful, pupil-involving CN III palsy is a PComA aneurysm until excluded. Compression hits the superficial pupil fibers early.', targetTab:'cranial', targetSub:'cn-table', targetId:'cn3' },
+        { cat:'cranial', q:'After a head injury a man sees double when walking downstairs and keeps his head tilted to the left. Which nerve is affected?', opts:['Left CN VI','Right CN IV','Left CN III','Right CN VI'], ans:1, exp:'Superior oblique weakness causes vertical diplopia on looking down. The head tilts away from the affected side, so a left tilt suggests a right CN IV palsy.', targetTab:'cranial', targetSub:'cn-lab', targetId:'cn4' },
+        { cat:'cranial', q:'A woman cannot wrinkle the right side of her forehead, close her right eye or smile on the right. Sounds seem too loud in the right ear. Where is the lesion?', opts:['Left motor cortex','Left internal capsule','Right CN VII in the facial canal','Right parotid gland'], ans:2, exp:'Forehead involvement means LMN. Hyperacusis means the nerve to stapedius is affected, so the lesion is inside the canal rather than in the parotid.', targetTab:'cranial', targetSub:'cn-path', targetId:'bells' },
+        { cat:'cranial', q:'A 29-year-old looks to the left: the right eye does not adduct and the left eye shows nystagmus. Both eyes converge normally. Where is the lesion?', opts:['Right MLF','Left CN VI nucleus','Right CN III nerve','Left MLF'], ans:0, exp:'This is a right internuclear ophthalmoplegia. The MLF lesion lies on the side of the eye that cannot adduct. In a young adult, think MS.', targetTab:'cranial', targetSub:'cn-lab', targetId:'ino' },
+        { cat:'cranial', q:'A man has continuous vertigo and vomiting for 12 hours. The head impulse test is NORMAL and the nystagmus changes direction with gaze. What is most likely?', opts:['Vestibular neuritis','BPPV','Posterior circulation stroke','Ménière disease'], ans:2, exp:'In continuous vertigo, a normal head impulse or direction-changing nystagmus points to a central lesion. Early DWI may still be negative.', targetTab:'cranial', targetSub:'cn-path', targetId:'vertigo' },
+        { cat:'cranial', q:'A patient\'s tongue deviates to the left on protrusion, with wasting and fasciculations on the left. Where is the lesion?', opts:['Left hypoglossal nerve','Right hypoglossal nerve','Right motor cortex','Left vagus nerve'], ans:0, exp:'Wasting and fasciculations mean LMN, and the tongue points toward an LMN lesion.', targetTab:'cranial', targetSub:'cn-table', targetId:'cn12' },
+        { cat:'cranial', q:'A 73-year-old has sudden loss of vision in one eye, new headache and jaw pain on chewing. What should be done first?', opts:['Wait for temporal artery biopsy','Start high-dose corticosteroids now','Start carbamazepine','Arrange outpatient MRI'], ans:1, exp:'This is suspected giant cell arteritis. Steroids start immediately to protect the other eye; biopsy follows.', targetTab:'cranial', targetSub:'cn-path', targetId:'aion' },
+        { cat:'cranial', q:'A patient has left ptosis with a small left pupil and left neck pain after minor trauma. Eye movements are normal. What is the key diagnosis to exclude?', opts:['PComA aneurysm','Carotid artery dissection','Myasthenia gravis','Diabetic CN III palsy'], ans:1, exp:'Acute painful Horner syndrome is carotid dissection until excluded by CTA or MRA of the head and neck.', targetTab:'cranial', targetSub:'cn-path', targetId:'horner' },
+        { cat:'cranial', q:'Progressive one-sided hearing loss is followed by a reduced corneal reflex on the same side. Where is the lesion?', opts:['Cavernous sinus','Jugular foramen','Cerebellopontine angle','Orbital apex'], ans:2, exp:'CN VIII then CN V involvement localizes to the cerebellopontine angle, most often a vestibular schwannoma.', targetTab:'cranial', targetSub:'cn-path', targetId:'cpa' },
+        { cat:'cranial', q:'A man has loss of the outer half of vision in each eye. Which lesion best explains this?', opts:['Right optic tract infarct','Pituitary macroadenoma','Bilateral optic neuritis','Left PCA stroke'], ans:1, exp:'Bitemporal hemianopia means crossing nasal retinal fibers are compressed at the chiasm.', targetTab:'cranial', targetSub:'cn-lab', targetId:'cn2' }
       ];
 
       /* ---------- HELPERS ---------- */
@@ -2186,10 +2520,12 @@
       }
 
       /* ---------- INSPECTOR PANEL ---------- */
+      const EXTRA_FIELDS = [['test', 'Bedside Test'], ['assoc', 'Associated Structures'], ['causes', 'Common Causes & Pathologies']];
       const FIELD_LABELS = {
         vessel: ['Segments / Pathway', 'Key Branches / Tributaries', 'Supplied / Drained Structures', 'Classic Clinical Syndrome'],
         anat: ['Location & Boundaries', 'Connections', 'Contents & Function', 'When It Goes Wrong'],
         phys: ['Key Numbers', 'How It Works', 'Purpose / Compensation', 'Clinical Effect'],
+        nerve: ['Origin, Course & Exit', 'Nuclei, Fibers & Branches', 'Function & Targets', 'Signs of a Lesion'],
         path: ['Mechanism', 'Causes & Associations', 'Clinical Picture', 'Management']
       };
       const inspector = $('#inspector');
@@ -2211,6 +2547,7 @@
           <div class="ins-section"><div class="ins-label">${labels[1]}</div><p class="ins-text">${item.branches}</p></div>
           <div class="ins-section"><div class="ins-label">${labels[2]}</div><p class="ins-text">${item.supplied}</p></div>
           <div class="ins-section"><div class="ins-label">${labels[3]}</div><p class="ins-text">${item.syndrome}</p></div>
+          ${EXTRA_FIELDS.filter(([k]) => item[k]).map(([k, l]) => `<div class="ins-section"><div class="ins-label">${l}</div><p class="ins-text">${item[k]}</p></div>`).join('')}
           <div class="ins-callout pitfall"><strong>Imaging Note / Pitfall:</strong> ${item.imaging}</div>
           <div class="ins-callout"><strong>High-Yield Pearl:</strong> ${item.pearl}</div>
         `;
@@ -2254,8 +2591,8 @@
         const q = searchInput.value.trim().toLowerCase();
         if (!q) { searchResults.classList.remove('open'); return; }
         const matches = Object.entries(DB).filter(([_, v]) =>
-          (v.name + ' ' + v.segments + ' ' + v.branches + ' ' + v.syndrome + ' ' + v.pearl + ' ' + (v.kind ? v.tag + ' ' + v.supplied : '')).toLowerCase().includes(q)
-        ).slice(0, 8);
+          (v.name + ' ' + v.segments + ' ' + v.branches + ' ' + v.syndrome + ' ' + v.pearl + ' ' + (v.kind ? v.tag + ' ' + v.supplied + ' ' + (v.causes || '') : '')).toLowerCase().includes(q)
+        ).sort((a, b) => b[1].name.toLowerCase().includes(q) - a[1].name.toLowerCase().includes(q)).slice(0, 8);
         if (!matches.length) {
           searchResults.innerHTML = '<div class="search-item"><span class="search-item-meta">No matching structures found.</span></div>';
         } else {
@@ -2371,6 +2708,62 @@
       }
       $$('#csfBlockGroup .pill').forEach(p => p.addEventListener('click', () => setCsfBlock(p.dataset.block)));
       setCsfBlock('none');
+
+      /* ---------- CRANIAL NERVE MAP & LABS ---------- */
+      $('#toggleCnArteries').addEventListener('click', function () {
+        const on = this.classList.toggle('active');
+        this.setAttribute('aria-pressed', on);
+        this.textContent = on ? 'Hide arteries' : 'Show arteries';
+        $('#cnArteries').style.display = on ? 'inline' : 'none';
+      });
+
+      /* Eye positions are [x, y] in screen units; the patient's right eye is drawn on the left. */
+      const GAZE = { c: [0, 0], r: [-26, 0], l: [26, 0], u: [0, -15], d: [0, 15] };
+      const EYE_LESIONS = {
+        normal: { pos: {}, pupil: 8, lid: 0, text: 'Both eyes move together in every direction. Pick a lesion, then try each gaze direction.' },
+        cn3: { pos: { c: [-19, 7], r: [-26, 5], l: [-10, 7], u: [-19, 6], d: [-19, 10] }, pupil: 14, lid: 26, text: '<strong>Right CN III palsy:</strong> eye down and out, ptosis, large pupil. It still abducts (VI) and intorts (IV) but cannot look in, up or fully down. The lid is drawn partly raised so you can see the eye.' },
+        cn4: { pos: { c: [0, -6], r: [-26, -2], l: [26, -11], u: [0, -18], d: [0, 7] }, pupil: 8, lid: 0, text: '<strong>Right CN IV palsy:</strong> right eye sits higher, most of all on gaze to the patient\'s LEFT. Worse on tilting the head right, so the patient tilts left. Stairs and reading are difficult.' },
+        cn6: { pos: { c: [11, 0], r: [2, 0], l: [26, 0], u: [10, -15], d: [10, 15] }, pupil: 8, lid: 0, text: '<strong>Right CN VI palsy:</strong> right eye turns in at rest and cannot abduct. Diplopia is worst looking to the patient\'s right and in the distance.' },
+        ino: { pos: { l: [3, 0] }, pupil: 8, lid: 0, text: '<strong>Right INO (right MLF):</strong> normal looking straight. On gaze to the patient\'s LEFT the right eye fails to adduct and the left eye beats with nystagmus. Convergence is often preserved.' },
+        horner: { pos: {}, pupil: 4.5, lid: 9, text: '<strong>Right Horner syndrome:</strong> small pupil and mild ptosis. Eye movements are full. The difference in pupil size is greater in the dark.' }
+      };
+      let eyeLesion = 'normal', eyeGaze = 'c';
+      function renderEyes() {
+        const les = EYE_LESIONS[eyeLesion], base = GAZE[eyeGaze], r = les.pos[eyeGaze] || base;
+        $('#eyeR').style.transform = `translate(${r[0]}px, ${r[1]}px)`;
+        $('#eyeL').style.transform = `translate(${base[0]}px, ${base[1]}px)`;
+        $('#pupilR').setAttribute('r', les.pupil);
+        $('#lidR').style.transform = `translateY(${les.lid}px)`;
+        $('#eyeLbeat').classList.toggle('beating', eyeLesion === 'ino' && eyeGaze === 'l');
+        $('#eyeInfo').innerHTML = les.text;
+        $$('#eyeLesion .pill').forEach(p => p.classList.toggle('active', p.dataset.lesion === eyeLesion));
+        $$('#eyeGaze .pill').forEach(p => p.classList.toggle('active', p.dataset.gaze === eyeGaze));
+      }
+      $$('#eyeLesion .pill').forEach(p => p.addEventListener('click', () => { eyeLesion = p.dataset.lesion; renderEyes(); }));
+      $$('#eyeGaze .pill').forEach(p => p.addEventListener('click', () => { eyeGaze = p.dataset.gaze; renderEyes(); }));
+      renderEyes();
+
+      /* Field quadrants: eye (L/R) + side (l/r) + height (u/d), as the patient sees them. */
+      const VIS_SITES = {
+        none: { lost: [], text: '<strong>Intact pathway.</strong> Everything seen to the left travels to the right hemisphere, and the reverse. The upper field travels in the lower (temporal) radiation.' },
+        nerve: { at: [364, 98], lost: ['Rlu', 'Rld', 'Rru', 'Rrd'], text: '<strong>Right optic nerve:</strong> blindness in the right eye only, with a right RAPD. Think optic neuritis, ischemia, compression.' },
+        chiasm: { at: [280, 150], lost: ['Llu', 'Lld', 'Rru', 'Rrd'], text: '<strong>Chiasm:</strong> bitemporal hemianopia. Pituitary adenoma presses from below (upper fields first); craniopharyngioma from above (lower fields first).' },
+        tract: { at: [332, 184], lost: ['Llu', 'Lld', 'Rlu', 'Rld'], text: '<strong>Right optic tract:</strong> left homonymous hemianopia, often unequal between the eyes (incongruous). The AChA helps supply the tract.' },
+        meyer: { at: [414, 268], lost: ['Llu', 'Rlu'], text: '<strong>Right Meyer loop (temporal lobe):</strong> left upper quadrantanopia, "pie in the sky". Seen after MCA inferior division stroke or temporal lobectomy.' },
+        parietal: { at: [342, 290], lost: ['Lld', 'Rld'], text: '<strong>Right parietal radiation:</strong> left lower quadrantanopia, "pie on the floor". Look for neglect.' },
+        cortex: { at: [302, 354], lost: ['Llu', 'Lld', 'Rlu', 'Rld'], spare: true, text: '<strong>Right occipital cortex (PCA stroke):</strong> left homonymous hemianopia, matching in both eyes, with macular sparing thanks to MCA collaterals at the occipital pole.' }
+      };
+      function setVisSite(key) {
+        const s = VIS_SITES[key];
+        $$('#visSite .pill').forEach(p => p.classList.toggle('active', p.dataset.site === key));
+        $$('.vf-q').forEach(q => q.classList.toggle('lost', s.lost.includes(q.dataset.q)));
+        $$('.vf-mac').forEach(m => { m.style.display = s.spare ? 'inline' : 'none'; });
+        $('#visMark').style.display = s.at ? 'inline' : 'none';
+        if (s.at) $('#visMark').setAttribute('transform', `translate(${s.at[0]},${s.at[1]})`);
+        $('#visInfo').innerHTML = s.text;
+      }
+      $$('#visSite .pill').forEach(p => p.addEventListener('click', () => setVisSite(p.dataset.site)));
+      setVisSite('none');
 
       /* ---------- LOCALIZATION QUIZ ENGINE ---------- */
       let qFilter = 'all', qIdx = 0, score = 0, answered = 0, streak = 0;

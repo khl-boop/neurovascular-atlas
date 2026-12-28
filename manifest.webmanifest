@@ -1,7 +1,7 @@
 {
-  "name": "NeuroVascular Atlas",
-  "short_name": "NV Atlas",
-  "description": "Cerebral arterial, venous & ventricular board-exam guide that works offline.",
+  "name": "NeuroAtlas",
+  "short_name": "NeuroAtlas",
+  "description": "Neurology board-exam guide: cerebral vessels, ventricles & cranial nerves that works offline.",
   "start_url": "./",
   "scope": "./",
   "id": "./",
