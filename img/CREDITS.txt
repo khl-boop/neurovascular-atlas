@@ -1,0 +1,44 @@
+IMAGE CREDITS
+
+The images in this folder are derived from the Clinical Toolbox for SPM
+(https://github.com/neurolabusc/Clinical).
+
+Reference: Rorden C, Bonilha L, Fridriksson J, Bender B, Karnath HO (2012).
+Age-specific CT and MRI templates for spatial normalization. NeuroImage 61(4):957-65.
+
+Sources
+- ct-*, bone-*: averaged head CT template (scct_unsmooth)
+- t1-*: averaged T1 MRI template (sct1_unsmooth)
+- t2-*, case-real: tutorial T2 scan and lesion map, resampled to template space
+- all other case-*: the templates above with SIMULATED lesions painted on
+
+Changes made: reslicing, windowing, compression, alignment, simulated lesions.
+For teaching only. Not for diagnosis.
+
+LICENCE OF THE SOURCE DATA
+
+BSD 2-Clause License
+
+Copyright (c) 2021, Chris Rorden
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.

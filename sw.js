@@ -1,5 +1,5 @@
 // Bump VERSION whenever you change any file, so phones pick up the update.
-const VERSION = 'nv-atlas-v3';
+const VERSION = 'nv-atlas-v4';
 const FILES = [
   './',
   './index.html',
@@ -7,7 +7,35 @@ const FILES = [
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
-  './icons/apple-touch-icon.png'
+  './icons/apple-touch-icon.png',
+  './img/bone-ax.webp',
+  './img/bone-co.webp',
+  './img/bone-sa.webp',
+  './img/case-csdh.webp',
+  './img/case-cvt.webp',
+  './img/case-dwi.webp',
+  './img/case-edh.webp',
+  './img/case-fracture.webp',
+  './img/case-hydro.webp',
+  './img/case-ich.webp',
+  './img/case-ivh.webp',
+  './img/case-mca-early.webp',
+  './img/case-mca-late.webp',
+  './img/case-ms.webp',
+  './img/case-real.webp',
+  './img/case-sah.webp',
+  './img/case-sdh.webp',
+  './img/case-tumor.webp',
+  './img/ct-ax.webp',
+  './img/ct-co.webp',
+  './img/ct-sa.webp',
+  './img/t1-ax.webp',
+  './img/t1-co.webp',
+  './img/t1-sa.webp',
+  './img/t2-ax.webp',
+  './img/t2-co.webp',
+  './img/t2-sa.webp',
+  './img/CREDITS.txt'
 ];
 
 self.addEventListener('install', (e) => {

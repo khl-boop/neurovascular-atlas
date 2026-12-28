@@ -1,7 +1,7 @@
 {
   "name": "NeuroAtlas",
   "short_name": "NeuroAtlas",
-  "description": "Neurology board-exam guide: cerebral vessels, ventricles & cranial nerves that works offline.",
+  "description": "Neurology board-exam guide: cerebral vessels, ventricles, cranial nerves & CT/MRI that works offline.",
   "start_url": "./",
   "scope": "./",
   "id": "./",

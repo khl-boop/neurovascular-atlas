@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#141b2d" />
-  <meta name="description" content="Offline neurology board-exam guide: cerebral vessels, ventricles &amp; cranial nerves" />
+  <meta name="description" content="Offline neurology board-exam guide: cerebral vessels, ventricles, cranial nerves &amp; CT/MRI" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
@@ -12,7 +12,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="NeuroAtlas" />
-  <title>NeuroAtlas — Vessels, Ventricles &amp; Cranial Nerves</title>
+  <title>NeuroAtlas — Vessels, Ventricles, Cranial Nerves &amp; Imaging</title>
   <style>
     /* ============================================================
        DESIGN TOKENS & THEMING
@@ -274,6 +274,7 @@
     .tab-btn[data-tab="territories"].active { border-bottom-color: var(--watershed); }
     .tab-btn[data-tab="ventricles"].active { border-bottom-color: var(--csf); }
     .tab-btn[data-tab="cranial"].active { border-bottom-color: var(--watershed); }
+    .tab-btn[data-tab="imaging"].active { border-bottom-color: var(--deep); }
     .tab-btn[data-tab="quiz"].active { border-bottom-color: var(--violet); }
 
     /* ============================================================
@@ -748,6 +749,48 @@
     }
 
     /* ============================================================
+       CT & MRI
+    ============================================================ */
+    .im-controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-bottom: 12px; }
+    .im-select { padding: 6px 10px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--bg-surface); color: var(--text-primary); font: 600 12.5px var(--font-sans); max-width: 100%; }
+    .im-layout { display: grid; grid-template-columns: minmax(0, 480px) minmax(200px, 1fr); gap: 18px; align-items: start; }
+    .im-view { position: relative; background: #000; border-radius: var(--radius-md); overflow: hidden; cursor: crosshair; max-width: 480px; margin: 0 auto; }
+    .im-view canvas, .im-view svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .im-cross path { stroke: #facc15; stroke-width: .8; opacity: .85; }
+    .im-mark text { fill: #cbd5e1; font: 700 7px var(--font-sans); }
+    .im-dot { cursor: pointer; }
+    .im-dot circle + circle { fill: var(--venous); stroke: #fff; stroke-width: .8; }
+    .im-dot.on circle + circle { fill: var(--arterial); }
+    .im-dot text { fill: #fff; font: 700 5.6px var(--font-sans); pointer-events: none; }
+    .im-slider { display: flex; align-items: center; gap: 8px; max-width: 480px; margin: 10px auto 4px; }
+    .im-slider input { flex: 1; min-width: 0; accent-color: var(--deep); height: 28px; }
+    .im-legend { display: flex; flex-direction: column; gap: 6px; }
+    .im-chip { display: flex; align-items: center; gap: 8px; padding: 7px 10px; text-align: left; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg-surface-alt); color: var(--text-primary); font: 600 12.5px var(--font-sans); cursor: pointer; }
+    .im-chip:hover, .im-chip.on { border-color: var(--venous); }
+    .im-chip b { flex: none; width: 20px; height: 20px; border-radius: 50%; background: #2563eb; color: #fff; display: grid; place-items: center; font-size: 11px; }
+    .recall-mode .im-chip span { opacity: 0; }
+    .im-cases { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; align-items: start; }
+    .im-case { border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--bg-surface-alt); overflow: hidden; }
+    .im-case-top { padding: 10px 12px; font-size: 13px; min-height: 62px; }
+    .im-case-top .card-subtitle { display: block; }
+    .im-case-img { position: relative; display: block; width: 100%; aspect-ratio: 181 / 217; padding: 0; border: 0; background: #000; cursor: pointer; }
+    .im-case-img img, .im-case-img svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+    .im-case-img path { fill: none; stroke: #facc15; stroke-width: 1.3; opacity: 0; transition: opacity .2s; }
+    .im-case.open .im-case-img path { opacity: 1; }
+    .im-tag, .im-hint { position: absolute; left: 6px; bottom: 6px; padding: 2px 7px; border-radius: 6px; background: rgba(15, 23, 42, .82); color: #e2e8f0; font: 600 10.5px var(--font-sans); }
+    .im-tag.real { background: #0f766e; color: #fff; }
+    .im-hint { left: auto; right: 6px; }
+    .im-case.open .im-hint { display: none; }
+    .im-answer { display: none; padding: 10px 12px 12px; font-size: 12.5px; }
+    .im-answer p { margin: 4px 0 10px; color: var(--text-secondary); }
+    .im-case.open .im-answer { display: block; }
+    .quiz-img { display: block; width: auto; max-width: 100%; height: auto; max-height: 340px; margin: 0 0 12px; border-radius: var(--radius-sm); background: #000; }
+    @media (max-width: 760px) {
+      .im-layout { grid-template-columns: 1fr; }
+      .im-legend { flex-direction: row; flex-wrap: wrap; }
+    }
+
+    /* ============================================================
        QUIZ STYLES
     ============================================================ */
     .quiz-option {
@@ -808,13 +851,13 @@
         <div class="brand-icon">N</div>
         <div>
           <h1>NeuroAtlas</h1>
-          <div class="brand-sub">Vessels, Ventricles &amp; Cranial Nerves · Board-Exam Guide</div>
+          <div class="brand-sub">Vessels, CSF, Cranial Nerves &amp; Imaging · Board-Exam Guide</div>
         </div>
       </div>
 
       <div class="search-wrap">
         <span class="search-icon">⌕</span>
-        <input id="globalSearch" class="search-input" type="text" placeholder="Search artery, vein, CN VII, Horner, hydrocephalus..." autocomplete="off" />
+        <input id="globalSearch" class="search-input" type="text" placeholder="Search artery, vein, CN VII, thalamus, subdural..." autocomplete="off" />
         <div id="searchResults" class="search-results"></div>
       </div>
 
@@ -835,7 +878,8 @@
       <button class="tab-btn" data-tab="venous">4. Venous &amp; Cavernous</button>
       <button class="tab-btn" data-tab="ventricles">5. Ventricles &amp; CSF</button>
       <button class="tab-btn" data-tab="cranial">6. Cranial Nerves</button>
-      <button class="tab-btn" data-tab="quiz">7. Localization Quiz</button>
+      <button class="tab-btn" data-tab="imaging">7. CT &amp; MRI</button>
+      <button class="tab-btn" data-tab="quiz">8. Localization Quiz</button>
     </nav>
   </header>
 
@@ -956,6 +1000,9 @@
             <button class="jump-chip" data-jump-tab="cranial" data-jump-sub="cn-lab" data-select="ino"><span class="dot" style="background:var(--violet)"></span>Eye Movement Lab</button>
             <button class="jump-chip" data-jump-tab="cranial" data-jump-sub="cn-path" data-select="bells"><span class="dot" style="background:var(--violet)"></span>Bell Palsy</button>
             <button class="jump-chip" data-jump-tab="cranial" data-jump-sub="cn-path" data-select="horner"><span class="dot" style="background:var(--violet)"></span>Horner Syndrome</button>
+            <button class="jump-chip" data-jump-tab="imaging" data-jump-sub="im-viewer" data-select="im-thalamus"><span class="dot" style="background:var(--deep)"></span>CT &amp; MRI Viewer</button>
+            <button class="jump-chip" data-jump-tab="imaging" data-jump-sub="im-cases" data-select="im-infarct"><span class="dot" style="background:var(--deep)"></span>Stroke on CT</button>
+            <button class="jump-chip" data-jump-tab="imaging" data-jump-sub="im-cases" data-select="im-sah"><span class="dot" style="background:var(--deep)"></span>Subarachnoid Hemorrhage</button>
           </div>
         </div>
       </section>
@@ -2117,13 +2164,212 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 7: LOCALIZATION QUIZ ==================== -->
+      <!-- ==================== TAB 7: IMAGING ==================== -->
+      <section id="tab-imaging" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <div class="sub-tabs" data-group="imaging">
+              <button class="sub-tab-btn active" data-sub="im-viewer">Slice Viewer</button>
+              <button class="sub-tab-btn" data-sub="im-cases">Pathology Cases</button>
+              <button class="sub-tab-btn" data-sub="im-guide">How to Read</button>
+              <button class="sub-tab-btn" data-sub="im-choose">Which Scan?</button>
+            </div>
+          </div>
+
+          <div id="sub-im-viewer" class="sub-panel active">
+            <div class="im-controls">
+              <div class="pill-group" id="imMod" role="group" aria-label="Scan type"><button class="pill active" data-v="ct">CT brain</button><button class="pill" data-v="bone">CT bone</button><button class="pill" data-v="t1">MRI T1</button><button class="pill" data-v="t2">MRI T2</button></div>
+              <div class="pill-group" id="imPlane" role="group" aria-label="Plane"><button class="pill active" data-v="ax">Axial</button><button class="pill" data-v="co">Coronal</button><button class="pill" data-v="sa">Sagittal</button></div>
+              <select id="imFind" class="im-select" aria-label="Find a structure"><option value="">Find a structure…</option></select>
+            </div>
+            <div class="im-layout">
+              <div>
+                <div class="im-view" id="imView">
+                  <canvas id="imCanvas" role="img" aria-label="Brain slice"></canvas>
+                  <svg id="imOverlay" aria-hidden="true"></svg>
+                </div>
+                <div class="im-slider"><button class="btn btn-sm" id="imPrev" aria-label="Previous slice">‹</button><input type="range" id="imSlice" min="0" max="48" step="1" aria-label="Slice position"><button class="btn btn-sm" id="imNext" aria-label="Next slice">›</button></div>
+                <p class="card-subtitle" id="imPos" style="text-align:center"></p>
+              </div>
+              <div>
+                <div class="recall-banner">Recall Mode Active: names are hidden. Tap a number to check yourself.</div>
+                <div class="im-legend" id="imLegend"></div>
+                <p class="card-subtitle" style="margin-top:10px">Move the slider to scroll. Tap the image to set a point, then change plane to see the same spot from another direction.</p>
+              </div>
+            </div>
+            <div class="ins-callout" style="margin-top:14px"><strong>About these images:</strong> CT and T1 are real scans averaged across many older adults, so edges are softer than in one person. Vessels and choroid plexus look brighter than on a plain CT, probably because contrast was given. T2 is one real, de-identified patient with a stroke in the <strong>left parietal lobe</strong>, aligned approximately to the others.</div>
+          </div>
+
+          <div id="sub-im-cases" class="sub-panel">
+            <div class="ins-callout pitfall" style="margin:0 0 14px"><strong>Teaching images:</strong> lesions here are <strong>simulated</strong> on real scan data, except the last case, which is a real patient. They show the classic pattern; real scans are messier. Not for diagnosis.</div>
+            <div class="svg-toolbar"><span class="card-subtitle">Find the abnormality, then tap the image. Remember: the patient's LEFT is on the right of the image.</span><button class="btn btn-sm" id="imRevealAll">Reveal all</button></div>
+            <div class="im-cases">
+              <div class="im-case">
+                <div class="im-case-top"><strong>Trauma, lucid interval</strong><span class="card-subtitle">Plain CT, brain window</span></div>
+                <button class="im-case-img" aria-expanded="false" aria-label="Reveal finding: Trauma, lucid interval"><img src="img/case-edh.webp" width="362" height="434" loading="lazy" alt="Plain CT, brain window: Trauma, lucid interval"><svg viewBox="0 0 181 217" aria-hidden="true"><path d="M154,83 L155,83 L156,86 L156,88 L157,91 L157,93 L158,96 L158,98 L159,101 L159,104 L159,106 L160,109 L160,112 L160,114 L160,117 L160,120 L160,123 L160,126 L160,129 L160,131 L159,134 L159,136 L158,139 L156,139 L155,138 L153,136 L152,134 L151,132 L150,130 L149,128 L149,126 L148,124 L147,121 L147,119 L146,116 L146,114 L146,111 L146,108 L146,105 L146,102 L146,100 L146,97 L147,95 L148,92 L149,90 L149,88 L151,86 L152,85 L154,83Z"/></svg><span class="im-tag">Simulated lesion</span><span class="im-hint">Tap to reveal</span></button>
+                <div class="im-answer"><strong>Epidural hematoma</strong><p>Bright lens-shaped collection on the patient's left, bulging inward against the brain.</p><button class="btn btn-sm" data-select="im-edh">Full details</button></div>
+              </div>
+              <div class="im-case">
+                <div class="im-case-top"><strong>Fall while on anticoagulants</strong><span class="card-subtitle">Plain CT, brain window</span></div>
+                <button class="im-case-img" aria-expanded="false" aria-label="Reveal finding: Fall while on anticoagulants"><img src="img/case-sdh.webp" width="362" height="434" loading="lazy" alt="Plain CT, brain window: Fall while on anticoagulants"><svg viewBox="0 0 181 217" aria-hidden="true"><path d="M113,27 L114,27 L116,28 L118,29 L120,31 L122,32 L123,33 L125,35 L126,36 L128,38 L129,39 L131,41 L132,42 L134,44 L135,45 L136,47 L138,49 L139,51 L140,52 L141,54 L142,56 L144,58 L145,60 L146,62 L147,63 L148,65 L149,67 L150,69 L151,71 L152,74 L152,76 L153,78 L154,81 L154,84 L154,86 L155,89 L155,91 L156,94 L156,96 L157,98 L158,101 L158,103 L158,106 L158,109 L158,112 L158,115 L158,118 L158,121 L158,124 L158,127 L158,130 L158,132 L157,134 L156,137 L156,139 L155,141 L154,144 L153,146 L152,148 L151,150 L150,152 L149,154 L148,156 L147,158 L146,160 L145,161 L144,163 L142,165 L141,166 L140,168 L138,170 L137,171 L135,173 L134,174 L132,176 L130,177 L129,178 L127,179 L125,180 L123,181 L121,182 L119,183 L117,184 L115,185 L112,186 L110,187 L108,187 L105,187 L102,187 L99,187 L98,186 L100,186 L103,186 L106,186 L108,185 L110,184 L112,183 L114,182 L116,180 L118,179 L120,178 L121,177 L123,176 L125,174 L126,173 L128,171 L129,170 L131,168 L132,167 L133,165 L134,163 L135,161 L136,159 L138,157 L139,155 L140,153 L141,151 L142,149 L143,147 L144,145 L145,143 L146,141 L146,139 L147,137 L148,134 L149,132 L149,130 L150,127 L150,125 L150,122 L150,119 L150,116 L150,113 L150,110 L150,107 L150,105 L149,102 L148,100 L148,98 L147,95 L147,93 L146,90 L146,88 L146,85 L145,82 L144,80 L144,78 L143,75 L142,73 L141,71 L140,69 L139,67 L138,66 L137,64 L136,62 L135,60 L134,58 L133,56 L132,54 L131,52 L130,50 L129,48 L127,46 L126,44 L125,42 L124,41 L123,39 L121,37 L120,35 L119,34 L117,32 L116,31 L114,29 L113,28Z"/></svg><span class="im-tag">Simulated lesion</span><span class="im-hint">Tap to reveal</span></button>
+                <div class="im-answer"><strong>Acute subdural hematoma</strong><p>Bright crescent following the left hemisphere, crossing suture lines, with mild shift.</p><button class="btn btn-sm" data-select="im-sdh">Full details</button></div>
+              </div>
+              <div class="im-case">
+                <div class="im-case-top"><strong>Weeks of confusion after a minor fall</strong><span class="card-subtitle">Plain CT, brain window</span></div>
+                <button class="im-case-img" aria-expanded="false" aria-label="Reveal finding: Weeks of confusion after a minor fall"><img src="img/case-csdh.webp" width="362" height="434" loading="lazy" alt="Plain CT, brain window: Weeks of confusion after a minor fall"><svg viewBox="0 0 181 217" aria-hidden="true"><path d="M77,26 L79,26 L80,27 L78,28 L77,29 L75,31 L73,32 L72,33 L70,35 L69,36 L67,38 L66,39 L64,41 L63,43 L62,44 L61,46 L59,48 L58,50 L57,51 L56,53 L55,55 L54,57 L53,59 L52,61 L50,63 L49,65 L48,66 L47,68 L46,70 L44,72 L43,74 L42,76 L41,78 L41,80 L40,82 L39,85 L39,87 L38,90 L38,92 L37,95 L37,97 L36,100 L36,102 L35,105 L35,107 L34,110 L34,112 L33,115 L33,118 L33,119 L33,122 L34,125 L34,127 L35,130 L35,132 L36,134 L37,137 L38,139 L38,141 L39,143 L40,145 L41,147 L43,149 L44,151 L45,153 L46,154 L47,156 L48,158 L50,160 L51,162 L52,164 L53,165 L55,167 L56,168 L58,170 L59,171 L61,173 L63,174 L65,175 L66,176 L68,177 L70,178 L73,179 L75,180 L77,180 L80,181 L81,182 L81,185 L79,185 L76,185 L74,185 L71,184 L69,184 L66,183 L64,182 L62,181 L60,181 L58,180 L56,179 L54,177 L52,176 L50,175 L49,174 L47,172 L46,171 L44,170 L43,168 L41,166 L40,165 L38,163 L37,161 L36,160 L35,158 L33,156 L32,154 L31,152 L30,150 L29,148 L28,146 L27,144 L26,142 L26,140 L25,138 L24,135 L24,133 L23,130 L23,128 L22,125 L22,123 L22,120 L22,117 L22,114 L22,112 L23,109 L23,107 L24,104 L24,102 L25,99 L25,97 L26,94 L26,92 L27,89 L27,87 L28,84 L28,82 L29,79 L29,77 L30,74 L31,72 L32,70 L33,68 L34,66 L35,65 L36,63 L38,61 L39,59 L40,57 L41,56 L42,54 L44,52 L45,50 L46,49 L48,47 L49,46 L51,44 L52,42 L54,41 L55,40 L57,38 L58,37 L60,35 L62,34 L63,33 L65,32 L67,31 L69,29 L71,28 L73,28 L75,27Z"/></svg><span class="im-tag">Simulated lesion</span><span class="im-hint">Tap to reveal</span></button>
+                <div class="im-answer"><strong>Chronic subdural hematoma</strong><p>Dark crescent over the patient's right hemisphere. Old blood has broken down.</p><button class="btn btn-sm" data-select="im-sdh">Full details</button></div>
+              </div>
+              <div class="im-case">
+                <div class="im-case-top"><strong>Thunderclap headache</strong><span class="card-subtitle">Plain CT, brain window</span></div>
+                <button class="im-case-img" aria-expanded="false" aria-label="Reveal finding: Thunderclap headache"><img src="img/case-sah.webp" width="362" height="434" loading="lazy" alt="Plain CT, brain window: Thunderclap headache"><svg viewBox="0 0 181 217" aria-hidden="true"><path d="M43,70 L46,70 L48,71 L50,72 L52,73 L54,74 L55,76 L53,78 L51,79 L49,78 L47,76 L46,75 L44,73 L43,72 L43,70ZM134,70 L136,70 L138,71 L136,73 L135,74 L133,76 L132,77 L130,78 L127,78 L126,77 L126,74 L127,73 L129,72 L132,71 L134,70ZM89,80 L91,80 L92,81 L94,83 L95,84 L95,86 L96,88 L99,87 L100,87 L102,88 L104,88 L106,86 L108,86 L111,85 L113,85 L116,84 L118,84 L118,86 L117,87 L115,88 L113,89 L110,90 L110,91 L113,91 L115,92 L117,94 L119,94 L121,93 L123,92 L124,91 L124,90 L126,88 L128,90 L128,92 L129,95 L130,96 L132,97 L134,97 L136,97 L137,99 L137,101 L137,104 L137,106 L137,109 L139,111 L141,111 L143,113 L141,115 L139,116 L137,116 L134,117 L132,118 L131,119 L129,121 L128,122 L126,122 L123,121 L123,119 L124,118 L126,116 L126,114 L126,112 L125,110 L123,108 L121,107 L120,106 L118,106 L116,108 L115,109 L113,109 L110,108 L108,110 L107,111 L106,113 L105,116 L104,117 L102,119 L100,120 L98,121 L99,123 L101,123 L103,123 L104,125 L104,127 L102,129 L100,130 L98,130 L96,131 L93,132 L90,132 L87,132 L84,131 L82,130 L80,130 L78,129 L76,127 L76,125 L77,123 L79,123 L81,123 L82,121 L80,120 L78,119 L76,117 L75,116 L74,113 L73,111 L72,110 L70,108 L67,109 L65,109 L64,108 L62,106 L60,106 L59,107 L57,108 L55,110 L54,112 L54,114 L54,116 L56,118 L57,119 L57,121 L54,122 L52,122 L51,121 L49,119 L48,118 L46,117 L43,116 L41,116 L39,115 L37,113 L39,111 L41,111 L43,109 L43,106 L43,104 L43,101 L43,99 L44,97 L46,97 L48,97 L50,96 L51,95 L52,92 L52,90 L54,88 L56,90 L56,91 L57,92 L59,93 L61,94 L63,94 L65,92 L67,91 L70,91 L70,90 L67,89 L65,88 L63,87 L62,86 L62,84 L64,84 L67,85 L69,85 L72,86 L74,86 L76,88 L78,88 L80,87 L81,87 L84,88 L85,86 L85,84 L86,83 L88,81ZM66,95 L64,96 L64,98 L66,99 L68,99 L71,99 L73,100 L75,102 L77,103 L79,104 L81,104 L84,105 L86,105 L86,103 L85,102 L83,100 L82,99 L80,98 L77,98 L76,98 L73,97 L71,96 L69,95 L67,95ZM111,95 L109,96 L107,97 L105,98 L103,98 L101,98 L99,98 L97,100 L96,101 L94,103 L94,105 L96,105 L98,104 L100,104 L103,103 L105,102 L106,101 L108,99 L111,99 L113,99 L116,98 L116,96 L114,95 L112,95ZM83,109 L82,110 L81,112 L81,115 L81,117 L83,117 L85,115 L86,114 L89,113 L92,113 L94,114 L96,116 L98,117 L99,117 L99,114 L99,111 L98,110 L96,109 L93,109 L92,110 L90,112 L88,110 L87,109 L84,109ZM63,118 L65,117 L67,119 L68,120 L68,122 L66,123 L64,123 L62,121 L62,119ZM114,118 L116,117 L118,119 L118,121 L117,122 L115,123 L113,123 L111,121 L113,119Z"/></svg><span class="im-tag">Simulated lesion</span><span class="im-hint">Tap to reveal</span></button>
+                <div class="im-answer"><strong>Subarachnoid hemorrhage</strong><p>The suprasellar star and Sylvian fissures, normally dark, are white with blood.</p><button class="btn btn-sm" data-select="im-sah">Full details</button></div>
+              </div>
+              <div class="im-case">
+                <div class="im-case-top"><strong>Hypertension, sudden right weakness</strong><span class="card-subtitle">Plain CT, brain window</span></div>
+                <button class="im-case-img" aria-expanded="false" aria-label="Reveal finding: Hypertension, sudden right weakness"><img src="img/case-ich.webp" width="362" height="434" loading="lazy" alt="Plain CT, brain window: Hypertension, sudden right weakness"><svg viewBox="0 0 181 217" aria-hidden="true"><path d="M117,72 L119,72 L122,72 L124,73 L125,74 L126,76 L127,78 L128,80 L128,83 L128,86 L128,89 L128,92 L128,94 L128,97 L127,100 L127,102 L126,105 L126,107 L125,110 L124,112 L123,113 L121,115 L119,116 L117,116 L115,116 L113,115 L111,113 L110,111 L109,109 L108,107 L108,105 L108,102 L108,99 L108,97 L108,94 L109,91 L109,88 L109,86 L110,83 L111,81 L111,79 L112,77 L114,75 L115,74 L117,72Z"/></svg><span class="im-tag">Simulated lesion</span><span class="im-hint">Tap to reveal</span></button>
+                <div class="im-answer"><strong>Left putaminal hemorrhage</strong><p>Bright oval clot in the basal ganglia with a thin dark rim of edema.</p><button class="btn btn-sm" data-select="im-ich">Full details</button></div>
+              </div>
+              <div class="im-case">
+                <div class="im-case-top"><strong>Sudden collapse</strong><span class="card-subtitle">Plain CT, brain window</span></div>
+                <button class="im-case-img" aria-expanded="false" aria-label="Reveal finding: Sudden collapse"><img src="img/case-ivh.webp" width="362" height="434" loading="lazy" alt="Plain CT, brain window: Sudden collapse"><svg viewBox="0 0 181 217" aria-hidden="true"><path d="M100,122 L102,122 L103,123 L105,125 L107,126 L109,124 L111,123 L113,123 L115,124 L116,125 L118,127 L119,128 L121,130 L122,131 L123,133 L124,135 L125,138 L125,140 L124,142 L123,144 L122,146 L121,148 L122,150 L123,153 L121,155 L119,156 L117,154 L116,153 L115,151 L113,149 L112,148 L110,146 L109,145 L107,143 L106,142 L104,140 L103,139 L101,137 L100,136 L100,133 L100,130 L100,127 L100,124ZM67,123 L69,123 L70,124 L72,125 L75,125 L77,124 L78,123 L80,123 L80,126 L80,129 L80,132 L80,135 L79,137 L78,138 L76,140 L75,141 L73,143 L72,144 L70,146 L69,147 L67,149 L66,150 L64,152 L63,154 L62,156 L60,155 L58,154 L57,151 L58,149 L58,146 L57,144 L56,143 L55,140 L55,139 L56,136 L56,134 L57,132 L59,130 L60,129 L62,127 L63,126 L65,124 L67,123Z"/></svg><span class="im-tag">Simulated lesion</span><span class="im-hint">Tap to reveal</span></button>
+                <div class="im-answer"><strong>Intraventricular hemorrhage</strong><p>Bright blood layering in the back of the lateral ventricles, because the patient lies on their back.</p><button class="btn btn-sm" data-select="ivh">Full details</button></div>
+              </div>
+              <div class="im-case">
+                <div class="im-case-top"><strong>Aphasia for 3 hours</strong><span class="card-subtitle">Plain CT, brain window</span></div>
+                <button class="im-case-img" aria-expanded="false" aria-label="Reveal finding: Aphasia for 3 hours"><img src="img/case-mca-early.webp" width="362" height="434" loading="lazy" alt="Plain CT, brain window: Aphasia for 3 hours"><svg viewBox="0 0 181 217" aria-hidden="true"><path d="M144,51 L146,51 L147,53 L148,55 L148,57 L149,60 L149,62 L150,65 L151,67 L151,69 L152,72 L153,74 L153,76 L154,79 L154,81 L155,84 L155,86 L156,89 L156,91 L157,93 L158,96 L158,98 L159,100 L160,103 L160,105 L160,108 L161,111 L161,113 L161,116 L162,119 L162,122 L161,125 L161,128 L161,130 L160,133 L160,135 L159,138 L158,140 L156,140 L153,141 L150,141 L148,141 L145,141 L142,141 L139,141 L137,140 L136,139 L134,137 L133,136 L131,134 L129,133 L128,132 L126,130 L125,129 L123,128 L121,126 L119,125 L117,124 L116,123 L114,121 L113,119 L112,117 L112,115 L112,113 L113,110 L114,108 L114,106 L114,103 L114,100 L114,97 L114,94 L114,92 L113,89 L113,87 L112,84 L112,82 L112,79 L113,77 L114,75 L115,74 L116,72 L117,70 L118,68 L119,66 L120,64 L121,62 L122,60 L124,58 L125,57 L127,56 L129,55 L132,54 L134,54 L137,53 L139,53 L141,52 L144,51Z"/></svg><span class="im-tag">Simulated lesion</span><span class="im-hint">Tap to reveal</span></button>
+                <div class="im-answer"><strong>Early left MCA infarct</strong><p>Subtle: gray–white contrast and the insular ribbon are lost on the patient's left. Compare the two sides.</p><button class="btn btn-sm" data-select="im-infarct">Full details</button></div>
+              </div>
+              <div class="im-case">
+                <div class="im-case-top"><strong>Aphasia since yesterday</strong><span class="card-subtitle">Plain CT, brain window</span></div>
+                <button class="im-case-img" aria-expanded="false" aria-label="Reveal finding: Aphasia since yesterday"><img src="img/case-mca-late.webp" width="362" height="434" loading="lazy" alt="Plain CT, brain window: Aphasia since yesterday"><svg viewBox="0 0 181 217" aria-hidden="true"><path d="M144,51 L146,51 L147,53 L148,55 L148,57 L149,60 L149,62 L150,65 L151,67 L151,69 L152,72 L153,74 L153,76 L154,79 L154,81 L155,84 L155,86 L156,89 L156,91 L157,93 L158,96 L158,98 L159,100 L160,103 L160,105 L160,108 L161,111 L161,113 L161,116 L162,119 L162,122 L161,125 L161,128 L161,130 L160,133 L160,135 L159,138 L158,140 L156,140 L153,141 L150,141 L148,141 L145,141 L142,141 L139,141 L137,140 L136,139 L134,137 L133,136 L131,134 L129,133 L128,132 L126,130 L125,129 L123,128 L121,126 L119,125 L117,124 L116,123 L114,121 L113,119 L112,117 L112,115 L112,113 L113,110 L114,108 L114,106 L114,103 L114,100 L114,97 L114,94 L114,92 L113,89 L113,87 L112,84 L112,82 L112,79 L113,77 L114,75 L115,74 L116,72 L117,70 L118,68 L119,66 L120,64 L121,62 L122,60 L124,58 L125,57 L127,56 L129,55 L132,54 L134,54 L137,53 L139,53 L141,52 L144,51Z"/></svg><span class="im-tag">Simulated lesion</span><span class="im-hint">Tap to reveal</span></button>
+                <div class="im-answer"><strong>Established left MCA infarct</strong><p>Clear dark wedge reaching the surface, limited to the MCA territory, with swelling.</p><button class="btn btn-sm" data-select="im-infarct">Full details</button></div>
+              </div>
+              <div class="im-case">
+                <div class="im-case-top"><strong>Headache, vomiting, drowsy</strong><span class="card-subtitle">Plain CT, brain window</span></div>
+                <button class="im-case-img" aria-expanded="false" aria-label="Reveal finding: Headache, vomiting, drowsy"><img src="img/case-hydro.webp" width="362" height="434" loading="lazy" alt="Plain CT, brain window: Headache, vomiting, drowsy"><svg viewBox="0 0 181 217" aria-hidden="true"><path d="M70,51 L71,51 L74,52 L76,53 L77,54 L79,56 L80,57 L81,59 L83,61 L84,63 L85,65 L86,67 L86,69 L87,71 L88,74 L88,76 L89,79 L89,82 L89,85 L89,88 L89,91 L91,91 L91,89 L91,86 L91,83 L91,80 L91,77 L92,74 L93,72 L93,70 L94,68 L95,66 L96,64 L97,62 L98,60 L99,58 L101,56 L102,55 L104,53 L106,52 L108,51 L110,51 L112,52 L114,53 L115,55 L116,57 L117,59 L117,61 L117,64 L117,67 L117,69 L116,72 L116,74 L115,77 L114,79 L114,81 L113,83 L112,85 L111,87 L109,89 L108,91 L107,92 L105,94 L104,95 L102,96 L99,97 L98,97 L95,96 L94,98 L94,100 L94,103 L94,106 L94,109 L94,111 L93,113 L92,115 L90,116 L88,115 L87,113 L86,111 L86,109 L86,106 L86,103 L86,100 L86,98 L85,96 L82,97 L81,97 L78,96 L76,95 L75,94 L73,92 L72,91 L71,89 L69,87 L68,85 L67,83 L66,81 L66,79 L65,77 L64,74 L64,72 L63,69 L63,67 L63,64 L63,61 L63,59 L64,57 L65,55 L66,53 L68,52ZM66,114 L68,114 L71,114 L73,115 L74,116 L76,118 L76,120 L77,122 L77,125 L77,128 L77,131 L77,133 L76,135 L75,138 L74,140 L74,142 L72,144 L71,146 L70,148 L69,149 L67,151 L66,152 L64,154 L62,155 L60,156 L58,156 L55,156 L53,155 L52,154 L50,152 L50,150 L49,148 L49,145 L49,142 L49,139 L49,137 L50,135 L51,132 L52,130 L52,128 L54,126 L55,124 L56,122 L57,121 L59,119 L60,118 L62,116 L64,115 L66,114ZM108,114 L110,114 L113,114 L115,114 L117,115 L119,117 L120,118 L122,120 L123,121 L125,123 L126,125 L127,127 L128,129 L129,131 L129,133 L130,135 L131,138 L131,140 L131,143 L131,146 L131,148 L130,151 L129,153 L128,154 L126,156 L124,156 L121,156 L119,156 L117,155 L115,153 L114,152 L112,150 L111,149 L109,147 L108,145 L107,143 L106,141 L105,139 L105,137 L104,135 L103,132 L103,130 L103,127 L103,124 L103,122 L104,119 L105,117 L106,116 L108,114Z"/></svg><span class="im-tag">Simulated lesion</span><span class="im-hint">Tap to reveal</span></button>
+                <div class="im-answer"><strong>Hydrocephalus</strong><p>Ballooned ventricles, dark halo of transependymal edema, sulci squeezed flat.</p><button class="btn btn-sm" data-select="hydro-obstructive">Full details</button></div>
+              </div>
+              <div class="im-case">
+                <div class="im-case-top"><strong>Postpartum headache and seizure</strong><span class="card-subtitle">CT with contrast</span></div>
+                <button class="im-case-img" aria-expanded="false" aria-label="Reveal finding: Postpartum headache and seizure"><img src="img/case-cvt.webp" width="362" height="434" loading="lazy" alt="CT with contrast: Postpartum headache and seizure"><svg viewBox="0 0 181 217" aria-hidden="true"><path d="M89,166 L91,166 L92,167 L93,169 L94,171 L96,173 L97,175 L98,177 L99,178 L100,180 L100,183 L98,183 L95,183 L92,184 L89,184 L86,183 L83,183 L80,183 L79,181 L81,179 L82,177 L83,175 L84,174 L85,172 L86,170 L88,168 L89,166Z"/></svg><span class="im-tag">Simulated lesion</span><span class="im-hint">Tap to reveal</span></button>
+                <div class="im-answer"><strong>Empty delta sign (SSS thrombosis)</strong><p>Bright triangle of enhancing dura around a darker clot at the back of the midline.</p><button class="btn btn-sm" data-select="sss">Full details</button></div>
+              </div>
+              <div class="im-case">
+                <div class="im-case-top"><strong>Blow to the side of the head</strong><span class="card-subtitle">CT, bone window</span></div>
+                <button class="im-case-img" aria-expanded="false" aria-label="Reveal finding: Blow to the side of the head"><img src="img/case-fracture.webp" width="362" height="434" loading="lazy" alt="CT, bone window: Blow to the side of the head"><svg viewBox="0 0 181 217" aria-hidden="true"><path d="M163,66 L165,66 L167,67 L168,68 L169,70 L170,73 L170,75 L171,78 L171,81 L171,83 L171,86 L172,89 L171,92 L171,95 L171,97 L170,100 L170,103 L170,105 L169,108 L169,110 L168,113 L167,115 L166,117 L166,114 L165,111 L165,109 L164,106 L164,104 L162,103 L160,102 L157,101 L156,100 L154,98 L153,97 L152,95 L153,93 L154,92 L156,90 L159,91 L161,91 L161,89 L161,87 L160,84 L160,82 L159,79 L159,77 L159,74 L159,72 L160,70 L161,68 L163,66Z"/></svg><span class="im-tag">Simulated lesion</span><span class="im-hint">Tap to reveal</span></button>
+                <div class="im-answer"><strong>Linear skull fracture</strong><p>Sharp dark line through the left skull with swelling of the scalp over it.</p><button class="btn btn-sm" data-select="im-fracture">Full details</button></div>
+              </div>
+              <div class="im-case">
+                <div class="im-case-top"><strong>New seizures at age 62</strong><span class="card-subtitle">T1 with contrast</span></div>
+                <button class="im-case-img" aria-expanded="false" aria-label="Reveal finding: New seizures at age 62"><img src="img/case-tumor.webp" width="362" height="434" loading="lazy" alt="T1 with contrast: New seizures at age 62"><svg viewBox="0 0 181 217" aria-hidden="true"><path d="M59,44 L61,44 L63,44 L66,45 L68,45 L71,46 L74,46 L76,46 L78,48 L79,50 L79,52 L78,54 L78,56 L77,58 L76,61 L76,63 L75,66 L74,68 L73,69 L71,71 L70,72 L68,73 L66,75 L64,76 L62,77 L60,77 L58,77 L56,75 L55,74 L54,72 L53,70 L52,67 L51,65 L50,64 L49,62 L48,60 L48,57 L48,55 L49,53 L50,51 L52,49 L53,48 L55,46 L56,45 L59,44Z"/></svg><span class="im-tag">Simulated lesion</span><span class="im-hint">Tap to reveal</span></button>
+                <div class="im-answer"><strong>Ring-enhancing mass</strong><p>Thick irregular bright ring with a dark center in the right frontal lobe, and dark edema around it.</p><button class="btn btn-sm" data-select="im-ring">Full details</button></div>
+              </div>
+              <div class="im-case">
+                <div class="im-case-top"><strong>Two relapses in a 29-year-old</strong><span class="card-subtitle">FLAIR</span></div>
+                <button class="im-case-img" aria-expanded="false" aria-label="Reveal finding: Two relapses in a 29-year-old"><img src="img/case-ms.webp" width="362" height="434" loading="lazy" alt="FLAIR: Two relapses in a 29-year-old"><svg viewBox="0 0 181 217" aria-hidden="true"><path d="M69,72 L71,72 L72,73 L72,75 L70,77 L69,78 L67,80 L65,81 L63,82 L61,82 L60,81 L60,79 L62,77 L63,76 L65,74 L67,73 L69,72ZM109,83 L112,83 L114,83 L116,84 L118,86 L120,87 L121,88 L121,91 L119,91 L117,91 L115,90 L113,89 L111,88 L109,86 L108,84ZM129,104 L131,104 L132,105 L132,108 L131,110 L129,110 L128,109 L128,106 L129,104ZM56,108 L59,108 L61,108 L63,109 L65,110 L67,112 L68,113 L70,115 L70,117 L69,118 L66,118 L64,118 L62,116 L60,115 L59,114 L57,112 L56,110 L56,108ZM119,114 L121,114 L122,115 L122,117 L121,119 L119,121 L118,122 L116,123 L113,124 L111,124 L110,123 L110,121 L111,119 L113,117 L114,116 L116,115 L119,114ZM56,128 L58,128 L60,128 L62,130 L63,131 L65,133 L65,135 L65,137 L63,138 L60,138 L59,137 L57,135 L56,134 L55,132 L55,129ZM121,132 L123,132 L124,134 L124,136 L123,138 L122,140 L121,141 L119,142 L117,142 L116,140 L116,138 L117,136 L118,134 L120,132Z"/></svg><span class="im-tag">Simulated lesion</span><span class="im-hint">Tap to reveal</span></button>
+                <div class="im-answer"><strong>Multiple sclerosis</strong><p>Bright ovals next to the ventricles, pointing away from them (Dawson fingers).</p><button class="btn btn-sm" data-select="im-ms">Full details</button></div>
+              </div>
+              <div class="im-case">
+                <div class="im-case-top"><strong>Sudden right face weakness</strong><span class="card-subtitle">DWI (left panel) and ADC (right panel)</span></div>
+                <button class="im-case-img" aria-expanded="false" aria-label="Reveal finding: Sudden right face weakness"><img src="img/case-dwi.webp" width="724" height="434" loading="lazy" alt="DWI (left panel) and ADC (right panel): Sudden right face weakness"><svg viewBox="0 0 362 217" aria-hidden="true"><path d="M136,87 L138,87 L140,87 L143,88 L145,88 L148,89 L149,90 L148,92 L147,94 L147,96 L149,96 L152,96 L153,96 L154,98 L154,100 L154,103 L153,106 L152,108 L151,109 L150,111 L151,113 L152,115 L151,117 L148,118 L146,119 L144,119 L142,120 L139,121 L137,122 L135,123 L134,125 L136,126 L139,126 L142,127 L145,127 L147,128 L148,130 L148,132 L147,134 L146,136 L145,138 L143,138 L141,138 L138,138 L136,139 L138,141 L139,143 L136,143 L134,143 L132,141 L131,139 L130,137 L129,135 L128,133 L127,132 L125,130 L124,129 L122,127 L121,126 L119,124 L118,123 L116,121 L116,119 L116,117 L117,115 L118,113 L119,111 L120,109 L120,106 L120,103 L120,100 L120,98 L120,95 L121,93 L122,92 L124,91 L126,90 L128,89 L131,88 L133,88 L136,87ZM317,87 L319,87 L321,87 L324,88 L326,88 L329,89 L330,90 L329,92 L328,94 L328,96 L330,96 L333,96 L334,96 L335,98 L335,100 L335,103 L334,106 L333,108 L332,109 L331,111 L332,113 L333,115 L332,117 L329,118 L327,119 L325,119 L323,120 L320,121 L318,122 L316,123 L315,125 L317,126 L320,126 L323,127 L326,127 L328,128 L329,130 L329,132 L328,134 L327,136 L326,138 L324,138 L322,138 L319,138 L317,139 L319,141 L320,143 L317,143 L315,143 L313,141 L312,139 L311,137 L310,135 L309,133 L308,132 L306,130 L305,129 L303,127 L302,126 L300,124 L299,123 L297,121 L297,119 L297,117 L298,115 L299,113 L300,111 L301,109 L301,106 L301,103 L301,100 L301,98 L301,95 L302,93 L303,92 L305,91 L307,90 L309,89 L312,88 L314,88 L317,87Z"/></svg><span class="im-tag">Simulated lesion</span><span class="im-hint">Tap to reveal</span></button>
+                <div class="im-answer"><strong>Acute infarct</strong><p>Bright on DWI AND dark on ADC: true restricted diffusion.</p><button class="btn btn-sm" data-select="im-infarct">Full details</button></div>
+              </div>
+              <div class="im-case">
+                <div class="im-case-top"><strong>Real patient scan: stroke</strong><span class="card-subtitle">T2</span></div>
+                <button class="im-case-img" aria-expanded="false" aria-label="Reveal finding: Real patient scan: stroke"><img src="img/case-real.webp" width="362" height="434" loading="lazy" alt="T2: Real patient scan: stroke"><svg viewBox="0 0 181 217" aria-hidden="true"><path d="M117,121 L119,121 L122,121 L124,121 L127,122 L129,123 L131,124 L133,125 L135,126 L136,127 L137,129 L138,132 L138,134 L139,136 L140,139 L140,142 L140,145 L140,148 L141,150 L142,151 L142,154 L141,155 L139,156 L137,157 L134,157 L132,157 L129,157 L126,156 L124,156 L121,155 L119,155 L117,154 L115,153 L113,152 L110,151 L109,150 L107,148 L106,147 L106,144 L106,141 L106,139 L107,136 L108,134 L108,132 L109,130 L110,128 L112,126 L113,124 L114,123 L116,121Z"/></svg><span class="im-tag real">Real scan</span><span class="im-hint">Tap to reveal</span></button>
+                <div class="im-answer"><strong>Left parietal stroke (real case)</strong><p>Bright damaged tissue in the patient's left parietal lobe, outlined by the original researchers.</p><button class="btn btn-sm" data-select="im-infarct">Full details</button></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="sub-im-guide" class="sub-panel">
+            <h3 class="card-title">Head CT in Five Steps: "Blood Can Be Very Bad"</h3>
+            <ol class="csf-steps" style="margin-top:10px">
+              <li data-select="im-sah"><strong>Blood</strong><span>Epidural, subdural, subarachnoid, in the brain, in the ventricles</span></li>
+              <li data-select="im-suprasellar"><strong>Cisterns</strong><span>Star and smile open, dark, symmetrical?</span></li>
+              <li data-select="im-infarct"><strong>Brain</strong><span>Symmetry, gray–white border, shift, mass</span></li>
+              <li data-select="hydro-obstructive"><strong>Ventricles</strong><span>Size, blood, temporal horns, 4th ventricle</span></li>
+              <li data-select="im-fracture"><strong>Bone</strong><span>Bone window: vault, base, sinuses, mastoids</span></li>
+            </ol>
+            <h3 class="card-title" style="margin:18px 0 8px">CT Density (Hounsfield Units)</h3>
+            <div class="table-wrap"><table>
+              <thead><tr><th>Material</th><th>Approx. HU</th><th>Brain window</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Air</strong></td><td>−1000</td><td>Black</td></tr>
+                <tr><td><strong>Fat</strong></td><td>−100 to −50</td><td>Black</td></tr>
+                <tr><td><strong>CSF / water</strong></td><td>0–15</td><td>Very dark</td></tr>
+                <tr><td><strong>White matter</strong></td><td>20–30</td><td>Dark gray</td></tr>
+                <tr><td><strong>Gray matter</strong></td><td>35–45</td><td>Lighter gray</td></tr>
+                <tr><td><strong>Fresh clot</strong></td><td>50–90</td><td>White</td></tr>
+                <tr><td><strong>Calcification</strong></td><td>>100</td><td>Bright white</td></tr>
+                <tr><td><strong>Bone</strong></td><td>500–1000+</td><td>Bright white</td></tr>
+              </tbody></table></div>
+            <h3 class="card-title" style="margin:18px 0 8px">MRI Sequences</h3>
+            <div class="table-wrap"><table>
+              <thead><tr><th>Sequence</th><th>CSF</th><th>White vs. gray matter</th><th>Best for</th></tr></thead>
+              <tbody>
+                <tr><td><strong>T1</strong></td><td>Dark</td><td>White matter brighter</td><td>Anatomy. Bright: fat, contrast, subacute blood, melanin, protein</td></tr>
+                <tr><td><strong>T2</strong></td><td>Bright</td><td>White matter darker</td><td>Most disease: edema, tumor, infarct, demyelination</td></tr>
+                <tr><td><strong>FLAIR</strong></td><td>Dark (suppressed)</td><td>White matter darker</td><td>Lesions beside CSF: MS, SAH, cortical lesions</td></tr>
+                <tr><td><strong>DWI</strong></td><td>Dark</td><td>Nearly equal</td><td>Acute infarct, abscess, dense tumor</td></tr>
+                <tr><td><strong>ADC</strong></td><td>Bright</td><td>Nearly equal</td><td>Confirms DWI: true restriction is dark</td></tr>
+                <tr><td><strong>SWI / GRE</strong></td><td>Variable</td><td>–</td><td>Blood products, microbleeds, cavernoma, vein clot, calcium</td></tr>
+                <tr><td><strong>T1 + contrast</strong></td><td>Dark</td><td>White matter brighter</td><td>Tumor, abscess, meninges, active MS</td></tr>
+                <tr><td><strong>MRA / MRV</strong></td><td>–</td><td>–</td><td>Arteries, veins and sinuses</td></tr>
+              </tbody></table></div>
+            <div class="grid-2" style="margin-top:18px">
+              <div><h3 class="card-title" style="margin-bottom:8px">DWI and ADC Together</h3><div class="table-wrap"><table>
+                <thead><tr><th>DWI</th><th>ADC</th><th>Meaning</th></tr></thead><tbody>
+                <tr><td>Bright</td><td>Dark</td><td><strong>True restriction:</strong> acute infarct, abscess, lymphoma</td></tr>
+                <tr><td>Bright</td><td>Bright</td><td><strong>T2 shine-through:</strong> older lesion or edema</td></tr>
+                <tr><td>Dark or gray</td><td>Bright</td><td><strong>Free water:</strong> vasogenic edema, old infarct</td></tr>
+                </tbody></table></div></div>
+              <div><h3 class="card-title" style="margin-bottom:8px">Age of Blood on MRI</h3><div class="table-wrap"><table>
+                <thead><tr><th>Stage</th><th>T1</th><th>T2</th></tr></thead><tbody>
+                <tr><td><strong>Hyperacute</strong> (<24 h)</td><td>Same as brain</td><td>Bright</td></tr>
+                <tr><td><strong>Acute</strong> (1–3 days)</td><td>Same as brain</td><td>Dark</td></tr>
+                <tr><td><strong>Early subacute</strong> (3–7 days)</td><td>Bright</td><td>Dark</td></tr>
+                <tr><td><strong>Late subacute</strong> (1–4 weeks)</td><td>Bright</td><td>Bright</td></tr>
+                <tr><td><strong>Chronic</strong></td><td>Dark</td><td>Dark rim</td></tr>
+                </tbody></table></div></div>
+            </div>
+          </div>
+
+          <div id="sub-im-choose" class="sub-panel">
+            <h3 class="card-title" style="margin-bottom:8px">First Scan by Clinical Question</h3>
+            <div class="table-wrap"><table>
+              <thead><tr><th>Question</th><th>First scan</th><th>Then consider</th></tr></thead>
+              <tbody>
+                <tr class="clickable-row" data-select="im-infarct"><td><strong>Acute stroke</strong></td><td>Plain CT + CTA</td><td>CT perfusion; MRI DWI</td></tr>
+                <tr class="clickable-row" data-select="im-edh"><td><strong>Head trauma</strong></td><td>Plain CT with bone windows</td><td>MRI (SWI) if deficits are unexplained</td></tr>
+                <tr class="clickable-row" data-select="im-sah"><td><strong>Thunderclap headache</strong></td><td>Plain CT</td><td>LP or CTA; CTV for venous thrombosis</td></tr>
+                <tr class="clickable-row" data-select="cvt-icp"><td><strong>Venous sinus thrombosis</strong></td><td>CTV or MRV with MRI</td><td>SWI for cortical veins</td></tr>
+                <tr class="clickable-row" data-select="im-ring"><td><strong>Tumor or abscess</strong></td><td>MRI with contrast + DWI</td><td>Perfusion, spectroscopy</td></tr>
+                <tr class="clickable-row" data-select="im-ms"><td><strong>Demyelination</strong></td><td>MRI brain and cord with contrast</td><td>Orbits if vision is affected</td></tr>
+                <tr class="clickable-row" data-select="im-hippocampus"><td><strong>First seizure</strong></td><td>CT if urgent; MRI epilepsy protocol</td><td>EEG</td></tr>
+                <tr class="clickable-row" data-select="im-pons"><td><strong>Brainstem or cerebellar signs</strong></td><td>MRI with DWI + vessel imaging</td><td>CT first if a bleed is possible</td></tr>
+                <tr class="clickable-row" data-select="im-sella"><td><strong>Bitemporal hemianopia</strong></td><td>Pituitary MRI with contrast</td><td>Pituitary hormones</td></tr>
+                <tr class="clickable-row" data-select="horner"><td><strong>Painful Horner</strong></td><td>CTA or MRA of head and neck</td><td>Fat-suppressed T1 for wall hematoma</td></tr>
+                <tr class="clickable-row" data-select="multi-cn"><td><strong>Several cranial nerves</strong></td><td>MRI brain and skull base with contrast</td><td>CT for bone; CSF</td></tr>
+              </tbody></table></div>
+            <div class="grid-2" style="margin-top:16px">
+              <div class="ins-callout"><strong>CT:</strong> minutes, widely available, best for fresh blood and bone. Uses radiation. Weak in the posterior fossa and in early stroke.</div>
+              <div class="ins-callout"><strong>MRI:</strong> best soft-tissue detail, no ionizing radiation. Slower; screen for pacemakers, metal in the eye and other implants.</div>
+              <div class="ins-callout pitfall"><strong>Contrast cautions:</strong> earlier severe reaction, and kidney function (iodine: acute or severe kidney disease; gadolinium: agent choice in severe disease; generally avoided in pregnancy).</div>
+              <div class="ins-callout pitfall"><strong>Do not delay:</strong> in suspected large vessel stroke, do not wait for creatinine before CTA.</div>
+            </div>
+          </div>
+          <p class="card-subtitle" style="margin-top:18px">Image data: Clinical Toolbox templates and tutorial scans, © 2021 Chris Rorden, BSD 2-Clause (Rorden et al., NeuroImage 2012). Modified for teaching. <a href="img/CREDITS.txt" style="color:var(--venous)">Credits and licence</a></p>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 8: LOCALIZATION QUIZ ==================== -->
       <section id="tab-quiz" class="tab-panel">
         <div class="card">
           <div class="card-header">
             <div>
               <h2 class="card-title">Board-Style Localization Quiz</h2>
-              <p class="card-subtitle">26 high-yield vignettes spanning arterial territories, perforators, brainstem, venous thrombosis, CSF disorders, and cranial nerves.</p>
+              <p class="card-subtitle">34 high-yield vignettes spanning arterial territories, perforators, brainstem, venous thrombosis, CSF disorders, cranial nerves, and CT/MRI images.</p>
             </div>
             <div class="stats-bar">
               <span class="badge badge-violet" id="quizScore">Score: 0 / 0</span>
@@ -2132,12 +2378,13 @@
             </div>
           </div>
           <div class="pill-group" id="quizCatFilters" style="margin-bottom:14px">
-            <button class="pill active" data-qcat="all">All (26)</button>
+            <button class="pill active" data-qcat="all">All (34)</button>
             <button class="pill" data-qcat="arterial">Arterial</button>
             <button class="pill" data-qcat="perforator">Perforator &amp; Brainstem</button>
             <button class="pill" data-qcat="venous">Venous</button>
             <button class="pill" data-qcat="csf">Ventricles &amp; CSF</button>
             <button class="pill" data-qcat="cranial">Cranial Nerves</button>
+            <button class="pill" data-qcat="imaging">CT &amp; MRI</button>
           </div>
           <div id="quizBody"></div>
         </div>
@@ -2438,10 +2685,50 @@
         'vertigo': { kind: 'path', name: "Acute Vertigo: HINTS", tag: "Pathology · CN VIII", tagClass: 'badge-deep', segments: "A vestibular nerve lesion or a brainstem/cerebellar lesion unbalances the vestibular nuclei.", branches: "Peripheral: vestibular neuritis, labyrinthitis, BPPV, Ménière. Central: PICA or AICA stroke, MS.", supplied: "Peripheral: abnormal head impulse, one-direction nystagmus, no skew. Central: ANY of normal head impulse, direction-changing nystagmus, skew deviation.", syndrome: "Neuritis: short symptomatic treatment then vestibular rehabilitation. BPPV: Epley maneuver. Central: stroke pathway.", imaging: "Early DWI can miss posterior fossa stroke in the first 24–48 h.", pearl: "Use HINTS only during continuous vertigo with nystagmus. New hearing loss can mean AICA stroke." },
         'bulbar': { kind: 'path', name: "Bulbar vs. Pseudobulbar Palsy", tag: "Pathology · IX–XII", tagClass: 'badge-watershed', segments: "Bulbar: LMN lesion of medullary nuclei or nerves. Pseudobulbar: bilateral UMN (corticobulbar) lesions.", branches: "Bulbar: ALS, GBS, myasthenia (junction), medullary stroke, syringobulbia. Pseudobulbar: bilateral strokes, ALS, MS, PSP.", supplied: "Bulbar: wasted fasciculating tongue, absent gag, nasal speech. Pseudobulbar: stiff spastic tongue, brisk jaw jerk and gag, emotional lability.", syndrome: "Swallow and respiratory assessment first; then treat the cause.", imaging: "ALS can show both patterns together.", pearl: "Brisk jaw jerk = pseudobulbar." },
         'mg': { kind: 'path', name: "Myasthenia Gravis (Nerve Palsy Mimic)", tag: "Mimic · Junction", tagClass: 'badge-violet', segments: "Antibodies against the acetylcholine receptor (or MuSK) at the neuromuscular junction.", branches: "Autoimmune; associated with thymic hyperplasia or thymoma.", supplied: "Fatigable ptosis and variable diplopia that fits no single nerve, with NORMAL pupils; bulbar and limb weakness.", syndrome: "Pyridostigmine, immunosuppression, thymectomy when indicated. Crisis: ventilatory support with IVIG or plasma exchange.", imaging: "CT chest for thymoma. Antibodies, repetitive stimulation, single-fiber EMG. Ice pack improves ptosis.", pearl: "Pupils are normal in myasthenia. Check forced vital capacity if bulbar." },
-        'multi-cn': { kind: 'path', name: "Multiple Cranial Neuropathies", tag: "Pathology · Several Nerves", tagClass: 'badge-watershed', segments: "Disease of meninges, skull base or peripheral nerves picks off several nerves at once.", branches: "Meningitis (TB, fungal, carcinomatous), sarcoidosis, Lyme, GBS / Miller Fisher, lymphoma, nasopharyngeal carcinoma, basilar aneurysm, botulism.", supplied: "Nerves fail in anatomical clusters or bilaterally. Miller Fisher: ophthalmoplegia, ataxia, areflexia (anti-GQ1b).", syndrome: "Treat the cause; monitor breathing and swallowing in GBS and botulism.", imaging: "MRI with contrast of brain and skull base, then CSF including cytology; repeat if negative.", pearl: "Descending paralysis with DILATED pupils = botulism." }
+        'multi-cn': { kind: 'path', name: "Multiple Cranial Neuropathies", tag: "Pathology · Several Nerves", tagClass: 'badge-watershed', segments: "Disease of meninges, skull base or peripheral nerves picks off several nerves at once.", branches: "Meningitis (TB, fungal, carcinomatous), sarcoidosis, Lyme, GBS / Miller Fisher, lymphoma, nasopharyngeal carcinoma, basilar aneurysm, botulism.", supplied: "Nerves fail in anatomical clusters or bilaterally. Miller Fisher: ophthalmoplegia, ataxia, areflexia (anti-GQ1b).", syndrome: "Treat the cause; monitor breathing and swallowing in GBS and botulism.", imaging: "MRI with contrast of brain and skull base, then CSF including cytology; repeat if negative.", pearl: "Descending paralysis with DILATED pupils = botulism." },
+
+        /* ----- CT & MRI ----- */
+        'im-caudate': { kind: 'img', name: "Caudate Nucleus (Head)", tag: "Imaging · Deep Gray Matter", tagClass: 'badge-deep', segments: "Bulges into the lateral wall of the frontal horn.", branches: "Gray matter: slightly brighter than white matter.", supplied: "T1: gray. T2: mid-gray. Same signal as cortex.", syndrome: "Heubner or lenticulostriate infarct, Huntington atrophy, hypertensive bleed.", imaging: "Loss of the bulge makes the frontal horns look square (\"boxcar\").", pearl: "Caudate, putamen and thalamus fading into white matter is an early sign of diffuse hypoxic injury." },
+        'im-putamen': { kind: 'img', name: "Putamen", tag: "Imaging · Deep Gray Matter", tagClass: 'badge-deep', segments: "Lens-shaped, lateral to the globus pallidus and medial to the insula.", branches: "Gray matter density; should be clearly seen on both sides.", supplied: "T1: gray. Darkens on T2/SWI with age as iron builds up.", syndrome: "Most common site of hypertensive hemorrhage; lenticulostriate infarct.", imaging: "A blurred putamen outline is one of the earliest CT signs of MCA stroke.", pearl: "Compare left with right before anything else." },
+        'im-pallidum': { kind: 'img', name: "Globus Pallidus", tag: "Imaging · Deep Gray Matter", tagClass: 'badge-deep', segments: "Medial to the putamen, lateral to the internal capsule.", branches: "Symmetrical calcification is common and usually harmless in older adults.", supplied: "Dark on T2 and SWI because of iron.", syndrome: "Carbon monoxide poisoning (both sides), Wilson disease, liver disease (bright on T1).", imaging: "Do not mistake symmetrical calcification for hemorrhage.", pearl: "Both pallida abnormal = think toxic or metabolic." },
+        'im-plic': { kind: 'img', name: "Internal Capsule (Posterior Limb)", tag: "Imaging · White Matter Tract", tagClass: 'badge-watershed', segments: "White matter strip between the thalamus and lentiform nucleus.", branches: "Darker than the gray matter on either side.", supplied: "T1: bright. T2: dark.", syndrome: "Lacunar infarct → pure motor hemiparesis. AChA territory.", imaging: "A small lacune may be invisible on CT; use DWI.", pearl: "Axial slice: the two capsules make a \">\" and \"<\" with the genu pointing to the midline." },
+        'im-thalamus': { kind: 'img', name: "Thalamus", tag: "Imaging · Deep Gray Matter", tagClass: 'badge-deep', segments: "Either side of the 3rd ventricle.", branches: "Gray matter density.", supplied: "Intermediate on T1 and T2.", syndrome: "PCA perforator infarct, hypertensive hemorrhage. Both sides: Percheron or deep venous thrombosis.", imaging: "Both thalami abnormal: order venography.", pearl: "Pulvinar and medial thalamus bright on FLAIR on both sides: consider Wernicke or prion disease." },
+        'im-insula': { kind: 'img', name: "Insular Cortex", tag: "Imaging · Cortex", tagClass: 'badge-violet', segments: "Buried at the floor of the Sylvian fissure.", branches: "A thin gray ribbon next to dark CSF.", supplied: "Cortical ribbon, best on T1 and FLAIR.", syndrome: "MCA infarct, herpes simplex encephalitis, glioma.", imaging: "Loss of the insular ribbon is an early MCA stroke sign.", pearl: "The insula has few collaterals, so it changes early." },
+        'im-hippocampus': { kind: 'img', name: "Hippocampus", tag: "Imaging · Medial Temporal Lobe", tagClass: 'badge-csf', segments: "Floor of the temporal horn.", branches: "Poorly seen on CT; look at temporal horn size instead.", supplied: "Coronal T1 for volume, coronal T2/FLAIR for signal.", syndrome: "Alzheimer atrophy, mesial temporal sclerosis, HSV encephalitis, uncal herniation.", imaging: "Use thin coronal slices angled across its long axis.", pearl: "Small + bright on FLAIR = mesial temporal sclerosis." },
+        'im-genu': { kind: 'img', name: "Corpus Callosum (Genu)", tag: "Imaging · White Matter Tract", tagClass: 'badge-watershed', segments: "Front bend of the corpus callosum, ahead of the frontal horns.", branches: "Slightly darker than cortex.", supplied: "T1: bright. T2: dark.", syndrome: "Butterfly glioma, lymphoma, MS, trauma (shear injury).", imaging: "Midline sagittal view shows all of it.", pearl: "A mass that crosses the callosum: glioblastoma or lymphoma." },
+        'im-callosum': { kind: 'img', name: "Corpus Callosum (Splenium)", tag: "Imaging · White Matter Tract", tagClass: 'badge-watershed', segments: "Back end of the corpus callosum, above the pineal.", branches: "Slightly darker than cortex.", supplied: "T1: bright. T2: dark.", syndrome: "PCA infarct (alexia without agraphia), MS, reversible splenial lesion.", imaging: "Dawson fingers point at the callosum on sagittal FLAIR.", pearl: "Blood supply: mainly PCA; the rest of the callosum is ACA." },
+        'im-midbrain': { kind: 'img', name: "Midbrain (Cerebral Peduncle)", tag: "Imaging · Brainstem", tagClass: 'badge-venous', segments: "Surrounded by the ambient and interpeduncular cisterns.", branches: "Often degraded by bone streaks.", supplied: "Axial slice looks like a \"Mickey Mouse\" face.", syndrome: "Weber syndrome, uncal herniation, Duret hemorrhage.", imaging: "Effaced cisterns around it = herniation.", pearl: "Thinned midbrain on sagittal view = \"hummingbird\" sign of PSP." },
+        'im-pons': { kind: 'img', name: "Pons", tag: "Imaging · Brainstem", tagClass: 'badge-venous', segments: "Between the clivus and the 4th ventricle.", branches: "Beam-hardening between the petrous bones hides small lesions.", supplied: "Large oval on the sagittal view.", syndrome: "Basilar occlusion, hypertensive bleed, central pontine myelinolysis.", imaging: "A dense basilar artery on plain CT is an emergency.", pearl: "A normal CT does not exclude a pontine stroke." },
+        'im-medulla': { kind: 'img', name: "Medulla", tag: "Imaging · Brainstem", tagClass: 'badge-venous', segments: "Below the pons, in front of the lower cerebellum.", branches: "Poorly seen on CT.", supplied: "Thin-slice DWI and T2.", syndrome: "Lateral or medial medullary infarct, syringobulbia, glioma.", imaging: "Early DWI can miss small medullary infarcts.", pearl: "Vertigo with a normal scan can still be a stroke." },
+        'im-vermis': { kind: 'img', name: "Cerebellar Vermis", tag: "Imaging · Posterior Fossa", tagClass: 'badge-csf', segments: "Midline cerebellum, behind the 4th ventricle.", branches: "Same density as cortex.", supplied: "Leaf-like folia on the sagittal T1.", syndrome: "Medulloblastoma, alcohol-related atrophy, Dandy–Walker.", imaging: "Check the 4th ventricle whenever the vermis is abnormal.", pearl: "Vermis lesion = truncal ataxia." },
+        'im-cerebellum': { kind: 'img', name: "Cerebellar Hemisphere", tag: "Imaging · Posterior Fossa", tagClass: 'badge-csf', segments: "Behind the petrous bones, below the tentorium.", branches: "Look for dark areas and lost folia.", supplied: "T2 and DWI are far more sensitive.", syndrome: "PICA, AICA or SCA infarct, hemorrhage, metastasis, abscess.", imaging: "Swelling can block the 4th ventricle within days.", pearl: "Cerebellar hematoma larger than about 3 cm is usually a surgical emergency." },
+        'im-motor': { kind: 'img', name: "Precentral Gyrus (Hand Area)", tag: "Imaging · Cortex", tagClass: 'badge-violet', segments: "Just in front of the central sulcus; the hand area looks like an upside-down omega.", branches: "Follow the sulci near the vertex.", supplied: "Thicker cortex than the postcentral gyrus.", syndrome: "MCA branch infarct, metastasis, focal seizures.", imaging: "Small cortical infarcts here mimic a peripheral wrist drop.", pearl: "Find the \"omega\" and you have found the central sulcus." },
+        'im-calcarine': { kind: 'img', name: "Calcarine (Visual) Cortex", tag: "Imaging · Cortex", tagClass: 'badge-violet', segments: "Medial occipital lobe, along the calcarine sulcus.", branches: "PCA infarct appears dark here.", supplied: "Thin cortex; FLAIR and DWI for early change.", syndrome: "PCA infarct, PRES, posterior cortical atrophy.", imaging: "PRES: symmetrical parieto-occipital edema, brighter on FLAIR than on DWI.", pearl: "Homonymous hemianopia? Look here first." },
+        'im-sella': { kind: 'img', name: "Sella & Pituitary", tag: "Imaging · Skull Base", tagClass: 'badge-csf', segments: "Above the sphenoid sinus, between the cavernous sinuses.", branches: "Bone window: look for a widened sella.", supplied: "Posterior pituitary is normally bright on T1.", syndrome: "Adenoma, apoplexy, empty sella (IIH), metastasis.", imaging: "Request a dedicated pituitary MRI; routine slices miss microadenomas.", pearl: "Sudden headache + visual loss + ophthalmoplegia = apoplexy." },
+        'im-suprasellar': { kind: 'img', name: "Suprasellar Cistern", tag: "Imaging · CSF Cistern", tagClass: 'badge-csf', segments: "Above the sella; star-shaped on axial slices. Holds the chiasm and Circle of Willis.", branches: "Should be dark. White = subarachnoid blood.", supplied: "T1: dark. T2: bright.", syndrome: "SAH, craniopharyngioma, uncal herniation (effaced on one side first).", imaging: "Always check that this star is dark and symmetrical.", pearl: "The first place to look for aneurysmal blood." },
+        'im-quadcistern': { kind: 'img', name: "Quadrigeminal Cistern", tag: "Imaging · CSF Cistern", tagClass: 'badge-csf', segments: "Behind the midbrain; smile-shaped on axial slices.", branches: "Should be dark and open.", supplied: "T2: bright.", syndrome: "Effacement in raised ICP; pineal region mass.", imaging: "A lost \"smile\" suggests raised pressure.", pearl: "Vein of Galen runs through it." },
+        'im-sylvian': { kind: 'img', name: "Sylvian Fissure", tag: "Imaging · CSF Space", tagClass: 'badge-csf', segments: "Between the frontal and temporal lobes.", branches: "Dark CSF; the MCA branches run inside.", supplied: "T2: bright CSF with dark flow voids.", syndrome: "SAH (MCA aneurysm), \"MCA dot\" sign, asymmetric atrophy.", imaging: "A fissure visible on one side only means swelling on the other.", pearl: "Blood mainly here suggests an MCA aneurysm." },
+        'im-pineal': { kind: 'img', name: "Pineal Region", tag: "Imaging · Midline", tagClass: 'badge-csf', segments: "Behind the 3rd ventricle, below the splenium.", branches: "Pineal calcification is common in adults.", supplied: "Small nodule; cysts are common and usually harmless.", syndrome: "Germinoma, pineal tumors, vein of Galen malformation.", imaging: "Calcification in a young child deserves a closer look.", pearl: "Useful midline marker for judging shift." },
+        'im-falx': { kind: 'img', name: "Falx Cerebri", tag: "Imaging · Dura", tagClass: 'badge-csf', segments: "Midline dural fold between the hemispheres.", branches: "Thin, bright line; may calcify.", supplied: "Dark line on T1 and T2.", syndrome: "Subdural blood along the falx, meningioma, subfalcine herniation.", imaging: "A thick, one-sided bright falx may be a subdural.", pearl: "Measure midline shift from here, at the level of the septum pellucidum." },
+        'im-frontal-sinus': { kind: 'img', name: "Frontal Sinus", tag: "Imaging · Skull · Air Space", tagClass: 'badge-csf', segments: "In the frontal bone above the orbits.", branches: "Black (air). Fluid level after trauma suggests a fracture.", supplied: "Black on all sequences.", syndrome: "Fracture, sinusitis with intracranial spread.", imaging: "Posterior wall fracture can cause CSF leak and meningitis.", pearl: "Forehead swelling with sinusitis = Pott puffy tumor." },
+        'im-sphenoid': { kind: 'img', name: "Sphenoid Sinus", tag: "Imaging · Skull · Air Space", tagClass: 'badge-csf', segments: "Directly below the sella.", branches: "Black (air).", supplied: "Black on all sequences.", syndrome: "Fluid level: skull base fracture. Opacified: sinusitis, a source of cavernous sinus thrombosis.", imaging: "Check it on every trauma CT.", pearl: "It is the surgical route to the pituitary." },
+        'im-petrous': { kind: 'img', name: "Petrous Temporal Bone", tag: "Imaging · Skull Base", tagClass: 'badge-csf', segments: "Dense ridge between the middle and posterior fossae.", branches: "Densest bone in the skull. Holds the inner ear.", supplied: "Mostly black.", syndrome: "Fracture (facial palsy, hearing loss), petrous apicitis, cholesteatoma.", imaging: "Needs thin-slice bone CT.", pearl: "Battle sign or blood behind the eardrum: look here." },
+        'im-mastoid': { kind: 'img', name: "Mastoid Air Cells", tag: "Imaging · Skull Base", tagClass: 'badge-csf', segments: "Behind the ear canal.", branches: "Honeycomb of black air cells.", supplied: "Black. Bright on T2 = fluid.", syndrome: "Mastoiditis, fracture.", imaging: "Mastoid disease next to the sigmoid sinus: look for venous thrombosis.", pearl: "Opacified after trauma = suspected temporal bone fracture." },
+        'im-orbit': { kind: 'img', name: "Orbit & Optic Nerve", tag: "Imaging · Skull Base", tagClass: 'badge-csf', segments: "Behind the globe; optic nerve runs through dark orbital fat to the apex.", branches: "Fat is dark, so nerve and muscles stand out.", supplied: "Fat is bright on T1; use fat suppression with contrast.", syndrome: "Optic neuritis, thyroid eye disease, fracture, cellulitis.", imaging: "Optic nerve sheath wider than about 5–6 mm suggests raised ICP.", pearl: "Flattened back of the globe = raised ICP." },
+        'im-clivus': { kind: 'img', name: "Clivus", tag: "Imaging · Skull Base", tagClass: 'badge-csf', segments: "Sloping bone in front of the pons.", branches: "Bone window: smooth cortical edge.", supplied: "Adult marrow is bright on T1.", syndrome: "Chordoma, metastasis, fracture.", imaging: "Dark marrow on T1 in an adult = suspected infiltration.", pearl: "CN VI climbs this bone: abducens palsy, look at the clivus." },
+        'im-foramen-magnum': { kind: 'img', name: "Foramen Magnum", tag: "Imaging · Skull Base", tagClass: 'badge-csf', segments: "Opening at the bottom of the skull.", branches: "Look for tissue crowding the cord.", supplied: "Sagittal T1: tonsil position.", syndrome: "Chiari I, tonsillar herniation, meningioma.", imaging: "Tonsils ≥5 mm below the line suggest Chiari I; exclude brain sag.", pearl: "Last slice on the scan and the easiest to skip." },
+        'im-skull': { kind: 'img', name: "Skull Vault", tag: "Imaging · Bone", tagClass: 'badge-csf', segments: "Outer table, diploë, inner table.", branches: "Bone window shows all three layers.", supplied: "Cortical bone is black; marrow is brighter.", syndrome: "Fracture, metastasis, myeloma, Paget disease.", imaging: "Sutures zigzag with dense edges; fractures are straight and sharp.", pearl: "Always look at the bone window, even when the brain is normal." },
+        'im-edh': { kind: 'path', name: "Epidural Hematoma", tag: "Trauma · Extra-axial", tagClass: 'badge-arterial', segments: "Arterial blood strips dura from bone. Usually a torn middle meningeal artery under a temporal fracture.", branches: "Head injury, mostly in younger people.", supplied: "Brief loss of consciousness, a lucid interval, then rapid decline and a blown pupil.", syndrome: "Urgent neurosurgery if large, shifting or symptomatic.", imaging: "Biconvex (lens) and bright. Stops at sutures; can cross the midline.", pearl: "Swirls of darker blood inside mean active bleeding." },
+        'im-sdh': { kind: 'path', name: "Subdural Hematoma", tag: "Trauma · Extra-axial", tagClass: 'badge-venous', segments: "Torn bridging veins bleed between dura and arachnoid.", branches: "Older age, atrophy, anticoagulants, alcohol, falls; low CSF pressure.", supplied: "Acute: drowsiness, focal signs. Chronic: slow confusion, headache, gait change.", syndrome: "Reverse anticoagulation; surgery by size, shift and symptoms. Chronic: burr hole or middle meningeal artery embolization.", imaging: "Crescent. Crosses sutures but not the falx. Acute = bright, about 1–3 weeks = same as brain, chronic = dark.", pearl: "Isodense subdural: suspect it when the sulci do not reach the skull." },
+        'im-sah': { kind: 'path', name: "Subarachnoid Hemorrhage", tag: "Hemorrhage", tagClass: 'badge-arterial', segments: "Blood enters the cisterns and sulci.", branches: "Trauma (most common), ruptured aneurysm (most common non-traumatic), perimesencephalic, AVM, RCVS.", supplied: "Thunderclap headache, neck stiffness, vomiting, collapse.", syndrome: "Secure the aneurysm early, nimodipine, control blood pressure, watch for hydrocephalus and vasospasm.", imaging: "White basal cisterns. CT within 6 h is highly sensitive; later or if doubtful, LP for xanthochromia or CTA.", pearl: "Fisher scale links the amount of blood to vasospasm risk (peak about days 4–14)." },
+        'im-ich': { kind: 'path', name: "Intracerebral Hemorrhage", tag: "Hemorrhage", tagClass: 'badge-arterial', segments: "A small deep vessel ruptures into brain tissue.", branches: "Deep: hypertension (putamen, thalamus, pons, cerebellum). Lobar: amyloid angiopathy, tumor, AVM, venous thrombosis.", supplied: "Sudden deficit with headache, vomiting, falling consciousness.", syndrome: "Blood pressure control, reverse anticoagulation, surgery for selected cases (especially cerebellar).", imaging: "Bright, with a thin dark rim of edema. Volume ≈ A × B × C ÷ 2.", pearl: "A bright spot inside the clot on CTA predicts growth." },
+        'im-infarct': { kind: 'path', name: "Ischemic Stroke on Imaging", tag: "Stroke", tagClass: 'badge-arterial', segments: "Cells swell as energy fails (cytotoxic edema), then water accumulates and tissue darkens.", branches: "Large artery, cardioembolic or small vessel disease.", supplied: "Sudden deficit that fits an arterial territory.", syndrome: "CT to exclude blood, then thrombolysis if eligible; CTA for thrombectomy.", imaging: "First hours: CT may be normal, or show a dense artery, lost insular ribbon, blurred basal ganglia. DWI turns bright within minutes to an hour.", pearl: "ASPECTS starts at 10; subtract 1 for each MCA region affected." },
+        'im-fracture': { kind: 'path', name: "Skull Fracture", tag: "Trauma · Bone", tagClass: 'badge-watershed', segments: "Direct force breaks the vault or skull base.", branches: "Falls, road injuries, assault.", supplied: "Scalp swelling. Base: raccoon eyes, Battle sign, CSF from nose or ear, CN VII or VIII palsy.", syndrome: "Look for a bleed beneath. Surgery for depressed or open fractures.", imaging: "Sharp dark line on the bone window. Sutures zigzag and have dense edges.", pearl: "A fracture across the middle meningeal groove: look for an epidural." },
+        'im-ring': { kind: 'path', name: "Ring-Enhancing Lesion", tag: "Mass", tagClass: 'badge-violet', segments: "A leaky blood–brain barrier lets contrast collect around a dead or infected center.", branches: "MAGIC DR: Metastasis, Abscess, Glioblastoma, Infarct (subacute), Contusion, Demyelination, Radiation necrosis.", supplied: "Headache, seizures, focal deficit; fever may be absent in abscess.", syndrome: "Depends on cause: surgery or biopsy, antibiotics, steroids for edema (avoid if lymphoma is suspected before biopsy).", imaging: "Thick irregular ring = glioblastoma. Thin smooth ring with a center bright on DWI = abscess. Several at the gray–white junction = metastases.", pearl: "An incomplete ring open toward the cortex suggests demyelination." },
+        'im-ms': { kind: 'path', name: "Multiple Sclerosis on MRI", tag: "Demyelination", tagClass: 'badge-deep', segments: "Inflammation strips myelin around small veins.", branches: "Autoimmune; more common in women and at higher latitudes.", supplied: "Optic neuritis, INO, sensory or motor relapses, Lhermitte sign.", syndrome: "Steroids for relapses; early disease-modifying therapy.", imaging: "Ovoid, periventricular, at right angles to the ventricles (Dawson fingers); also juxtacortical, infratentorial and cord.", pearl: "Enhancing and non-enhancing lesions together show dissemination in time." }
       };
 
-      /* ---------- QUIZ DATA (26 QUESTIONS) ---------- */
+      /* ---------- QUIZ DATA (34 QUESTIONS) ---------- */
       const QUIZ = [
         { cat:'arterial', q:'A 68-year-old man develops acute contralateral leg weakness (greater than arm), urinary incontinence, and profound abulia. Which artery is most likely occluded?', opts:['MCA superior division','Anterior cerebral artery (ACA)','MCA inferior division','Posterior cerebral artery (PCA)'], ans:1, exp:'ACA supplies the medial frontal/parietal paracentral lobule (leg > arm) and medial frontal cortex (abulia, urinary incontinence).', targetTab:'territories', targetId:'terr-aca' },
         { cat:'arterial', q:'A patient presents with fluent, nonsensical speech (Wernicke\'s aphasia) and impaired comprehension, with NO limb weakness. Which vessel is most likely affected?', opts:['Dominant MCA superior division','Dominant MCA stem (M1)','Dominant MCA inferior division','ACA A2 segment'], ans:2, exp:'Dominant MCA inferior division supplies Wernicke\'s area (superior/middle temporal) while sparing the primary motor cortex.', targetTab:'territories', targetId:'terr-mca-inf' },
@@ -2468,7 +2755,15 @@
         { cat:'cranial', q:'A 73-year-old has sudden loss of vision in one eye, new headache and jaw pain on chewing. What should be done first?', opts:['Wait for temporal artery biopsy','Start high-dose corticosteroids now','Start carbamazepine','Arrange outpatient MRI'], ans:1, exp:'This is suspected giant cell arteritis. Steroids start immediately to protect the other eye; biopsy follows.', targetTab:'cranial', targetSub:'cn-path', targetId:'aion' },
         { cat:'cranial', q:'A patient has left ptosis with a small left pupil and left neck pain after minor trauma. Eye movements are normal. What is the key diagnosis to exclude?', opts:['PComA aneurysm','Carotid artery dissection','Myasthenia gravis','Diabetic CN III palsy'], ans:1, exp:'Acute painful Horner syndrome is carotid dissection until excluded by CTA or MRA of the head and neck.', targetTab:'cranial', targetSub:'cn-path', targetId:'horner' },
         { cat:'cranial', q:'Progressive one-sided hearing loss is followed by a reduced corneal reflex on the same side. Where is the lesion?', opts:['Cavernous sinus','Jugular foramen','Cerebellopontine angle','Orbital apex'], ans:2, exp:'CN VIII then CN V involvement localizes to the cerebellopontine angle, most often a vestibular schwannoma.', targetTab:'cranial', targetSub:'cn-path', targetId:'cpa' },
-        { cat:'cranial', q:'A man has loss of the outer half of vision in each eye. Which lesion best explains this?', opts:['Right optic tract infarct','Pituitary macroadenoma','Bilateral optic neuritis','Left PCA stroke'], ans:1, exp:'Bitemporal hemianopia means crossing nasal retinal fibers are compressed at the chiasm.', targetTab:'cranial', targetSub:'cn-lab', targetId:'cn2' }
+        { cat:'cranial', q:'A man has loss of the outer half of vision in each eye. Which lesion best explains this?', opts:['Right optic tract infarct','Pituitary macroadenoma','Bilateral optic neuritis','Left PCA stroke'], ans:1, exp:'Bitemporal hemianopia means crossing nasal retinal fibers are compressed at the chiasm.', targetTab:'cranial', targetSub:'cn-lab', targetId:'cn2' },
+        { cat:'imaging', img:'edh', q:'A 24-year-old was hit on the side of the head, woke up briefly, then became drowsy. What does the CT show?', opts:['Acute subdural hematoma','Epidural hematoma','Subarachnoid hemorrhage','Normal calcification'], ans:1, exp:'A lens-shaped bright collection is epidural blood, usually from the middle meningeal artery.', targetTab:'imaging', targetSub:'im-cases', targetId:'im-edh' },
+        { cat:'imaging', img:'csdh', q:'An 81-year-old has had increasing confusion for four weeks. What does the CT show?', opts:['Chronic subdural hematoma on the patient\'s right','Acute epidural hematoma on the left','Right MCA infarct','Normal aging'], ans:0, exp:'A dark crescent that follows the hemisphere is a chronic subdural. The patient\'s right is on the left of the image.', targetTab:'imaging', targetSub:'im-cases', targetId:'im-sdh' },
+        { cat:'imaging', img:'sah', q:'Sudden worst-ever headache. What is the key finding?', opts:['Hydrocephalus','Blood in the basal cisterns','Pituitary mass','Epidural hematoma'], ans:1, exp:'The suprasellar cistern and Sylvian fissures should be dark. White here means subarachnoid blood: look for an aneurysm.', targetTab:'imaging', targetSub:'im-cases', targetId:'im-sah' },
+        { cat:'imaging', img:'mca-late', q:'This patient woke up unable to speak yesterday. Which artery is involved?', opts:['Left ACA','Left MCA','Right MCA','Left PCA'], ans:1, exp:'The dark wedge covers the lateral hemisphere on the right of the image, which is the patient\'s left: left MCA territory.', targetTab:'imaging', targetSub:'im-cases', targetId:'im-infarct' },
+        { cat:'imaging', img:'dwi', q:'DWI is on the left and ADC on the right. What does this combination mean?', opts:['T2 shine-through','Vasogenic edema','True restricted diffusion: acute infarct','Old infarct'], ans:2, exp:'Bright on DWI and dark on ADC is true restriction. T2 shine-through would also be bright on ADC.', targetTab:'imaging', targetSub:'im-cases', targetId:'im-infarct' },
+        { cat:'imaging', img:'cvt', q:'A postpartum woman has headache and a seizure. This is a CT with contrast. What is the sign?', opts:['Dense MCA sign','Empty delta sign','Insular ribbon sign','Dural tail sign'], ans:1, exp:'Enhancing dura around a non-enhancing clot in the superior sagittal sinus forms the empty delta. Confirm with CTV or MRV.', targetTab:'imaging', targetSub:'im-cases', targetId:'sss' },
+        { cat:'imaging', img:'ms', q:'A 29-year-old had optic neuritis and now has leg numbness. What best describes these FLAIR lesions?', opts:['Lacunar infarcts','Metastases','Periventricular demyelination (Dawson fingers)','Transependymal edema'], ans:2, exp:'Ovoid lesions at right angles to the ventricles are typical of multiple sclerosis.', targetTab:'imaging', targetSub:'im-cases', targetId:'im-ms' },
+        { cat:'imaging', img:'tumor', q:'New seizures at age 62. This is T1 with contrast. Which diagnosis best fits a thick, irregular ring with surrounding edema?', opts:['Arachnoid cyst','Glioblastoma','Acute infarct','Colloid cyst'], ans:1, exp:'A thick irregular enhancing ring suggests glioblastoma. Metastasis and abscess stay on the list: DWI helps, because pus restricts.', targetTab:'imaging', targetSub:'im-cases', targetId:'im-ring' }
       ];
 
       /* ---------- HELPERS ---------- */
@@ -2525,6 +2820,7 @@
         vessel: ['Segments / Pathway', 'Key Branches / Tributaries', 'Supplied / Drained Structures', 'Classic Clinical Syndrome'],
         anat: ['Location & Boundaries', 'Connections', 'Contents & Function', 'When It Goes Wrong'],
         phys: ['Key Numbers', 'How It Works', 'Purpose / Compensation', 'Clinical Effect'],
+        img: ['Where to Find It', 'On CT', 'On MRI', 'Lesions to Look For'],
         nerve: ['Origin, Course & Exit', 'Nuclei, Fibers & Branches', 'Function & Targets', 'Signs of a Lesion'],
         path: ['Mechanism', 'Causes & Associations', 'Clinical Picture', 'Management']
       };
@@ -2765,6 +3061,76 @@
       $$('#visSite .pill').forEach(p => p.addEventListener('click', () => setVisSite(p.dataset.site)));
       setVisSite('none');
 
+      /* ---------- IMAGING: SLICE VIEWER ---------- */
+      /* Coordinates are MNI mm: x = patient's right (+), y = front (+), z = up (+). */
+      const IM_PTS = {"im-caudate": ["Caudate Nucleus (Head)", [-15, 14, 8]], "im-putamen": ["Putamen", [-27, 4, 3]], "im-pallidum": ["Globus Pallidus", [-20, -4, 0]], "im-plic": ["Internal Capsule (Posterior Limb)", [-23, -14, 8]], "im-thalamus": ["Thalamus", [-12, -19, 8]], "im-insula": ["Insular Cortex", [-40, 2, 2]], "im-hippocampus": ["Hippocampus", [-28, -20, -16]], "im-genu": ["Corpus Callosum (Genu)", [0, 25, 6]], "im-callosum": ["Corpus Callosum (Splenium)", [0, -36, 12]], "im-midbrain": ["Midbrain (Cerebral Peduncle)", [-13, -18, -13]], "im-pons": ["Pons", [0, -26, -32]], "im-medulla": ["Medulla", [0, -40, -54]], "im-vermis": ["Cerebellar Vermis", [0, -68, -22]], "im-cerebellum": ["Cerebellar Hemisphere", [-28, -64, -36]], "im-motor": ["Precentral Gyrus (Hand Area)", [-36, -19, 56]], "im-calcarine": ["Calcarine (Visual) Cortex", [-9, -82, 6]], "im-sella": ["Sella & Pituitary", [0, 1, -34]], "im-suprasellar": ["Suprasellar Cistern", [0, 2, -20]], "im-quadcistern": ["Quadrigeminal Cistern", [0, -42, -6]], "im-sylvian": ["Sylvian Fissure", [-46, 8, -6]], "im-pineal": ["Pineal Region", [0, -34, 1]], "im-falx": ["Falx Cerebri", [0, 40, 34]], "im-frontal-sinus": ["Frontal Sinus", [0, 72, -20]], "im-sphenoid": ["Sphenoid Sinus", [0, 14, -38]], "im-petrous": ["Petrous Temporal Bone", [-36, -28, -40]], "im-mastoid": ["Mastoid Air Cells", [-54, -36, -38]], "im-orbit": ["Orbit & Optic Nerve", [-30, 48, -36]], "im-clivus": ["Clivus", [0, -12, -44]], "im-foramen-magnum": ["Foramen Magnum", [0, -44, -64]], "im-skull": ["Skull Vault", [-65, -30, 40]], "lat-ventricle": ["Lateral ventricle", [-9, 16, 10]], "third-ventricle": ["3rd ventricle", [0, -10, -4]], "fourth-ventricle": ["4th ventricle", [0, -46, -32]], "aqueduct": ["Aqueduct", [0, -32, -9]], "monro": ["Foramen of Monro", [-3, 1, 10]], "choroid-plexus": ["Choroid plexus", [-19, -33, 10]], "sss": ["Superior sagittal sinus", [0, -60, 70]], "torcular": ["Torcular", [0, -94, -14]], "sas": ["Cisterna magna", [0, -62, -54]], "mca": ["MCA (M1)", [-26, 4, -17]], "basilar": ["Basilar artery", [0, -14, -30]], "cpa": ["Cerebellopontine angle", [-21, -34, -36]]};
+      const IM_PLANES = {
+        ax: { w: 181, h: 217, n: 49, start: -66, axis: 2, name: 'Axial', col: p => 90 - p[0], row: p => 91 - p[1], inv: (c, r, p) => [90 - c, 91 - r, p[2]], marks: ['R', 'L', 'Front', 'Back'], pos: v => `${Math.abs(v)} mm ${v < 0 ? 'below' : 'above'} the AC–PC reference level` },
+        co: { w: 181, h: 181, n: 58, start: -102, axis: 1, name: 'Coronal', col: p => 90 - p[0], row: p => 109 - p[2], inv: (c, r, p) => [90 - c, p[1], 109 - r], marks: ['R', 'L', 'Top', ''], pos: v => `${Math.abs(v)} mm ${v < 0 ? 'behind' : 'in front of'} the anterior commissure` },
+        sa: { w: 217, h: 181, n: 45, start: -66, axis: 0, name: 'Sagittal', col: p => 91 - p[1], row: p => 109 - p[2], inv: (c, r, p) => [p[0], 91 - c, 109 - r], marks: ['Front', 'Back', 'Top', ''], pos: v => v === 0 ? 'Midline' : `${Math.abs(v)} mm to the patient's ${v < 0 ? 'left' : 'right'}` }
+      };
+      const imS = { mod: 'ct', plane: 'ax', pos: [-15, -10, 6], sel: null };
+      const imCache = {};
+      const imCanvas = $('#imCanvas'), imOverlay = $('#imOverlay'), imSlice = $('#imSlice');
+      const imIdx = () => { const P = IM_PLANES[imS.plane]; return Math.max(0, Math.min(P.n - 1, Math.round((imS.pos[P.axis] - P.start) / 3))); };
+      function drawSlice() {
+        const P = IM_PLANES[imS.plane], i = imIdx(), key = imS.mod + '-' + imS.plane;
+        let img = imCache[key];
+        if (!img) { img = imCache[key] = new Image(); img.onload = drawSlice; img.onerror = () => { delete imCache[key]; $('#imPos').textContent = 'Image not available. Connect to the internet once, then try again.'; }; img.src = `img/${key}.webp`; }
+        if (!img.complete || !img.naturalWidth) return;
+        if (imCanvas.width !== P.w * 3 || imCanvas.height !== P.h * 3) { imCanvas.width = P.w * 3; imCanvas.height = P.h * 3; }
+        const g = imCanvas.getContext('2d'); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+        g.fillStyle = '#000'; g.fillRect(0, 0, imCanvas.width, imCanvas.height);
+        g.drawImage(img, (i % 10) * P.w, Math.floor(i / 10) * P.h, P.w, P.h, 0, 0, P.w * 3, P.h * 3);
+      }
+      function renderViewer() {
+        const P = IM_PLANES[imS.plane], i = imIdx(), mm = P.start + i * 3;
+        $('#imView').style.aspectRatio = `${P.w} / ${P.h}`;
+        imSlice.max = P.n - 1; imSlice.value = i;
+        $('#imPos').textContent = `${P.name} · slice ${i + 1} of ${P.n} · ${P.pos(mm)}`;
+        $$('#imMod .pill').forEach(b => b.classList.toggle('active', b.dataset.v === imS.mod));
+        $$('#imPlane .pill').forEach(b => b.classList.toggle('active', b.dataset.v === imS.plane));
+        const pts = Object.entries(IM_PTS).filter(([, v]) => Math.abs(v[1][P.axis] - mm) <= 3);
+        const cx = P.col(imS.pos), cy = P.row(imS.pos), m = P.marks;
+        imOverlay.setAttribute('viewBox', `0 0 ${P.w} ${P.h}`);
+        imOverlay.innerHTML = `<g class="im-cross"><path d="M${cx - 6},${cy} H${cx - 2} M${cx + 2},${cy} H${cx + 6} M${cx},${cy - 6} V${cy - 2} M${cx},${cy + 2} V${cy + 6}"/></g>
+          <g class="im-mark"><text x="4" y="${P.h / 2}">${m[0]}</text><text x="${P.w - 4}" y="${P.h / 2}" text-anchor="end">${m[1]}</text><text x="${P.w - 4}" y="10" text-anchor="end">${m[2]}</text><text x="${P.w - 4}" y="${P.h - 4}" text-anchor="end">${m[3]}</text></g>` +
+          pts.map(([id, v], k) => `<g class="im-dot${imS.sel === id ? ' on' : ''}" data-im="${id}" transform="translate(${P.col(v[1])},${P.row(v[1])})"><circle r="8" fill="transparent"/><circle r="4.6"/><text y="2" text-anchor="middle">${k + 1}</text></g>`).join('');
+        $('#imLegend').innerHTML = pts.length ? pts.map(([id, v], k) => `<button class="im-chip${imS.sel === id ? ' on' : ''}" data-im="${id}"><b>${k + 1}</b><span>${v[0]}</span></button>`).join('') : '<p class="card-subtitle">No labelled structure on this slice. Keep scrolling, or use "Find a structure".</p>';
+        drawSlice();
+      }
+      function pickStructure(id) { imS.sel = id; imS.pos = IM_PTS[id][1].slice(); renderViewer(); openInspector(id); }
+      const setMm = i => { const P = IM_PLANES[imS.plane]; imS.pos[P.axis] = P.start + Math.max(0, Math.min(P.n - 1, i)) * 3; renderViewer(); };
+      imSlice.addEventListener('input', () => setMm(Number(imSlice.value)));
+      $('#imPrev').addEventListener('click', () => setMm(imIdx() - 1));
+      $('#imNext').addEventListener('click', () => setMm(imIdx() + 1));
+      $$('#imMod .pill').forEach(b => b.addEventListener('click', () => { imS.mod = b.dataset.v; renderViewer(); }));
+      $$('#imPlane .pill').forEach(b => b.addEventListener('click', () => { imS.plane = b.dataset.v; renderViewer(); }));
+      $('#imLegend').addEventListener('click', e => { const b = e.target.closest('[data-im]'); if (b) pickStructure(b.dataset.im); });
+      $('#imView').addEventListener('click', e => {
+        const dot = e.target.closest('[data-im]');
+        if (dot) { pickStructure(dot.dataset.im); return; }
+        const P = IM_PLANES[imS.plane], r = $('#imView').getBoundingClientRect();
+        imS.pos = P.inv((e.clientX - r.left) / r.width * P.w, (e.clientY - r.top) / r.height * P.h, imS.pos);
+        imS.sel = null; renderViewer();
+      });
+      const imFind = $('#imFind');
+      Object.entries(IM_PTS).sort((a, b) => a[1][0].localeCompare(b[1][0])).forEach(([id, v]) => imFind.add(new Option(v[0], id)));
+      imFind.addEventListener('change', () => { if (imFind.value) pickStructure(imFind.value); imFind.value = ''; });
+      /* Images load only when the tab is first opened. */
+      $('.tab-btn[data-tab="imaging"]').addEventListener('click', renderViewer);
+      new MutationObserver(() => { if ($('#tab-imaging').classList.contains('active')) renderViewer(); }).observe($('#tab-imaging'), { attributes: true, attributeFilter: ['class'] });
+
+      /* ---------- IMAGING: CASES ---------- */
+      $$('.im-case-img').forEach(b => b.addEventListener('click', () => {
+        const on = b.closest('.im-case').classList.toggle('open'); b.setAttribute('aria-expanded', on);
+      }));
+      $('#imRevealAll').addEventListener('click', function () {
+        const open = this.classList.toggle('active');
+        this.textContent = open ? 'Hide all' : 'Reveal all';
+        $$('.im-case').forEach(c => { c.classList.toggle('open', open); $('.im-case-img', c).setAttribute('aria-expanded', open); });
+      });
+
       /* ---------- LOCALIZATION QUIZ ENGINE ---------- */
       let qFilter = 'all', qIdx = 0, score = 0, answered = 0, streak = 0;
       const getFilteredQuiz = () => qFilter === 'all' ? QUIZ : QUIZ.filter(x => x.cat === qFilter);
@@ -2781,6 +3147,7 @@
         $('#quizBody').innerHTML = `
           <div style="font-size:12px;color:var(--text-muted);margin-bottom:6px">Question ${qIdx + 1} of ${list.length} · <span class="badge badge-mono badge-violet">${item.cat}</span></div>
           <p style="font-size:14.5px;font-weight:600;margin:0 0 12px">${item.q}</p>
+          ${item.img ? `<img class="quiz-img" src="img/case-${item.img}.webp" alt="Scan for this question"><p class="card-subtitle" style="margin:-6px 0 12px">Simulated teaching image. The patient's left is on the right of the image.</p>` : ''}
           <div id="quizOpts">
             ${item.opts.map((opt, i) => `<button class="quiz-option" data-opt="${i}"><strong>${String.fromCharCode(65 + i)}.</strong> <span>${opt}</span></button>`).join('')}
           </div>
