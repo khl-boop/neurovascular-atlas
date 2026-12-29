@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#141b2d" />
-  <meta name="description" content="Offline neurology board-exam guide: cerebral vessels, ventricles, cranial nerves &amp; CT/MRI" />
+  <meta name="description" content="Offline neurology board-exam guide: anatomy, physiology, bioscience &amp; CT/MRI" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
@@ -12,7 +12,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="NeuroAtlas" />
-  <title>NeuroAtlas — Vessels, Ventricles, Cranial Nerves &amp; Imaging</title>
+  <title>NeuroAtlas — Neuroanatomy, Physiology, Bioscience &amp; Imaging</title>
   <style>
     /* ============================================================
        DESIGN TOKENS & THEMING
@@ -100,7 +100,11 @@
       background: var(--bg-header);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 57px;
+      padding: 8px 18px;
     }
     .header-top {
       max-width: 1520px;
@@ -116,7 +120,6 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      min-width: 220px;
     }
     .brand-icon {
       width: 34px;
@@ -241,41 +244,6 @@
       border-color: var(--watershed);
     }
     .btn-sm { padding: 5px 10px; font-size: 12px; }
-
-    /* Tabs Bar */
-    .nav-tabs {
-      max-width: 1520px;
-      margin: 0 auto;
-      padding: 0 18px;
-      display: flex;
-      gap: 4px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .nav-tabs::-webkit-scrollbar { display: none; }
-    .tab-btn {
-      padding: 10px 14px;
-      background: transparent;
-      border: none;
-      border-bottom: 2.5px solid transparent;
-      color: var(--text-secondary);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: color .15s, border-color .15s;
-    }
-    .tab-btn:hover { color: var(--text-primary); }
-    .tab-btn.active {
-      color: var(--text-primary);
-      border-bottom-color: var(--arterial);
-    }
-    .tab-btn[data-tab="venous"].active { border-bottom-color: var(--venous); }
-    .tab-btn[data-tab="territories"].active { border-bottom-color: var(--watershed); }
-    .tab-btn[data-tab="ventricles"].active { border-bottom-color: var(--csf); }
-    .tab-btn[data-tab="cranial"].active { border-bottom-color: var(--watershed); }
-    .tab-btn[data-tab="imaging"].active { border-bottom-color: var(--deep); }
-    .tab-btn[data-tab="quiz"].active { border-bottom-color: var(--violet); }
 
     /* ============================================================
        MAIN WORKSPACE LAYOUT
@@ -610,13 +578,13 @@
     ============================================================ */
     .inspector {
       position: sticky;
-      top: 108px;
+      top: 75px;
       background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       box-shadow: var(--shadow-md);
       padding: 16px;
-      max-height: calc(100vh - 128px);
+      max-height: calc(100vh - 93px);
       overflow-y: auto;
     }
     .inspector-empty {
@@ -676,11 +644,7 @@
     }
 
     /* Mobile Drawer */
-    @media (max-width: 1040px) {
-      .workspace {
-        grid-template-columns: 1fr;
-        padding-bottom: 84px;
-      }
+    @media (max-width: 1279px) {
       .inspector {
         position: fixed;
         top: auto;
@@ -838,6 +802,143 @@
       font-size: 13px;
       font-weight: 600;
     }
+
+    /* ============================================================
+       LAYOUT: LEFT SUBJECT SIDEBAR
+    ============================================================ */
+    .icon-btn { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-secondary); font-size: 17px; cursor: pointer; }
+    .icon-btn:hover { background: var(--bg-surface-alt); }
+    .icon-btn.active { background: var(--violet-soft); color: var(--violet); }
+    .app-header .search-wrap { margin: 0 auto; max-width: 520px; }
+    .brand { width: 206px; }
+    #menuBtn { display: none; }
+    .workspace { max-width: none; margin: 0; padding: 0 22px 40px 0; gap: 22px; grid-template-columns: 232px minmax(0, 1fr); }
+    .main-pane { width: 100%; max-width: 1060px; margin: 0 auto; padding-top: 18px; }
+    .workspace > .inspector { display: none; margin-top: 18px; }
+    .sidebar { position: sticky; top: 57px; height: calc(100vh - 57px); overflow-y: auto; padding: 14px 10px 30px; border-right: 1px solid var(--border); background: var(--bg-surface); }
+    .side-group { margin-bottom: 14px; }
+    .side-label { margin: 0 0 4px; padding: 0 10px; font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--text-muted); }
+    .tab-btn { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-secondary); font: 600 13.5px var(--font-sans); text-align: left; cursor: pointer; }
+    .tab-btn:hover { background: var(--bg-surface-alt); }
+    .tab-btn.active { background: var(--bg-surface-alt); color: var(--text-primary); }
+    .tab-btn .dot { flex: none; }
+    .side-subs { display: none; margin: 2px 0 6px 13px; padding-left: 9px; border-left: 1px solid var(--border); }
+    .side-subs.open { display: block; }
+    .side-sub { display: block; width: 100%; padding: 6px 10px; border: 0; border-radius: 6px; background: transparent; color: var(--text-secondary); font: 500 12.5px var(--font-sans); text-align: left; cursor: pointer; }
+    .side-sub:hover { background: var(--bg-surface-alt); }
+    .side-sub.active { color: var(--text-primary); font-weight: 700; background: var(--bg-surface-alt); }
+    .section-title { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -.02em; }
+    .tab-btn:focus-visible, .side-sub:focus-visible, .link-card:focus-visible, .icon-btn:focus-visible, .pill:focus-visible, .btn:focus-visible { outline: 2px solid var(--venous); outline-offset: 1px; }
+    .backdrop { display: none; }
+
+    /* Calmer surfaces */
+    .card { padding: 20px; box-shadow: none; }
+    .metric-card, .mini-card { box-shadow: none; }
+    .metric-card:hover, .mini-card:hover { transform: none; }
+    .inspector { box-shadow: none; }
+    .inspector-close { display: inline-flex; align-items: center; justify-content: center; flex: none; }
+    .ins-callout { margin-top: 0; }
+    .ins-pearl { margin: 0 0 14px; }
+    .sec { margin: 26px 0 8px; font-size: 15.5px; }
+    .sub-panel > .sec:first-child { margin-top: 0; }
+    .sec-sub { margin: -4px 0 10px; }
+    .fine { color: var(--text-muted); font-size: 11.5px; }
+    .fold { margin-top: 14px; border-top: 1px solid var(--border); }
+    .fold > summary { padding: 14px 2px; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .fold > .card { border: 0; padding: 0 0 8px; margin: 0; background: transparent; }
+    .home-head { margin: 6px 0 20px; }
+    .home-head h2 { margin: 0 0 4px; font-size: 24px; letter-spacing: -.02em; }
+    .home-groups section { margin-bottom: 20px; }
+    .home-groups .side-label { padding: 0; margin-bottom: 8px; }
+    .link-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
+    .link-card { padding: 11px 13px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg-surface); color: var(--text-primary); font: 13px var(--font-sans); text-align: left; cursor: pointer; }
+    .link-card:hover { border-color: var(--border-strong); background: var(--bg-surface-alt); }
+    .link-card strong { display: flex; align-items: center; gap: 8px; }
+    .link-card span { display: block; margin-top: 2px; font-size: 12px; color: var(--text-muted); }
+
+    /* Labs */
+    .sub-panel > .pill-group { margin-bottom: 12px; }
+    .sub-panel > .svg-stage + .ins-callout { margin-top: 12px; }
+    .lab-2 { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 18px; align-items: start; margin: 12px 0; }
+    .lab-2 .svg-stage svg { max-height: 340px; }
+    .ctl { display: block; margin-bottom: 12px; font-size: 13px; font-weight: 600; }
+    .ctl span { display: flex; justify-content: space-between; gap: 8px; }
+    .ctl output { font-family: var(--font-mono); font-weight: 600; color: var(--text-secondary); }
+    .ctl input { width: 100%; height: 28px; accent-color: var(--deep); }
+    .chk { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 13px; }
+    .ax { fill: var(--text-muted); font: 600 10px var(--font-sans); }
+    .ax.b { font-size: 12px; fill: var(--text-primary); }
+    .readout { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .readout div { padding: 10px; border-radius: var(--radius-sm); background: var(--bg-surface-alt); }
+    .readout span { display: block; font-size: 11.5px; color: var(--text-muted); }
+    .readout b { font-size: 17px; white-space: nowrap; }
+    .speed { display: grid; grid-template-columns: auto 1fr 66px; gap: 10px; align-items: center; font-size: 13px; }
+    .speed div, .gauge div { height: 10px; border-radius: 5px; background: var(--bg-surface-alt); position: relative; }
+    .speed i { display: block; height: 100%; border-radius: 5px; background: var(--deep); }
+    .gauge { margin: 4px 0 18px; font-size: 13px; font-weight: 600; }
+    .gauge div { margin-top: 8px; background: linear-gradient(90deg, var(--venous), var(--deep) 50%, var(--arterial)); }
+    .gauge i { position: absolute; top: -4px; width: 6px; height: 18px; margin-left: -3px; border-radius: 3px; background: var(--text-primary); transition: left .35s; }
+    .cz { stroke: var(--bg-surface); stroke-width: 1; transition: fill .25s; fill: var(--bg-surface-alt); }
+    .cz.gm { fill: var(--border-strong); } .cz.cst { fill: #f59e0b88; } .cz.stt { fill: #7c3aed66; } .cz.dc-g { fill: #2563eb77; } .cz.dc-c { fill: #0891b266; } .cz.sc { fill: #0d948855; }
+    .cz.hit { fill: var(--arterial); }
+    .loss { margin-bottom: 12px; }
+    .loss td.ok { color: var(--deep); } .loss td.bad { color: var(--arterial); font-weight: 700; }
+    .bg-e { fill: none; stroke-width: 4; transition: stroke-width .3s, opacity .3s; }
+    .bg-n rect { fill: var(--bg-surface); stroke: var(--border-strong); stroke-width: 1.5; }
+    .bg-n.hit rect { fill: var(--arterial-soft); stroke: var(--arterial); stroke-dasharray: 5 3; }
+    .nmj-s circle { fill: var(--text-primary); } .nmj-s text { fill: var(--bg-surface); font: 700 12px var(--font-sans); }
+    .nmj-s.bad circle { fill: var(--arterial); } .nmj-s.bad text { fill: #fff; }
+    .steps6 { list-style: none; counter-reset: s; margin: 0 0 12px; padding: 0; font-size: 13px; }
+    .steps6 li { counter-increment: s; padding: 5px 8px; border-radius: 6px; } .steps6 li::before { content: counter(s) "  "; font-weight: 700; color: var(--text-muted); white-space: pre; }
+    .steps6 li.bad { background: var(--arterial-soft); font-weight: 700; }
+    .ans-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; margin: 12px 0; }
+    .ans-grid div { padding: 9px 12px; border-radius: var(--radius-sm); background: var(--bg-surface-alt); font-size: 13px; }
+    .ans-grid span { display: block; font-size: 11.5px; color: var(--text-muted); }
+    #eegPlot { height: 170px; }
+    .chain { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin: 14px 0; font-size: 13px; }
+    .chain b { padding: 6px 11px; border-radius: var(--radius-sm); background: var(--violet-soft); }
+    .chain em { font-style: normal; font-size: 12px; color: var(--text-secondary); }
+    .nt-panel dl { display: grid; grid-template-columns: 90px 1fr; gap: 8px 12px; margin: 0 0 12px; font-size: 13px; }
+    .nt-panel dt { color: var(--text-muted); font-weight: 600; } .nt-panel dd { margin: 0; }
+    #sub-mo-protein .link-grid, #sub-mo-cells .ins-callout, #sub-mo-metab .ins-callout { margin-top: 12px; }
+    .cagbar { position: relative; display: flex; gap: 2px; height: 14px; margin: 0 0 14px; } .cagbar i { border-radius: 3px; }
+    .cagbar u { position: absolute; top: -4px; width: 4px; height: 22px; margin-left: -2px; border-radius: 2px; background: var(--text-primary); }
+
+    @media (min-width: 900px) {
+      .sub-tabs { display: none; }
+    }
+    @media (min-width: 1280px) {
+      .workspace.with-inspector { grid-template-columns: 232px minmax(0, 1fr) 340px; }
+      .workspace.with-inspector > .inspector { display: block; }
+    }
+    @media (max-width: 1279px) {
+      .workspace > .inspector { display: block; margin: 0; }
+      .inspector:not(.mobile-open) { visibility: hidden; transition: transform .24s ease, visibility 0s .24s; }
+    }
+    @media (min-width: 900px) and (max-width: 1279px) {
+      .inspector { left: 232px; }
+    }
+    @media (max-width: 899px) {
+      #menuBtn { display: grid; }
+      .app-header { flex-wrap: wrap; padding: 8px 12px; gap: 6px 8px; }
+      .brand { width: auto; margin-right: auto; }
+      .app-header .search-wrap { order: 9; flex: 1 0 100%; max-width: none; }
+      .search-input { font-size: 16px; padding-top: 7px; padding-bottom: 7px; }
+      .workspace { grid-template-columns: minmax(0, 1fr); padding: 0 12px 84px; }
+      .main-pane { padding-top: 12px; }
+      .card { padding: 14px; }
+      .sidebar { position: fixed; top: 0; left: 0; bottom: 0; height: auto; width: min(290px, 84vw); z-index: 400; transform: translateX(-102%); visibility: hidden; transition: transform .22s ease, visibility 0s .22s; }
+      .sidebar.open { transform: none; visibility: visible; transition: transform .22s ease; box-shadow: 0 0 40px rgba(0, 0, 0, .3); }
+      .tab-btn { padding: 11px 10px; } .side-sub { padding: 9px 10px; }
+      .backdrop.open { display: block; position: fixed; inset: 0; z-index: 350; background: rgba(15, 23, 42, .45); }
+      .section-title { display: none; }
+      .sub-tabs { display: flex; flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; }
+      .sub-tab-btn { flex: none; }
+      .lab-2 { grid-template-columns: minmax(0, 1fr); }
+      .home-head h2 { font-size: 20px; }
+      .link-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (prefers-reduced-motion: reduce) { .sidebar, .inspector, .gauge i { transition: none !important; } }
   </style>
 </head>
 <body>
@@ -846,51 +947,36 @@
        STICKY HEADER
   ============================================================ -->
   <header class="app-header">
-    <div class="header-top">
-      <div class="brand">
-        <div class="brand-icon">N</div>
-        <div>
-          <h1>NeuroAtlas</h1>
-          <div class="brand-sub">Vessels, CSF, Cranial Nerves &amp; Imaging · Board-Exam Guide</div>
-        </div>
-      </div>
-
-      <div class="search-wrap">
-        <span class="search-icon">⌕</span>
-        <input id="globalSearch" class="search-input" type="text" placeholder="Search artery, vein, CN VII, thalamus, subdural..." autocomplete="off" />
-        <div id="searchResults" class="search-results"></div>
-      </div>
-
-      <div class="header-actions">
-        <button id="recallToggle" class="btn" title="Hide SVG text labels to test recall">
-          <span>◎</span> Recall / Hide Labels
-        </button>
-        <button id="themeToggle" class="btn" title="Toggle Light/Dark theme">
-          <span id="themeIcon">☾</span> <span id="themeText">Dark</span>
-        </button>
-      </div>
+    <button id="menuBtn" class="icon-btn" aria-label="Open subjects" aria-expanded="false" aria-controls="sidebar">☰</button>
+    <div class="brand"><div class="brand-icon">N</div><h1>NeuroAtlas</h1></div>
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input id="globalSearch" class="search-input" type="text" placeholder="Search anything" aria-label="Search" autocomplete="off" />
+      <div id="searchResults" class="search-results"></div>
     </div>
-
-    <nav class="nav-tabs" role="tablist">
-      <button class="tab-btn active" data-tab="overview">1. Overview &amp; Compare</button>
-      <button class="tab-btn" data-tab="arterial">2. Arterial System</button>
-      <button class="tab-btn" data-tab="territories">3. Territories &amp; Perforators</button>
-      <button class="tab-btn" data-tab="venous">4. Venous &amp; Cavernous</button>
-      <button class="tab-btn" data-tab="ventricles">5. Ventricles &amp; CSF</button>
-      <button class="tab-btn" data-tab="cranial">6. Cranial Nerves</button>
-      <button class="tab-btn" data-tab="imaging">7. CT &amp; MRI</button>
-      <button class="tab-btn" data-tab="quiz">8. Localization Quiz</button>
-    </nav>
+    <button id="recallToggle" class="icon-btn" title="Recall mode: hide labels" aria-label="Recall mode: hide labels" aria-pressed="false">◎</button>
+    <button id="themeToggle" class="icon-btn" title="Light or dark" aria-label="Switch light or dark"><span id="themeIcon">☾</span></button>
   </header>
 
   <!-- ============================================================
        MAIN WORKSPACE
   ============================================================ -->
-  <div class="workspace">
+  <div class="backdrop" id="backdrop"></div>
+  <div class="workspace" id="workspace">
+    <nav class="sidebar" id="sidebar" aria-label="Subjects">
+      <div class="side-group"><button class="tab-btn active" data-tab="overview"><i class="dot" style="background:var(--text-muted)"></i>Home</button></div>
+      <div class="side-group"><div class="side-label">Anatomy</div><button class="tab-btn" data-tab="arterial"><i class="dot" style="background:var(--arterial)"></i>Arteries</button><button class="tab-btn" data-tab="territories"><i class="dot" style="background:var(--watershed)"></i>Territories &amp; Perforators</button><button class="tab-btn" data-tab="venous"><i class="dot" style="background:var(--venous)"></i>Veins &amp; Sinuses</button><button class="tab-btn" data-tab="ventricles"><i class="dot" style="background:var(--csf)"></i>Ventricles &amp; CSF</button><button class="tab-btn" data-tab="cranial"><i class="dot" style="background:var(--violet)"></i>Cranial Nerves</button></div>
+      <div class="side-group"><div class="side-label">Physiology</div><button class="tab-btn" data-tab="cns"><i class="dot" style="background:var(--deep)"></i>CNS Physiology</button><button class="tab-btn" data-tab="pns"><i class="dot" style="background:var(--watershed)"></i>PNS Physiology</button></div>
+      <div class="side-group"><div class="side-label">Bioscience</div><button class="tab-btn" data-tab="neurochem"><i class="dot" style="background:var(--violet)"></i>Neurochemistry</button><button class="tab-btn" data-tab="molecular"><i class="dot" style="background:var(--arterial-accent)"></i>Cells &amp; Molecules</button></div>
+      <div class="side-group"><div class="side-label">Clinical</div><button class="tab-btn" data-tab="imaging"><i class="dot" style="background:var(--deep)"></i>CT &amp; MRI</button><button class="tab-btn" data-tab="quiz"><i class="dot" style="background:var(--violet)"></i>Quiz</button></div>
+    </nav>
     <main class="main-pane" id="mainPane">
 
       <!-- ==================== TAB 1: OVERVIEW & COMPARE ==================== -->
       <section id="tab-overview" class="tab-panel active">
+        <div class="home-head"><h2>What do you want to review?</h2><p class="card-subtitle">Pick a subject, or search for any structure, disease, drug or molecule.</p></div>
+        <div class="home-groups"><section><h2 class="side-label">Anatomy</h2><div class="link-grid"><button class="link-card" data-go="arterial"><strong><i class="dot" style="background:var(--arterial)"></i>Arteries</strong><span>Circle of Willis, segments</span></button><button class="link-card" data-go="territories"><strong><i class="dot" style="background:var(--watershed)"></i>Territories &amp; Perforators</strong><span>Stroke syndromes, deep supply</span></button><button class="link-card" data-go="venous"><strong><i class="dot" style="background:var(--venous)"></i>Veins &amp; Sinuses</strong><span>Sinuses, cavernous, CVT</span></button><button class="link-card" data-go="ventricles"><strong><i class="dot" style="background:var(--csf)"></i>Ventricles &amp; CSF</strong><span>Flow, hydrocephalus</span></button><button class="link-card" data-go="cranial"><strong><i class="dot" style="background:var(--violet)"></i>Cranial Nerves</strong><span>I–XII, eye and vision labs</span></button></div></section><section><h2 class="side-label">Physiology</h2><div class="link-grid"><button class="link-card" data-go="cns"><strong><i class="dot" style="background:var(--deep)"></i>CNS Physiology</strong><span>Cord, movement, flow, sleep</span></button><button class="link-card" data-go="pns"><strong><i class="dot" style="background:var(--watershed)"></i>PNS Physiology</strong><span>Spike, conduction, junction, autonomic</span></button></div></section><section><h2 class="side-label">Bioscience</h2><div class="link-grid"><button class="link-card" data-go="neurochem"><strong><i class="dot" style="background:var(--violet)"></i>Neurochemistry</strong><span>Transmitters, receptors, drugs</span></button><button class="link-card" data-go="molecular"><strong><i class="dot" style="background:var(--arterial-accent)"></i>Cells &amp; Molecules</strong><span>Cells, proteins, genes, antibodies</span></button></div></section><section><h2 class="side-label">Clinical</h2><div class="link-grid"><button class="link-card" data-go="imaging"><strong><i class="dot" style="background:var(--deep)"></i>CT &amp; MRI</strong><span>Slice viewer, cases</span></button><button class="link-card" data-go="quiz"><strong><i class="dot" style="background:var(--violet)"></i>Quiz</strong><span>48 questions</span></button></div></section></div>
+        <details class="fold"><summary>Key numbers: vessels</summary>
         <div class="metrics-grid">
           <div class="metric-card" data-select="cow">
             <div class="metric-label">Cerebral Blood Flow Split</div>
@@ -914,6 +1000,8 @@
           </div>
         </div>
 
+        </details>
+        <details class="fold"><summary>Artery vs. vein comparison</summary>
         <div class="card">
           <div class="card-header">
             <div>
@@ -977,6 +1065,8 @@
           </div>
         </div>
 
+        </details>
+        <details class="fold"><summary>High-yield shortcuts</summary>
         <div class="card">
           <div class="card-header">
             <div>
@@ -1005,6 +1095,7 @@
             <button class="jump-chip" data-jump-tab="imaging" data-jump-sub="im-cases" data-select="im-sah"><span class="dot" style="background:var(--deep)"></span>Subarachnoid Hemorrhage</button>
           </div>
         </div>
+        </details>
       </section>
 
       <!-- ==================== TAB 2: ARTERIAL SYSTEM ==================== -->
@@ -1016,7 +1107,7 @@
               <button class="sub-tab-btn" data-sub="segments-table">Vessel Segments Table</button>
             </div>
             <button id="toggleArterialFlow" class="btn btn-sm btn-arterial">
-              <span>▶</span> Toggle Animated Arterial Pulse Flow
+              <span>▶</span> Flow
             </button>
           </div>
 
@@ -2164,6 +2255,43 @@
         </div>
       </section>
 
+      <!-- ==================== PHYSIOLOGY & BIOSCIENCE ==================== -->
+      <section id="tab-cns" class="tab-panel">
+        <div class="card">
+          <div class="card-header"><div class="sub-tabs" data-group="cns"><button class="sub-tab-btn active" data-sub="cs-cord">Spinal Cord Lab</button><button class="sub-tab-btn" data-sub="cs-bg">Movement Circuits</button><button class="sub-tab-btn" data-sub="cs-cbf">Brain Blood Flow</button><button class="sub-tab-btn" data-sub="cs-sleep">Sleep, EEG & Arousal</button></div></div>
+          <div id="sub-cs-cord" class="sub-panel active"><h3 class="card-title sec">Spinal Cord Lesion Simulator</h3><p class="card-subtitle sec-sub">Pick a lesion. Damaged areas turn red and the table shows what is lost below that level.</p><div class="pill-group" id="cordPick"><button class="pill active" data-k="none">Intact</button><button class="pill" data-k="hemi">Right hemisection</button><button class="pill" data-k="central">Central cord</button><button class="pill" data-k="ant">Anterior cord</button><button class="pill" data-k="post">Posterior cord</button><button class="pill" data-k="scd">B12 deficiency</button><button class="pill" data-k="als">ALS</button><button class="pill" data-k="full">Complete</button></div><div class="lab-2"><div class="svg-stage"><svg viewBox="30 30 300 240" role="img" aria-label="Spinal cord cross-section"><ellipse cx="180" cy="150" rx="130" ry="104" fill="var(--bg-surface)" stroke="var(--border-strong)" stroke-width="2"/><g><path class="cz gm" data-z="R-gm" d="M172,146 L150,140 L118,82 L108,90 L134,152 L112,196 L132,220 L158,196 L172,160 Z"/><path class="cz dc-g" data-z="R-dc-g" d="M178,62 L160,58 L150,132 L178,140 Z"/><path class="cz dc-c" data-z="R-dc-c" d="M156,57 L124,70 L138,126 L147,131 Z"/><path class="cz cst" data-z="R-cst" d="M104,104 L78,122 L82,164 L118,158 L128,136 Z"/><path class="cz sc" data-z="R-sc" d="M100,82 L72,106 L58,150 L66,196 L78,190 L76,120 L102,98 Z"/><path class="cz stt" data-z="R-stt" d="M80,176 L72,200 L100,236 L128,214 L118,186 Z"/></g><g transform="translate(360,0) scale(-1,1)"><path class="cz gm" data-z="L-gm" d="M172,146 L150,140 L118,82 L108,90 L134,152 L112,196 L132,220 L158,196 L172,160 Z"/><path class="cz dc-g" data-z="L-dc-g" d="M178,62 L160,58 L150,132 L178,140 Z"/><path class="cz dc-c" data-z="L-dc-c" d="M156,57 L124,70 L138,126 L147,131 Z"/><path class="cz cst" data-z="L-cst" d="M104,104 L78,122 L82,164 L118,158 L128,136 Z"/><path class="cz sc" data-z="L-sc" d="M100,82 L72,106 L58,150 L66,196 L78,190 L76,120 L102,98 Z"/><path class="cz stt" data-z="L-stt" d="M80,176 L72,200 L100,236 L128,214 L118,186 Z"/></g><rect class="cz gm" data-z="mid" x="170" y="145" width="20" height="16"/><circle cx="180" cy="153" r="3" fill="var(--bg-app)" stroke="var(--border-strong)"/><path d="M180,48 V140 M180,254 V196" stroke="var(--border-strong)"/><text x="262" y="142" text-anchor="middle" class="svg-label" style="font-size:9.5px">CST</text><text x="262" y="214" text-anchor="middle" class="svg-label" style="font-size:9.5px">STT</text><text x="196" y="100" text-anchor="middle" class="svg-label" style="font-size:9.5px">G</text><text x="222" y="96" text-anchor="middle" class="svg-label" style="font-size:9.5px">C</text><text x="230" y="206" text-anchor="middle" class="svg-label" style="font-size:9.5px">AH</text><text x="180" y="44" text-anchor="middle" class="svg-label-sub">BACK</text><text x="180" y="268" text-anchor="middle" class="svg-label-sub">FRONT</text><text x="40" y="152" class="svg-label">R</text><text x="312" y="152" class="svg-label">L</text></svg></div><div><table class="loss" id="cordLoss"></table><div class="ins-callout" id="cordInfo" aria-live="polite"></div></div></div><p class="card-subtitle">CST corticospinal · STT spinothalamic · G gracile (leg) · C cuneate (arm) · AH anterior horn</p><h3 class="card-title sec">Tracts and Syndromes</h3><div class="link-grid"><button class="link-card" data-select="ph-cst"><strong>Corticospinal</strong><span>Movement. Crosses in the medulla</span></button><button class="link-card" data-select="ph-dcml"><strong>Dorsal columns</strong><span>Vibration, position. Cross in the medulla</span></button><button class="link-card" data-select="ph-stt"><strong>Spinothalamic</strong><span>Pain, temperature. Cross in the cord</span></button><button class="link-card" data-select="ph-brownsequard"><strong>Brown-Séquard</strong><span>Half of the cord</span></button><button class="link-card" data-select="ph-central"><strong>Central cord, syrinx</strong><span>Cape loss; arms worse than legs</span></button><button class="link-card" data-select="ph-antcord"><strong>Anterior cord</strong><span>Vibration spared</span></button><button class="link-card" data-select="ph-scd"><strong>B12, tabes</strong><span>Sensory ataxia</span></button><button class="link-card" data-select="ph-als"><strong>ALS and SMA</strong><span>No sensory loss</span></button><button class="link-card" data-select="ph-cauda"><strong>Cauda equina</strong><span>Saddle numbness: emergency</span></button></div><h3 class="card-title sec">Reflexes and UMN vs. LMN</h3><div class="table-wrap"><table><thead><tr><th>Sign</th><th>Upper motor neuron</th><th>Lower motor neuron</th></tr></thead><tbody><tr class="clickable-row" data-select="ph-reflex"><td><strong>Tone</strong></td><td>Spastic (velocity-dependent)</td><td>Flaccid</td></tr><tr class="clickable-row" data-select="ph-reflex"><td><strong>Reflexes</strong></td><td>Brisk, clonus</td><td>Reduced or absent</td></tr><tr class="clickable-row" data-select="ph-reflex"><td><strong>Plantar response</strong></td><td>Upgoing (Babinski)</td><td>Down or absent</td></tr><tr class="clickable-row" data-select="ph-reflex"><td><strong>Bulk</strong></td><td>Late, mild disuse</td><td>Early, marked wasting</td></tr><tr class="clickable-row" data-select="ph-reflex"><td><strong>Fasciculation</strong></td><td>No</td><td>Yes</td></tr><tr class="clickable-row" data-select="ph-reflex"><td><strong>Weak pattern</strong></td><td>Arm extensors, leg flexors</td><td>Single root, nerve or muscle</td></tr></tbody></table></div><p class="card-subtitle">Reflex roots: ankle S1–2 · knee L3–4 · biceps and brachioradialis C5–6 · triceps C7–8</p></div>
+          <div id="sub-cs-bg" class="sub-panel"><h3 class="card-title sec">Basal Ganglia Simulator</h3><p class="card-subtitle sec-sub">Green excites, red inhibits, purple is dopamine. Thicker line = more active.</p><div class="pill-group" id="bgPick"><button class="pill active" data-k="normal">Normal</button><button class="pill" data-k="pd">Parkinson</button><button class="pill" data-k="ldopa">Levodopa</button><button class="pill" data-k="hd">Huntington</button><button class="pill" data-k="hemi">Hemiballism</button><button class="pill" data-k="dbs">STN stimulation</button></div><div class="lab-2"><div class="svg-stage"><svg viewBox="0 0 440 270" role="img" aria-label="Basal ganglia circuit"><defs><marker id="bgme" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker><marker id="bgmi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker><marker id="bgmd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker></defs><path id="bg-c" class="bg-e" d="M80,48 V92" stroke="#16a34a" marker-end="url(#bgme)"/><path id="bg-dir" class="bg-e" d="M100,136 C110,200 150,238 184,240" stroke="#dc2626" marker-end="url(#bgmi)"/><path id="bg-ind" class="bg-e" d="M140,108 L186,92" stroke="#dc2626" marker-end="url(#bgmi)"/><path id="bg-gs" class="bg-e" d="M225,104 V142" stroke="#dc2626" marker-end="url(#bgmi)"/><path id="bg-sg" class="bg-e" d="M225,180 V218" stroke="#16a34a" marker-end="url(#bgme)"/><path id="bg-gt" class="bg-e" d="M320,236 C360,228 372,204 374,184" stroke="#dc2626" marker-end="url(#bgmi)"/><path id="bg-tc" class="bg-e" d="M376,140 C376,80 350,34 324,32" stroke="#16a34a" marker-end="url(#bgme)"/><path id="bg-da" class="bg-e" d="M80,196 V140" stroke="#7c3aed" marker-end="url(#bgmd)"/><g id="bgn-ctx" class="bg-n"><rect x="20" y="14" width="300" height="34" rx="9"/><text x="170.0" y="35.0" text-anchor="middle" class="svg-label">Cortex</text></g><g id="bgn-str" class="bg-n"><rect x="20" y="96" width="120" height="40" rx="9"/><text x="80.0" y="120.0" text-anchor="middle" class="svg-label">Striatum</text></g><g id="bgn-snc" class="bg-n"><rect x="20" y="196" width="120" height="34" rx="9"/><text x="80.0" y="217.0" text-anchor="middle" class="svg-label">SNc (dopamine)</text></g><g id="bgn-gpe" class="bg-n"><rect x="190" y="70" width="70" height="34" rx="9"/><text x="225.0" y="91.0" text-anchor="middle" class="svg-label">GPe</text></g><g id="bgn-stn" class="bg-n"><rect x="190" y="146" width="70" height="34" rx="9"/><text x="225.0" y="167.0" text-anchor="middle" class="svg-label">STN</text></g><g id="bgn-gpi" class="bg-n"><rect x="190" y="222" width="130" height="34" rx="9"/><text x="255.0" y="243.0" text-anchor="middle" class="svg-label">GPi / SNr</text></g><g id="bgn-th" class="bg-n"><rect x="330" y="140" width="90" height="40" rx="9"/><text x="375.0" y="164.0" text-anchor="middle" class="svg-label">Thalamus</text></g><text x="112" y="206" class="svg-label-sub" transform="translate(6,-34)">Direct</text><text x="128" y="84" class="svg-label-sub">Indirect</text></svg></div><div><div class="gauge"><span>Movement output</span><div><i id="bgGauge"></i></div></div><div class="ins-callout" id="bgInfo" aria-live="polite"></div></div></div><h3 class="card-title sec">Go Deeper</h3><div class="link-grid"><button class="link-card" data-select="ph-bg"><strong>Direct and indirect paths</strong><span>D1 = go, D2 = stop</span></button><button class="link-card" data-select="ph-pd"><strong>Parkinson disease</strong><span>Slow, stiff, rest tremor</span></button><button class="link-card" data-select="ph-hd"><strong>Huntington, hemiballism</strong><span>Too much movement</span></button><button class="link-card" data-select="ph-cerebellum"><strong>Cerebellar circuits</strong><span>Same-side ataxia</span></button><button class="link-card" data-select="ph-reflex"><strong>Stretch reflex and tone</strong><span>Spasticity vs. rigidity</span></button></div><h3 class="card-title sec">Name the Tremor</h3><div class="table-wrap"><table><thead><tr><th>Tremor</th><th>When</th><th>Think of</th></tr></thead><tbody><tr class="clickable-row" data-select="ph-pd"><td><strong>Rest</strong></td><td>Hands relaxed, 4–6 Hz</td><td>Parkinson disease</td></tr><tr><td><strong>Action / postural</strong></td><td>Holding a cup; eased by alcohol</td><td>Essential tremor: propranolol, primidone</td></tr><tr class="clickable-row" data-select="ph-cerebellum"><td><strong>Intention</strong></td><td>Worse near the target</td><td>Cerebellar outflow</td></tr><tr class="clickable-row" data-select="met-wilson"><td><strong>Wing-beating</strong></td><td>Arms raised</td><td>Wilson disease</td></tr></tbody></table></div></div>
+          <div id="sub-cs-cbf" class="sub-panel"><h3 class="card-title sec">Autoregulation Simulator</h3><p class="card-subtitle sec-sub">Change the pressures and CO₂ and watch flow.</p><div class="lab-2"><div class="svg-stage"><svg id="cbfPlot" viewBox="0 0 420 250" role="img" aria-label="Cerebral blood flow against perfusion pressure"></svg></div><div><label class="ctl"><span>Mean arterial pressure<output id="cbMapO"></output></span><input type="range" id="cbMap" min="30" max="200" step="1" value="90"></label><label class="ctl"><span>Intracranial pressure<output id="cbIcpO"></output></span><input type="range" id="cbIcp" min="0" max="60" step="1" value="10"></label><label class="ctl"><span>PaCO₂<output id="cbCo2O"></output></span><input type="range" id="cbCo2" min="20" max="80" step="1" value="40"></label><label class="chk"><input type="checkbox" id="cbHtn"> Chronic hypertension (curve shifts right)</label><div class="ins-callout" id="cbInfo" aria-live="polite"></div></div></div><h3 class="card-title sec">Flow Thresholds</h3><div class="table-wrap"><table><thead><tr><th>Flow (mL/100 g/min)</th><th>Brain state</th></tr></thead><tbody><tr class="clickable-row" data-select="ph-cbf"><td><strong>~50</strong></td><td>Normal average (gray ~80, white ~20)</td></tr><tr class="clickable-row" data-select="ph-cbf"><td><strong>~20–25</strong></td><td>EEG slows, then flattens</td></tr><tr class="clickable-row" data-select="im-infarct"><td><strong>~10–20</strong></td><td>Penumbra: silent but can be saved</td></tr><tr class="clickable-row" data-select="im-infarct"><td><strong>Below ~10</strong></td><td>Ion pumps fail, infarct core</td></tr></tbody></table></div><h3 class="card-title sec">Go Deeper</h3><div class="link-grid"><button class="link-card" data-select="ph-cbf"><strong>Flow control</strong><span>CO₂, O₂ and pressure</span></button><button class="link-card" data-select="monro-kellie"><strong>Monro–Kellie and ICP</strong><span>Fixed skull volume</span></button><button class="link-card" data-select="cell-energy"><strong>Brain energy</strong><span>No reserve</span></button><button class="link-card" data-select="cow"><strong>Circle of Willis</strong><span>Collateral flow</span></button></div></div>
+          <div id="sub-cs-sleep" class="sub-panel"><h3 class="card-title sec">EEG Viewer</h3><p class="card-subtitle sec-sub">Ten seconds of simulated EEG. Learn the shape, then the meaning.</p><div class="pill-group" id="eegPick"><button class="pill active" data-k="beta">Awake, eyes open</button><button class="pill" data-k="alpha">Eyes closed</button><button class="pill" data-k="n1">N1</button><button class="pill" data-k="n2">N2</button><button class="pill" data-k="n3">N3</button><button class="pill" data-k="rem">REM</button><button class="pill" data-k="abs">Absence seizure</button><button class="pill" data-k="tri">Triphasic waves</button><button class="pill" data-k="cjd">CJD</button><button class="pill" data-k="burst">Burst suppression</button></div><div class="svg-stage"><svg id="eegPlot" viewBox="0 0 800 170" preserveAspectRatio="none" role="img" aria-label="Simulated EEG trace"></svg></div><div class="ins-callout" id="eegInfo" aria-live="polite"></div><h3 class="card-title sec">Go Deeper</h3><div class="link-grid"><button class="link-card" data-select="ph-sleep"><strong>Sleep architecture</strong><span>N3 early, REM late</span></button><button class="link-card" data-select="ph-eeg"><strong>EEG patterns</strong><span>Rhythm and disease</span></button><button class="link-card" data-select="ph-arousal"><strong>Consciousness</strong><span>Brainstem plus one hemisphere</span></button><button class="link-card" data-select="nt-hist"><strong>Orexin and histamine</strong><span>Narcolepsy</span></button></div><h3 class="card-title sec">Coma: Breathing and Pupils by Level</h3><div class="table-wrap"><table><thead><tr><th>Level</th><th>Breathing</th><th>Pupils</th></tr></thead><tbody><tr class="clickable-row" data-select="ph-arousal"><td><strong>Both hemispheres</strong></td><td>Cheyne–Stokes</td><td>Small, reactive</td></tr><tr class="clickable-row" data-select="uncal"><td><strong>Midbrain</strong></td><td>Hyperventilation</td><td>Mid-position, fixed; one large if CN III</td></tr><tr class="clickable-row" data-select="im-pons"><td><strong>Pons</strong></td><td>Apneustic</td><td>Pinpoint, reactive</td></tr><tr class="clickable-row" data-select="im-medulla"><td><strong>Medulla</strong></td><td>Irregular (ataxic), then none</td><td>Variable</td></tr></tbody></table></div></div>
+        </div>
+      </section>
+      <section id="tab-pns" class="tab-panel">
+        <div class="card">
+          <div class="card-header"><div class="sub-tabs" data-group="pns"><button class="sub-tab-btn active" data-sub="pn-ap">Membrane & Spike</button><button class="sub-tab-btn" data-sub="pn-ncs">Conduction & Fibers</button><button class="sub-tab-btn" data-sub="pn-nmj">Synapse & Junction</button><button class="sub-tab-btn" data-sub="pn-ans">Autonomic System</button></div></div>
+          <div id="sub-pn-ap" class="sub-panel active"><h3 class="card-title sec">Action Potential Lab</h3><p class="card-subtitle sec-sub">A working Hodgkin–Huxley model. Block channels or send a second pulse to find the refractory period.</p><div class="lab-2"><div class="svg-stage"><svg id="apPlot" viewBox="0 0 420 250" role="img" aria-label="Simulated membrane voltage"></svg></div><div><label class="ctl"><span>Stimulus strength<output id="apIO"></output></span><input type="range" id="apI" min="0" max="40" step="1" value="15"></label><label class="ctl"><span>Na⁺ channels working<output id="apNaO"></output></span><input type="range" id="apNa" min="0" max="100" step="5" value="100"></label><label class="ctl"><span>K⁺ channels working<output id="apKO"></output></span><input type="range" id="apK" min="0" max="100" step="5" value="100"></label><label class="ctl"><span>Second pulse after<output id="ap2O"></output></span><input type="range" id="ap2" min="0" max="20" step="1" value="0"></label><div class="ins-callout" id="apInfo" aria-live="polite"></div></div></div><h3 class="card-title sec">Resting Potential Calculator</h3><p class="card-subtitle sec-sub">Goldman equation, 37 °C.</p><div class="lab-2"><div class="readout"><div><span>E<sub>K</sub></span><b id="rmEk"></b></div><div><span>Resting V<sub>m</sub></span><b id="rmVm"></b></div><div><span>E<sub>Na</sub></span><b id="rmNa"></b></div></div><div><label class="ctl"><span>Blood K⁺<output id="rmKO"></output></span><input type="range" id="rmK" min="1.5" max="9" step="0.1" value="4"></label><label class="ctl"><span>Blood Na⁺<output id="rmNaOO"></output></span><input type="range" id="rmNaO" min="110" max="165" step="1" value="140"></label><div class="ins-callout" id="rmInfo" aria-live="polite"></div></div></div><h3 class="card-title sec">Go Deeper</h3><div class="link-grid"><button class="link-card" data-select="ph-rmp"><strong>Resting potential</strong><span>Set mainly by K⁺</span></button><button class="link-card" data-select="ph-ap"><strong>Action potential</strong><span>Channels in sequence</span></button><button class="link-card" data-select="bio-channels"><strong>Channelopathies</strong><span>When channels fail</span></button><button class="link-card" data-select="bio-asm"><strong>Antiseizure drug targets</strong><span>Which drug, which channel</span></button></div></div>
+          <div id="sub-pn-ncs" class="sub-panel"><h3 class="card-title sec">Nerve Conduction Simulator</h3><p class="card-subtitle sec-sub">Median nerve, 22 cm between stimulation sites.</p><div class="pill-group" id="ncsPick"><button class="pill active" data-k="normal">Normal</button><button class="pill" data-k="demy">Demyelination</button><button class="pill" data-k="axon">Axonal loss</button><button class="pill" data-k="block">Conduction block</button></div><div class="lab-2"><div class="svg-stage"><svg id="ncsPlot" viewBox="0 0 420 250" role="img" aria-label="Simulated nerve conduction"></svg></div><div><div class="readout three" id="ncsVals"></div><div class="ins-callout" id="ncsInfo" aria-live="polite"></div></div></div><h3 class="card-title sec">Conduction Speed</h3><div class="lab-2"><div class="speed"><span>Myelinated</span><div><i id="spM"></i></div><b id="spMv"></b><span>Unmyelinated</span><div><i id="spU"></i></div><b id="spUv"></b></div><div><label class="ctl"><span>Axon diameter<output id="spDO"></output></span><input type="range" id="spD" min="0.5" max="20" step="0.5" value="10"></label></div></div><h3 class="card-title sec">Fiber Types</h3><div class="table-wrap"><table><thead><tr><th>Fiber</th><th>Diameter</th><th>Speed</th><th>Carries</th></tr></thead><tbody><tr class="clickable-row" data-select="ph-fibers"><td><strong>Aα (Ia, Ib)</strong></td><td>12–20 µm</td><td>70–120 m/s</td><td>Motor, spindle, tendon</td></tr><tr class="clickable-row" data-select="ph-fibers"><td><strong>Aβ (II)</strong></td><td>5–12 µm</td><td>30–70 m/s</td><td>Touch, vibration</td></tr><tr class="clickable-row" data-select="ph-fibers"><td><strong>Aγ</strong></td><td>3–6 µm</td><td>15–30 m/s</td><td>Spindle tuning</td></tr><tr class="clickable-row" data-select="ph-fibers"><td><strong>Aδ (III)</strong></td><td>2–5 µm</td><td>12–30 m/s</td><td>Sharp pain, cold</td></tr><tr class="clickable-row" data-select="ph-fibers"><td><strong>B</strong></td><td>&lt;3 µm</td><td>3–15 m/s</td><td>Preganglionic autonomic</td></tr><tr class="clickable-row" data-select="ph-fibers"><td><strong>C (IV)</strong></td><td>0.4–1.2 µm</td><td>0.5–2 m/s</td><td>Burning pain, heat, postganglionic</td></tr></tbody></table></div><h3 class="card-title sec">Sensory Receptors</h3><div class="table-wrap"><table><thead><tr><th>Receptor</th><th>Adapts</th><th>Senses</th></tr></thead><tbody><tr><td><strong>Meissner</strong></td><td>Fast</td><td>Light touch, flutter</td></tr><tr><td><strong>Pacinian</strong></td><td>Fast</td><td>Vibration, deep pressure</td></tr><tr><td><strong>Merkel</strong></td><td>Slow</td><td>Edges, texture</td></tr><tr><td><strong>Ruffini</strong></td><td>Slow</td><td>Skin stretch</td></tr><tr><td><strong>Free endings</strong></td><td>Varies</td><td>Pain, temperature</td></tr></tbody></table></div><h3 class="card-title sec">Go Deeper</h3><div class="link-grid"><button class="link-card" data-select="ph-myelin"><strong>Myelin</strong><span>Saltatory conduction</span></button><button class="link-card" data-select="ph-ncs"><strong>NCS and EMG</strong><span>Amplitude vs. velocity</span></button><button class="link-card" data-select="im-gbs"><strong>GBS and CIDP</strong><span>Immune demyelination</span></button><button class="link-card" data-select="cell-injury"><strong>Nerve injury grades</strong><span>Block, cut, severed</span></button></div></div>
+          <div id="sub-pn-nmj" class="sub-panel"><h3 class="card-title sec">Neuromuscular Junction Explorer</h3><p class="card-subtitle sec-sub">Tap a disease, drug or toxin to see which step fails.</p><div class="pill-group" id="nmjPick"><button class="pill active" data-k="normal">Normal</button><button class="pill" data-k="lems">Lambert–Eaton</button><button class="pill" data-k="bot">Botulinum</button><button class="pill" data-k="mg">Myasthenia</button><button class="pill" data-k="op">Organophosphate</button><button class="pill" data-k="roc">Rocuronium</button><button class="pill" data-k="sux">Succinylcholine</button></div><div class="lab-2"><div class="svg-stage"><svg viewBox="0 0 460 270" role="img" aria-label="Neuromuscular junction"><path d="M170,0 V40 C90,56 70,90 74,128 C80,150 380,150 386,128 C390,90 370,56 290,40 V0 Z" fill="var(--deep-soft)" stroke="var(--deep)" stroke-width="2"/><path d="M40,270 V176 H110 V206 H126 V176 H190 V206 H206 V176 H254 V206 H270 V176 H334 V206 H350 V176 H420 V270 Z" fill="var(--arterial-soft)" stroke="var(--arterial)" stroke-width="2"/><circle cx="130" cy="84" r="11" fill="var(--bg-surface)" stroke="var(--deep)" stroke-width="1.5"/><circle cx="127" cy="82" r="2" fill="var(--violet)"/><circle cx="134" cy="87" r="2" fill="var(--violet)"/><circle cx="168" cy="96" r="11" fill="var(--bg-surface)" stroke="var(--deep)" stroke-width="1.5"/><circle cx="165" cy="94" r="2" fill="var(--violet)"/><circle cx="172" cy="99" r="2" fill="var(--violet)"/><circle cx="206" cy="82" r="11" fill="var(--bg-surface)" stroke="var(--deep)" stroke-width="1.5"/><circle cx="203" cy="80" r="2" fill="var(--violet)"/><circle cx="210" cy="85" r="2" fill="var(--violet)"/><circle cx="250" cy="92" r="11" fill="var(--bg-surface)" stroke="var(--deep)" stroke-width="1.5"/><circle cx="247" cy="90" r="2" fill="var(--violet)"/><circle cx="254" cy="95" r="2" fill="var(--violet)"/><circle cx="292" cy="80" r="11" fill="var(--bg-surface)" stroke="var(--deep)" stroke-width="1.5"/><circle cx="289" cy="78" r="2" fill="var(--violet)"/><circle cx="296" cy="83" r="2" fill="var(--violet)"/><circle cx="330" cy="96" r="11" fill="var(--bg-surface)" stroke="var(--deep)" stroke-width="1.5"/><circle cx="327" cy="94" r="2" fill="var(--violet)"/><circle cx="334" cy="99" r="2" fill="var(--violet)"/><circle cx="190" cy="118" r="11" fill="var(--bg-surface)" stroke="var(--deep)" stroke-width="1.5"/><circle cx="187" cy="116" r="2" fill="var(--violet)"/><circle cx="194" cy="121" r="2" fill="var(--violet)"/><circle cx="270" cy="120" r="11" fill="var(--bg-surface)" stroke="var(--deep)" stroke-width="1.5"/><circle cx="267" cy="118" r="2" fill="var(--violet)"/><circle cx="274" cy="123" r="2" fill="var(--violet)"/><rect x="145" y="170" width="10" height="9" rx="2" fill="var(--venous)"/><rect x="175" y="170" width="10" height="9" rx="2" fill="var(--venous)"/><rect x="215" y="170" width="10" height="9" rx="2" fill="var(--venous)"/><rect x="235" y="170" width="10" height="9" rx="2" fill="var(--venous)"/><rect x="285" y="170" width="10" height="9" rx="2" fill="var(--venous)"/><rect x="315" y="170" width="10" height="9" rx="2" fill="var(--venous)"/><circle class="ach" cx="130" cy="158" r="2.4" fill="var(--violet)"/><circle class="ach" cx="146" cy="158" r="2.4" fill="var(--violet)"/><circle class="ach" cx="162" cy="158" r="2.4" fill="var(--violet)"/><circle class="ach" cx="178" cy="158" r="2.4" fill="var(--violet)"/><circle class="ach" cx="194" cy="158" r="2.4" fill="var(--violet)"/><circle class="ach" cx="210" cy="158" r="2.4" fill="var(--violet)"/><circle class="ach" cx="226" cy="158" r="2.4" fill="var(--violet)"/><circle class="ach" cx="242" cy="158" r="2.4" fill="var(--violet)"/><circle class="ach" cx="258" cy="158" r="2.4" fill="var(--violet)"/><circle class="ach" cx="274" cy="158" r="2.4" fill="var(--violet)"/><circle class="ach" cx="290" cy="158" r="2.4" fill="var(--violet)"/><circle class="ach" cx="306" cy="158" r="2.4" fill="var(--violet)"/><circle class="ach" cx="322" cy="158" r="2.4" fill="var(--violet)"/><circle class="ach" cx="338" cy="158" r="2.4" fill="var(--violet)"/><text x="230" y="60" text-anchor="middle" class="svg-label">Motor nerve ending</text><text x="230" y="250" text-anchor="middle" class="svg-label">Muscle end plate</text><g class="nmj-s" data-n="1" transform="translate(230,18)"><circle r="11"/><text y="4" text-anchor="middle">1</text></g><g class="nmj-s" data-n="2" transform="translate(88,104)"><circle r="11"/><text y="4" text-anchor="middle">2</text></g><g class="nmj-s" data-n="3" transform="translate(230,130)"><circle r="11"/><text y="4" text-anchor="middle">3</text></g><g class="nmj-s" data-n="4" transform="translate(130,190)"><circle r="11"/><text y="4" text-anchor="middle">4</text></g><g class="nmj-s" data-n="5" transform="translate(60,232)"><circle r="11"/><text y="4" text-anchor="middle">5</text></g><g class="nmj-s" data-n="6" transform="translate(372,160)"><circle r="11"/><text y="4" text-anchor="middle">6</text></g></svg></div><div><ol class="steps6"><li data-n="1">Action potential arrives</li><li data-n="2">Ca²⁺ enters (P/Q-type channel)</li><li data-n="3">SNARE proteins release ACh</li><li data-n="4">ACh opens the nicotinic receptor</li><li data-n="5">Muscle fires and contracts</li><li data-n="6">AChE clears ACh from the cleft</li></ol><div class="ins-callout" id="nmjInfo" aria-live="polite"></div></div></div><h3 class="card-title sec">Weakness: Compare the Junction Disorders</h3><div class="table-wrap"><table><thead><tr><th></th><th>Myasthenia</th><th>Lambert–Eaton</th><th>Botulism</th></tr></thead><tbody><tr class="clickable-row" data-select="mg"><td><strong>Site</strong></td><td>Postsynaptic</td><td>Presynaptic Ca²⁺ channel</td><td>Presynaptic SNARE</td></tr><tr class="clickable-row" data-select="mg"><td><strong>Pupils</strong></td><td>Normal</td><td>Usually normal, may be sluggish</td><td>Dilated</td></tr><tr class="clickable-row" data-select="ph-lems"><td><strong>Reflexes</strong></td><td>Normal</td><td>Reduced</td><td>Reduced</td></tr><tr class="clickable-row" data-select="ph-lems"><td><strong>With exercise</strong></td><td>Worse</td><td>Briefly better</td><td>Little change</td></tr><tr class="clickable-row" data-select="ph-lems"><td><strong>Slow stimulation (2–3 Hz)</strong></td><td>Falls &gt;10%</td><td>Falls</td><td>Falls or flat</td></tr><tr class="clickable-row" data-select="ph-lems"><td><strong>Fast stimulation (20–50 Hz)</strong></td><td>Little rise</td><td>Rises &gt;100%</td><td>Rises, modestly</td></tr><tr class="clickable-row" data-select="ph-botulism"><td><strong>Look for</strong></td><td>Thymoma</td><td>Small cell lung cancer</td><td>Food, wound, infant</td></tr></tbody></table></div><h3 class="card-title sec">Go Deeper</h3><div class="link-grid"><button class="link-card" data-select="ph-nmj"><strong>Junction in detail</strong><span>Safety factor</span></button><button class="link-card" data-select="ph-synapse"><strong>EPSP and IPSP</strong><span>How neurons add up</span></button><button class="link-card" data-select="mg"><strong>Myasthenia gravis</strong><span>Fatigable weakness</span></button><button class="link-card" data-select="ph-lems"><strong>Lambert–Eaton</strong><span>Search for cancer</span></button><button class="link-card" data-select="ph-botulism"><strong>Botulism and tetanus</strong><span>SNARE toxins</span></button><button class="link-card" data-select="ph-cholinesterase"><strong>Cholinergic crisis</strong><span>Atropine, pralidoxime</span></button></div></div>
+          <div id="sub-pn-ans" class="sub-panel"><h3 class="card-title sec">Autonomic Explorer</h3><p class="card-subtitle sec-sub">Choose a state and compare organs.</p><div class="pill-group" id="ansPick"><button class="pill active" data-k="symp">Sympathetic</button><button class="pill" data-k="para">Parasympathetic</button><button class="pill" data-k="anti">Muscarinic block (atropine)</button><button class="pill" data-k="chol">Cholinergic excess</button></div><div class="ans-grid" id="ansGrid"></div><div class="ins-callout" id="ansInfo" aria-live="polite"></div><h3 class="card-title sec">Receptors</h3><div class="table-wrap"><table><thead><tr><th>Receptor</th><th>Signal</th><th>Main effect</th></tr></thead><tbody><tr class="clickable-row" data-select="bio-receptors"><td><strong>α₁</strong></td><td>Gq</td><td>Vessels constrict, pupil dilates, sphincter closes</td></tr><tr class="clickable-row" data-select="bio-receptors"><td><strong>α₂</strong></td><td>Gi</td><td>Less NE release; lower BP (clonidine)</td></tr><tr class="clickable-row" data-select="bio-receptors"><td><strong>β₁</strong></td><td>Gs</td><td>Heart rate and force, renin</td></tr><tr class="clickable-row" data-select="bio-receptors"><td><strong>β₂</strong></td><td>Gs</td><td>Bronchi and vessels dilate</td></tr><tr class="clickable-row" data-select="bio-receptors"><td><strong>β₃</strong></td><td>Gs</td><td>Bladder relaxes</td></tr><tr class="clickable-row" data-select="bio-receptors"><td><strong>M₂</strong></td><td>Gi</td><td>Heart slows</td></tr><tr class="clickable-row" data-select="bio-receptors"><td><strong>M₁, M₃</strong></td><td>Gq</td><td>Glands, gut, bladder contract, pupil constricts</td></tr><tr class="clickable-row" data-select="ph-nmj"><td><strong>N<sub>M</sub>, N<sub>N</sub></strong></td><td>Ion channel</td><td>Muscle; ganglia and adrenal medulla</td></tr></tbody></table></div><h3 class="card-title sec">Go Deeper</h3><div class="link-grid"><button class="link-card" data-select="ph-ans"><strong>Autonomic wiring</strong><span>Two neurons</span></button><button class="link-card" data-select="ph-bladder"><strong>Bladder control</strong><span>S2–S4</span></button><button class="link-card" data-select="ph-dysreflexia"><strong>Autonomic dysreflexia</strong><span>T6 and above</span></button><button class="link-card" data-select="horner"><strong>Horner syndrome</strong><span>Three-neuron path</span></button></div></div>
+        </div>
+      </section>
+      <section id="tab-neurochem" class="tab-panel">
+        <div class="card">
+          <div class="card-header"><div class="sub-tabs" data-group="neurochem"><button class="sub-tab-btn active" data-sub="nc-nt">Neurotransmitters</button><button class="sub-tab-btn" data-sub="nc-rec">Receptors, Channels & Drugs</button></div></div>
+          <div id="sub-nc-nt" class="sub-panel active"><h3 class="card-title sec">Transmitter Explorer</h3><p class="card-subtitle sec-sub">Pick a transmitter to follow it from synthesis to breakdown.</p><div class="pill-group" id="ntPick"><button class="pill active" data-k="glu">Glutamate</button><button class="pill" data-k="gaba">GABA</button><button class="pill" data-k="gly">Glycine</button><button class="pill" data-k="ach">Acetylcholine</button><button class="pill" data-k="da">Dopamine</button><button class="pill" data-k="ne">Norepinephrine</button><button class="pill" data-k="5ht">Serotonin</button><button class="pill" data-k="hist">Histamine / Orexin</button><button class="pill" data-k="peptides">Peptides</button></div><div class="nt-panel" id="ntPanel"></div><h3 class="card-title sec">Changes in Disease</h3><div class="table-wrap"><table><thead><tr><th>Disease</th><th>Transmitter change</th></tr></thead><tbody><tr class="clickable-row" data-select="ph-pd"><td><strong>Parkinson</strong></td><td>↓ dopamine, relative ↑ ACh</td></tr><tr class="clickable-row" data-select="ph-hd"><td><strong>Huntington</strong></td><td>↓ GABA, ↓ ACh, relative ↑ dopamine</td></tr><tr class="clickable-row" data-select="pr-ad"><td><strong>Alzheimer</strong></td><td>↓ ACh, ↑ glutamate signaling</td></tr><tr class="clickable-row" data-select="nt-5ht"><td><strong>Depression</strong></td><td>↓ serotonin, norepinephrine, dopamine (simplified)</td></tr><tr class="clickable-row" data-select="nt-ne"><td><strong>Anxiety</strong></td><td>↑ norepinephrine, ↓ GABA, ↓ serotonin</td></tr><tr class="clickable-row" data-select="nt-da"><td><strong>Schizophrenia</strong></td><td>↑ mesolimbic, ↓ mesocortical dopamine; ↓ NMDA function</td></tr><tr class="clickable-row" data-select="nt-hist"><td><strong>Narcolepsy type 1</strong></td><td>↓ orexin</td></tr></tbody></table></div><h3 class="card-title sec">Two Emergencies Compared</h3><div class="table-wrap"><table><thead><tr><th></th><th>Serotonin syndrome</th><th>Neuroleptic malignant syndrome</th></tr></thead><tbody><tr class="clickable-row" data-select="nt-5ht"><td><strong>Trigger</strong></td><td>Serotonergic drug or combination</td><td>Dopamine blocker, or levodopa withdrawal</td></tr><tr class="clickable-row" data-select="nt-5ht"><td><strong>Onset</strong></td><td>Hours</td><td>Days</td></tr><tr class="clickable-row" data-select="nt-5ht"><td><strong>Muscles</strong></td><td>Clonus, brisk reflexes</td><td>Lead-pipe rigidity, slow reflexes</td></tr><tr class="clickable-row" data-select="nt-da"><td><strong>CK</strong></td><td>Normal or mildly raised</td><td>Often very high</td></tr><tr class="clickable-row" data-select="nt-5ht"><td><strong>Treatment</strong></td><td>Stop drug, benzodiazepine, cyproheptadine</td><td>Stop drug, cooling, dantrolene, bromocriptine</td></tr></tbody></table></div></div>
+          <div id="sub-nc-rec" class="sub-panel"><h3 class="card-title sec">Second Messenger Explorer</h3><div class="pill-group" id="gpPick"><button class="pill active" data-k="gq">Gq</button><button class="pill" data-k="gs">Gs</button><button class="pill" data-k="gi">Gi</button><button class="pill" data-k="ion">Ion channel</button></div><div class="chain" id="gpChain"></div><div class="ins-callout" id="gpInfo" aria-live="polite"></div><h3 class="card-title sec">Channelopathies</h3><div class="table-wrap"><table><thead><tr><th>Gene</th><th>Channel</th><th>Disease</th></tr></thead><tbody><tr class="clickable-row" data-select="bio-channels"><td><strong>SCN1A</strong></td><td>Nav1.1</td><td>Dravet syndrome</td></tr><tr class="clickable-row" data-select="bio-channels"><td><strong>KCNQ2</strong></td><td>Kv7.2</td><td>Neonatal epilepsy</td></tr><tr class="clickable-row" data-select="bio-channels"><td><strong>CACNA1A</strong></td><td>Cav2.1 (P/Q)</td><td>Hemiplegic migraine, EA2, SCA6</td></tr><tr class="clickable-row" data-select="bio-channels"><td><strong>KCNA1</strong></td><td>Kv1.1</td><td>Episodic ataxia 1</td></tr><tr class="clickable-row" data-select="bio-channels"><td><strong>SCN4A</strong></td><td>Nav1.4</td><td>Hyperkalemic periodic paralysis, paramyotonia</td></tr><tr class="clickable-row" data-select="bio-channels"><td><strong>CACNA1S</strong></td><td>Cav1.1</td><td>Hypokalemic periodic paralysis, malignant hyperthermia</td></tr><tr class="clickable-row" data-select="bio-channels"><td><strong>CLCN1</strong></td><td>ClC-1</td><td>Myotonia congenita</td></tr><tr class="clickable-row" data-select="bio-channels"><td><strong>RYR1</strong></td><td>Ryanodine receptor</td><td>Malignant hyperthermia, central core disease</td></tr></tbody></table></div><h3 class="card-title sec">Antiseizure Drugs by Target</h3><div class="table-wrap"><table><thead><tr><th>Target</th><th>Drugs</th><th>Watch for</th></tr></thead><tbody><tr class="clickable-row" data-select="bio-asm"><td><strong>Na⁺ channel</strong></td><td>Phenytoin, carbamazepine, lamotrigine, lacosamide</td><td>Rash, low Na⁺ (carbamazepine), PR prolongation (lacosamide)</td></tr><tr class="clickable-row" data-select="bio-asm"><td><strong>SV2A</strong></td><td>Levetiracetam, brivaracetam</td><td>Irritability</td></tr><tr class="clickable-row" data-select="bio-asm"><td><strong>T-type Ca²⁺</strong></td><td>Ethosuximide</td><td>Only for absence</td></tr><tr class="clickable-row" data-select="bio-asm"><td><strong>GABA</strong></td><td>Benzodiazepines, phenobarbital, vigabatrin</td><td>Sedation; visual field loss (vigabatrin)</td></tr><tr class="clickable-row" data-select="bio-asm"><td><strong>AMPA</strong></td><td>Perampanel</td><td>Aggression</td></tr><tr class="clickable-row" data-select="bio-asm"><td><strong>Several</strong></td><td>Valproate, topiramate</td><td>Birth defects; stones, word-finding trouble (topiramate)</td></tr></tbody></table></div><h3 class="card-title sec">Go Deeper</h3><div class="link-grid"><button class="link-card" data-select="bio-receptors"><strong>Receptor families</strong><span>Fast vs. slow</span></button><button class="link-card" data-select="bio-channels"><strong>Channelopathies</strong><span>Episodic disease</span></button><button class="link-card" data-select="bio-asm"><strong>Antiseizure targets</strong><span>Choose and avoid</span></button><button class="link-card" data-select="nt-glu"><strong>NMDA receptor</strong><span>Three keys to open</span></button></div></div>
+        </div>
+      </section>
+      <section id="tab-molecular" class="tab-panel">
+        <div class="card">
+          <div class="card-header"><div class="sub-tabs" data-group="molecular"><button class="sub-tab-btn active" data-sub="mo-cells">Cells & Barrier</button><button class="sub-tab-btn" data-sub="mo-protein">Protein Disorders</button><button class="sub-tab-btn" data-sub="mo-genes">Genes</button><button class="sub-tab-btn" data-sub="mo-immune">Antibodies</button><button class="sub-tab-btn" data-sub="mo-metab">Metabolic & CSF Markers</button></div></div>
+          <div id="sub-mo-cells" class="sub-panel active"><h3 class="card-title sec">Cells of the Nervous System</h3><div class="table-wrap"><table><thead><tr><th>Cell</th><th>Origin</th><th>Job</th><th>Marker / disease</th></tr></thead><tbody><tr class="clickable-row" data-select="cell-neuron"><td><strong>Neuron</strong></td><td>Neural tube / crest</td><td>Signals</td><td>NeuN, synaptophysin</td></tr><tr class="clickable-row" data-select="cell-astro"><td><strong>Astrocyte</strong></td><td>Neuroectoderm</td><td>Glutamate, K⁺, barrier, scar</td><td>GFAP; NMOSD (AQP4)</td></tr><tr class="clickable-row" data-select="cell-oligo"><td><strong>Oligodendrocyte</strong></td><td>Neuroectoderm</td><td>CNS myelin</td><td>Olig2; MS, PML</td></tr><tr class="clickable-row" data-select="cell-oligo"><td><strong>Schwann cell</strong></td><td>Neural crest</td><td>PNS myelin, repair</td><td>S100; GBS, schwannoma</td></tr><tr class="clickable-row" data-select="cell-microglia"><td><strong>Microglia</strong></td><td>Mesoderm (yolk sac)</td><td>Immune defense, pruning</td><td>CD68, Iba1; HIV</td></tr><tr class="clickable-row" data-select="choroid-plexus"><td><strong>Ependyma</strong></td><td>Neuroectoderm</td><td>Lines ventricles, moves CSF</td><td>Ependymoma</td></tr></tbody></table></div><h3 class="card-title sec">What Crosses the Blood–Brain Barrier?</h3><p class="card-subtitle sec-sub">Tap a substance.</p><div class="pill-group" id="bbbPick"><button class="pill active" data-k="o2">O₂ / CO₂</button><button class="pill" data-k="glc">Glucose</button><button class="pill" data-k="ldopa">L-DOPA</button><button class="pill" data-k="da">Dopamine</button><button class="pill" data-k="pen">Penicillin</button><button class="pill" data-k="alb">Albumin</button><button class="pill" data-k="alc">Alcohol</button></div><div class="ins-callout" id="bbbInfo" aria-live="polite"></div><h3 class="card-title sec">Injury Timeline</h3><ol class="csf-steps"><li data-select="cell-injury"><strong>0–12 h</strong><span>Little visible change</span></li><li data-select="cell-injury"><strong>12–48 h</strong><span>Red neurons</span></li><li data-select="cell-injury"><strong>1–3 days</strong><span>Neutrophils</span></li><li data-select="cell-injury"><strong>3–14 days</strong><span>Microglia, macrophages</span></li><li data-select="cell-injury"><strong>1–2 weeks</strong><span>Reactive gliosis begins</span></li><li data-select="cell-injury"><strong>&gt;2 weeks</strong><span>Glial scar, cavity</span></li></ol><h3 class="card-title sec">Go Deeper</h3><div class="link-grid"><button class="link-card" data-select="cell-neuron"><strong>Axonal transport</strong><span>Kinesin and dynein</span></button><button class="link-card" data-select="cell-astro"><strong>Astrocytes</strong><span>Barrier and scar</span></button><button class="link-card" data-select="cell-oligo"><strong>Oligodendrocyte vs. Schwann</strong><span>CNS vs. PNS myelin</span></button><button class="link-card" data-select="cell-microglia"><strong>Microglia</strong><span>Immune cells</span></button><button class="link-card" data-select="cell-bbb"><strong>Blood–brain barrier</strong><span>Edema types</span></button><button class="link-card" data-select="cell-injury"><strong>Injury responses</strong><span>Ischemia, axon cut</span></button></div></div>
+          <div id="sub-mo-protein" class="sub-panel"><h3 class="card-title sec">Match Protein to Disease</h3><div class="pill-group" id="prPick"><button class="pill active" data-k="all">All</button><button class="pill" data-k="ab">Aβ</button><button class="pill" data-k="tau">Tau</button><button class="pill" data-k="syn">α-Synuclein</button><button class="pill" data-k="tdp">TDP-43</button><button class="pill" data-k="prp">Prion</button><button class="pill" data-k="htt">Huntingtin</button></div><div class="link-grid" id="prGrid"></div><h3 class="card-title sec">Dementia: First Clue</h3><div class="table-wrap"><table><thead><tr><th>Disease</th><th>First clue</th><th>Imaging / CSF</th></tr></thead><tbody><tr class="clickable-row" data-select="pr-ad"><td><strong>Alzheimer</strong></td><td>Recent memory</td><td>Hippocampal, parietal atrophy; low Aβ42, high p-tau</td></tr><tr class="clickable-row" data-select="pr-syn"><td><strong>Lewy body</strong></td><td>Fluctuation, visual hallucinations</td><td>Abnormal dopamine transporter scan</td></tr><tr class="clickable-row" data-select="pr-tau"><td><strong>FTD</strong></td><td>Behavior or language</td><td>Frontal, anterior temporal atrophy</td></tr><tr class="clickable-row" data-select="bz-internal"><td><strong>Vascular</strong></td><td>Stepwise, slow thinking</td><td>White matter disease, lacunes</td></tr><tr class="clickable-row" data-select="nph"><td><strong>NPH</strong></td><td>Gait</td><td>Large ventricles, tight vertex sulci</td></tr><tr class="clickable-row" data-select="pr-prion"><td><strong>CJD</strong></td><td>Weeks; myoclonus</td><td>Cortical ribbon on DWI; RT-QuIC</td></tr></tbody></table></div></div>
+          <div id="sub-mo-genes" class="sub-panel"><h3 class="card-title sec">Huntington CAG Repeat Slider</h3><label class="ctl"><span>CAG repeats in HTT<output id="cagO"></output></span><input type="range" id="cag" min="15" max="80" step="1" value="20"></label><div class="cagbar" id="cagBar"></div><div class="ins-callout" id="cagInfo" aria-live="polite"></div><h3 class="card-title sec">Repeat Disorders</h3><div class="table-wrap"><table><thead><tr><th>Repeat</th><th>Gene</th><th>Disease</th><th>Clue</th></tr></thead><tbody><tr class="clickable-row" data-select="ph-hd"><td><strong>CAG</strong></td><td>HTT (4p)</td><td>Huntington</td><td>Chorea, caudate atrophy</td></tr><tr class="clickable-row" data-select="gen-repeats"><td><strong>CAG</strong></td><td>ATXN1, 2, 3</td><td>SCA 1, 2, 3</td><td>Dominant ataxia</td></tr><tr class="clickable-row" data-select="gen-repeats"><td><strong>CTG</strong></td><td>DMPK</td><td>Myotonic dystrophy 1</td><td>Grip myotonia, heart block</td></tr><tr class="clickable-row" data-select="gen-repeats"><td><strong>GAA</strong></td><td>FXN</td><td>Friedreich ataxia</td><td>Recessive, cardiomyopathy</td></tr><tr class="clickable-row" data-select="gen-repeats"><td><strong>CGG</strong></td><td>FMR1</td><td>Fragile X; FXTAS</td><td>Large ears; late tremor–ataxia</td></tr><tr class="clickable-row" data-select="pr-tdp"><td><strong>GGGGCC</strong></td><td>C9orf72</td><td>ALS, FTD</td><td>Family with both</td></tr></tbody></table></div><h3 class="card-title sec">Genes Worth Knowing</h3><div class="table-wrap"><table><thead><tr><th>Gene</th><th>Disease</th></tr></thead><tbody><tr class="clickable-row" data-select="gen-neurocut"><td><strong>NF1, NF2</strong></td><td>Neurofibromatosis 1; NF2-related schwannomatosis</td></tr><tr class="clickable-row" data-select="gen-neurocut"><td><strong>TSC1, TSC2</strong></td><td>Tuberous sclerosis</td></tr><tr class="clickable-row" data-select="gen-neurocut"><td><strong>VHL</strong></td><td>von Hippel–Lindau</td></tr><tr class="clickable-row" data-select="gen-neuropathy"><td><strong>PMP22</strong></td><td>CMT1A (duplication), HNPP (deletion)</td></tr><tr class="clickable-row" data-select="gen-neuropathy"><td><strong>SMN1</strong></td><td>Spinal muscular atrophy</td></tr><tr class="clickable-row" data-select="gen-neuropathy"><td><strong>DMD</strong></td><td>Duchenne, Becker</td></tr><tr class="clickable-row" data-select="ph-pd"><td><strong>LRRK2, GBA1, PRKN</strong></td><td>Parkinson disease</td></tr><tr class="clickable-row" data-select="pr-ad"><td><strong>APP, PSEN1, PSEN2</strong></td><td>Early-onset Alzheimer</td></tr><tr class="clickable-row" data-select="cell-energy"><td><strong>mt-DNA (m.3243A&gt;G)</strong></td><td>MELAS</td></tr><tr><td><strong>NOTCH3</strong></td><td>CADASIL: migraine, early strokes, anterior temporal white matter lesions</td></tr></tbody></table></div><h3 class="card-title sec">Go Deeper</h3><div class="link-grid"><button class="link-card" data-select="gen-repeats"><strong>Repeat disorders</strong><span>Anticipation</span></button><button class="link-card" data-select="gen-neurocut"><strong>Neurocutaneous</strong><span>Skin plus brain</span></button><button class="link-card" data-select="gen-neuropathy"><strong>Nerve and muscle</strong><span>Dose matters</span></button><button class="link-card" data-select="cell-energy"><strong>Mitochondrial</strong><span>Maternal inheritance</span></button></div></div>
+          <div id="sub-mo-immune" class="sub-panel"><h3 class="card-title sec">Antibody Finder</h3><p class="card-subtitle sec-sub">Filter by where the attack happens.</p><div class="pill-group" id="abPick"><button class="pill active" data-k="all">All</button><button class="pill" data-k="surface">CNS surface</button><button class="pill" data-k="intra">Intracellular (tumor)</button><button class="pill" data-k="myelin">Astrocyte / myelin</button><button class="pill" data-k="pns">Nerve &amp; junction</button></div><div class="table-wrap"><table id="abTable"></table></div><h3 class="card-title sec">Go Deeper</h3><div class="link-grid"><button class="link-card" data-select="im-abs"><strong>Autoimmune encephalitis</strong><span>Treatable</span></button><button class="link-card" data-select="im-paraneo"><strong>Paraneoplastic</strong><span>Find the tumor</span></button><button class="link-card" data-select="im-demyel"><strong>MS, NMOSD, MOGAD</strong><span>Tell them apart</span></button><button class="link-card" data-select="im-gbs"><strong>GBS and CIDP</strong><span>Steroids only in CIDP</span></button></div><h3 class="card-title sec">MS vs. NMOSD vs. MOGAD</h3><div class="table-wrap"><table><thead><tr><th></th><th>MS</th><th>NMOSD</th><th>MOGAD</th></tr></thead><tbody><tr class="clickable-row" data-select="im-demyel"><td><strong>Target</strong></td><td>Myelin (T and B cells)</td><td>AQP4 on astrocytes</td><td>MOG on myelin</td></tr><tr class="clickable-row" data-select="im-demyel"><td><strong>Cord lesion</strong></td><td>Short, edge</td><td>Long (≥3 segments), central</td><td>Long, H-shaped, conus</td></tr><tr class="clickable-row" data-select="im-demyel"><td><strong>Optic nerve</strong></td><td>One side, short</td><td>Chiasm, severe</td><td>Both, swollen disc</td></tr><tr class="clickable-row" data-select="im-demyel"><td><strong>Oligoclonal bands</strong></td><td>&gt;85%</td><td>&lt;30%</td><td>Uncommon</td></tr><tr class="clickable-row" data-select="im-demyel"><td><strong>Recovery</strong></td><td>Often good, then slow decline</td><td>Often poor</td><td>Usually good</td></tr></tbody></table></div></div>
+          <div id="sub-mo-metab" class="sub-panel"><h3 class="card-title sec">Deficiency and Toxin Finder</h3><p class="card-subtitle sec-sub">Pick the cause to see what it damages.</p><div class="pill-group" id="mtPick"><button class="pill active" data-k="b1">B1</button><button class="pill" data-k="b6">B6</button><button class="pill" data-k="b12">B12</button><button class="pill" data-k="e">Vitamin E</button><button class="pill" data-k="cu">Copper low</button><button class="pill" data-k="wil">Copper high</button><button class="pill" data-k="pb">Lead</button><button class="pill" data-k="co">Carbon monoxide</button><button class="pill" data-k="n2o">Nitrous oxide</button><button class="pill" data-k="nh3">Ammonia</button></div><div class="ins-callout" id="mtInfo" aria-live="polite"></div><h3 class="card-title sec">CSF and Blood Markers</h3><div class="table-wrap"><table><thead><tr><th>Marker</th><th>Points to</th></tr></thead><tbody><tr class="clickable-row" data-select="pr-ad"><td><strong>Low Aβ42 + high p-tau</strong></td><td>Alzheimer disease</td></tr><tr class="clickable-row" data-select="pr-prion"><td><strong>RT-QuIC, 14-3-3</strong></td><td>CJD (RT-QuIC is specific; 14-3-3 is not)</td></tr><tr class="clickable-row" data-select="im-demyel"><td><strong>Oligoclonal bands</strong></td><td>MS; also infection</td></tr><tr class="clickable-row" data-select="nt-hist"><td><strong>Low orexin</strong></td><td>Narcolepsy type 1</td></tr><tr class="clickable-row" data-select="im-gbs"><td><strong>High protein, normal cells</strong></td><td>GBS, CIDP</td></tr><tr><td><strong>Neurofilament light</strong></td><td>Any axon damage; follows activity</td></tr><tr class="clickable-row" data-select="cell-energy"><td><strong>Low glucose, normal blood glucose, no infection</strong></td><td>GLUT1 deficiency</td></tr><tr class="clickable-row" data-select="cell-energy"><td><strong>High lactate</strong></td><td>Mitochondrial disease; bacterial meningitis</td></tr></tbody></table></div><h3 class="card-title sec">Go Deeper</h3><div class="link-grid"><button class="link-card" data-select="met-b1"><strong>Thiamine</strong><span>Wernicke: treat now</span></button><button class="link-card" data-select="met-vitamins"><strong>Vitamins and toxins</strong><span>Pattern recognition</span></button><button class="link-card" data-select="met-wilson"><strong>Wilson, leukodystrophies</strong><span>Test ceruloplasmin</span></button><button class="link-card" data-select="cell-energy"><strong>Brain energy</strong><span>Glucose and ketones</span></button><button class="link-card" data-select="ph-scd"><strong>B12 and the cord</strong><span>Posterior and lateral columns</span></button></div></div>
+        </div>
+      </section>
+
       <!-- ==================== TAB 7: IMAGING ==================== -->
       <section id="tab-imaging" class="tab-panel">
         <div class="card">
@@ -2369,7 +2497,7 @@
           <div class="card-header">
             <div>
               <h2 class="card-title">Board-Style Localization Quiz</h2>
-              <p class="card-subtitle">34 high-yield vignettes spanning arterial territories, perforators, brainstem, venous thrombosis, CSF disorders, cranial nerves, and CT/MRI images.</p>
+              <p class="card-subtitle">48 board-style questions. Filter by subject.</p>
             </div>
             <div class="stats-bar">
               <span class="badge badge-violet" id="quizScore">Score: 0 / 0</span>
@@ -2378,13 +2506,15 @@
             </div>
           </div>
           <div class="pill-group" id="quizCatFilters" style="margin-bottom:14px">
-            <button class="pill active" data-qcat="all">All (34)</button>
+            <button class="pill active" data-qcat="all">All (48)</button>
             <button class="pill" data-qcat="arterial">Arterial</button>
             <button class="pill" data-qcat="perforator">Perforator &amp; Brainstem</button>
             <button class="pill" data-qcat="venous">Venous</button>
             <button class="pill" data-qcat="csf">Ventricles &amp; CSF</button>
             <button class="pill" data-qcat="cranial">Cranial Nerves</button>
             <button class="pill" data-qcat="imaging">CT &amp; MRI</button>
+            <button class="pill" data-qcat="physio">Physiology</button>
+            <button class="pill" data-qcat="bio">Bioscience</button>
           </div>
           <div id="quizBody"></div>
         </div>
@@ -2725,10 +2855,77 @@
         'im-infarct': { kind: 'path', name: "Ischemic Stroke on Imaging", tag: "Stroke", tagClass: 'badge-arterial', segments: "Cells swell as energy fails (cytotoxic edema), then water accumulates and tissue darkens.", branches: "Large artery, cardioembolic or small vessel disease.", supplied: "Sudden deficit that fits an arterial territory.", syndrome: "CT to exclude blood, then thrombolysis if eligible; CTA for thrombectomy.", imaging: "First hours: CT may be normal, or show a dense artery, lost insular ribbon, blurred basal ganglia. DWI turns bright within minutes to an hour.", pearl: "ASPECTS starts at 10; subtract 1 for each MCA region affected." },
         'im-fracture': { kind: 'path', name: "Skull Fracture", tag: "Trauma · Bone", tagClass: 'badge-watershed', segments: "Direct force breaks the vault or skull base.", branches: "Falls, road injuries, assault.", supplied: "Scalp swelling. Base: raccoon eyes, Battle sign, CSF from nose or ear, CN VII or VIII palsy.", syndrome: "Look for a bleed beneath. Surgery for depressed or open fractures.", imaging: "Sharp dark line on the bone window. Sutures zigzag and have dense edges.", pearl: "A fracture across the middle meningeal groove: look for an epidural." },
         'im-ring': { kind: 'path', name: "Ring-Enhancing Lesion", tag: "Mass", tagClass: 'badge-violet', segments: "A leaky blood–brain barrier lets contrast collect around a dead or infected center.", branches: "MAGIC DR: Metastasis, Abscess, Glioblastoma, Infarct (subacute), Contusion, Demyelination, Radiation necrosis.", supplied: "Headache, seizures, focal deficit; fever may be absent in abscess.", syndrome: "Depends on cause: surgery or biopsy, antibiotics, steroids for edema (avoid if lymphoma is suspected before biopsy).", imaging: "Thick irregular ring = glioblastoma. Thin smooth ring with a center bright on DWI = abscess. Several at the gray–white junction = metastases.", pearl: "An incomplete ring open toward the cortex suggests demyelination." },
-        'im-ms': { kind: 'path', name: "Multiple Sclerosis on MRI", tag: "Demyelination", tagClass: 'badge-deep', segments: "Inflammation strips myelin around small veins.", branches: "Autoimmune; more common in women and at higher latitudes.", supplied: "Optic neuritis, INO, sensory or motor relapses, Lhermitte sign.", syndrome: "Steroids for relapses; early disease-modifying therapy.", imaging: "Ovoid, periventricular, at right angles to the ventricles (Dawson fingers); also juxtacortical, infratentorial and cord.", pearl: "Enhancing and non-enhancing lesions together show dissemination in time." }
+        'im-ms': { kind: 'path', name: "Multiple Sclerosis on MRI", tag: "Demyelination", tagClass: 'badge-deep', segments: "Inflammation strips myelin around small veins.", branches: "Autoimmune; more common in women and at higher latitudes.", supplied: "Optic neuritis, INO, sensory or motor relapses, Lhermitte sign.", syndrome: "Steroids for relapses; early disease-modifying therapy.", imaging: "Ovoid, periventricular, at right angles to the ventricles (Dawson fingers); also juxtacortical, infratentorial and cord.", pearl: "Enhancing and non-enhancing lesions together show dissemination in time." },
+
+        /* ----- Physiology & bioscience ----- */
+        'ph-rmp': { kind: 'sci', name: "Resting Membrane Potential", tag: "Physiology · Membrane", tagClass: 'badge-deep', segments: "About −70 mV in neurons, −90 mV in skeletal muscle. Inside is negative.", branches: "The resting membrane is far more permeable to K⁺ than Na⁺, so Vm sits near the K⁺ equilibrium potential (~−90 to −95 mV). Na⁺/K⁺-ATPase (3 Na⁺ out, 2 K⁺ in) keeps the gradients.", supplied: "Low K⁺: hyperpolarized, weak muscles. High K⁺: depolarized, then Na⁺ channels inactivate and muscles become weak too.", syndrome: "Digoxin blocks Na⁺/K⁺-ATPase.", imaging: "The pump maintains the gradients; its direct effect on voltage is only a few mV.", pearl: "Nernst (37 °C): E = 61.5/z × log([out]/[in])." },
+        'ph-ap': { kind: 'sci', name: "Action Potential", tag: "Physiology · Membrane", tagClass: 'badge-deep', segments: "All-or-none spike that starts at the axon initial segment, where Na⁺ channel density is highest.", branches: "Threshold (~−55 mV) → fast Na⁺ channels open → upstroke → Na⁺ channels inactivate and slow K⁺ channels open → repolarization → brief overshoot below rest.", supplied: "Nav1.1 loss (SCN1A): Dravet syndrome. Nav1.7 gain: erythromelalgia; loss: inability to feel pain.", syndrome: "Block Na⁺ channels: lidocaine, phenytoin, carbamazepine, lamotrigine, tetrodotoxin. Block K⁺ channels: dalfampridine (4-aminopyridine).", imaging: "Stimulus strength is coded by firing RATE, not spike size.", pearl: "Absolute refractory period = inactivated Na⁺ channels. It forces one-way conduction." },
+        'ph-myelin': { kind: 'sci', name: "Myelin & Saltatory Conduction", tag: "Physiology · Conduction", tagClass: 'badge-deep', segments: "Myelin raises membrane resistance and lowers capacitance, so current jumps between nodes of Ranvier.", branches: "Na⁺ channels cluster at nodes, K⁺ channels sit under the paranodes. CNS: one oligodendrocyte myelinates many axons. PNS: one Schwann cell per segment of one axon.", supplied: "Loss of myelin: slowing, conduction block, symptoms worse with heat (Uhthoff). CNS: MS, NMOSD. PNS: GBS, CIDP, CMT1.", syndrome: "Dalfampridine blocks exposed K⁺ channels and can improve walking in MS.", imaging: "Slowing alone rarely causes weakness; conduction block and axon loss do.", pearl: "Velocity: myelinated ∝ diameter (~6 m/s per µm); unmyelinated ∝ √diameter." },
+        'ph-fibers': { kind: 'sci', name: "Peripheral Nerve Fiber Types", tag: "Physiology · Conduction", tagClass: 'badge-deep', segments: "Sorted by diameter and myelin: Aα, Aβ, Aγ, Aδ, B, C.", branches: "Large fibers: motor, proprioception, vibration, touch. Small fibers: pain, temperature, autonomic.", supplied: "Large-fiber neuropathy: numbness, sensory ataxia, lost reflexes. Small-fiber: burning pain, sweating change, NORMAL reflexes and nerve conduction.", syndrome: "Local anesthetics: small and myelinated fibers are blocked first; pain before touch before motor.", imaging: "Normal nerve conduction does not exclude small-fiber neuropathy; use skin biopsy.", pearl: "Pressure blocks large fibers first; local anesthetic blocks small fibers first." },
+        'ph-ncs': { kind: 'sci', name: "Nerve Conduction & EMG Patterns", tag: "Physiology · Testing", tagClass: 'badge-watershed', segments: "Nerve conduction tests large fibers. EMG tests the motor unit.", branches: "Demyelination: slow, long latency, dispersion, block. Axonal loss: low amplitude with near-normal speed.", supplied: "Fibrillations and positive sharp waves: active denervation. Large, long, polyphasic units: chronic reinnervation. Small, short units: myopathy.", syndrome: "–", imaging: "EMG changes take about 2–3 weeks after nerve injury; too early gives false reassurance.", pearl: "Amplitude = axons. Velocity = myelin." },
+        'ph-synapse': { kind: 'sci', name: "Synaptic Integration (EPSP & IPSP)", tag: "Physiology · Synapse", tagClass: 'badge-deep', segments: "Inputs add up in space and time at the axon initial segment.", branches: "EPSP: Na⁺/Ca²⁺ enters (glutamate). IPSP: Cl⁻ enters or K⁺ leaves (GABA, glycine).", supplied: "Too much excitation: seizures and excitotoxic injury. Long-term potentiation (NMDA, Ca²⁺) underlies memory.", syndrome: "Tiagabine blocks GABA reuptake; levetiracetam binds SV2A on vesicles.", imaging: "In immature neurons GABA can be excitatory, because intracellular Cl⁻ is high.", pearl: "Temporal summation: one input, rapid fire. Spatial: many inputs at once." },
+        'ph-nmj': { kind: 'sci', name: "Neuromuscular Junction", tag: "Physiology · Synapse", tagClass: 'badge-deep', segments: "Motor nerve ending, cleft and folded end plate with nicotinic (NM) receptors.", branches: "Spike → P/Q-type Ca²⁺ channels open → SNARE proteins fuse vesicles → ACh binds NM receptors → Na⁺ entry → end-plate potential → muscle spike. AChE clears ACh.", supplied: "Presynaptic: Lambert–Eaton, botulism. Synaptic: organophosphates. Postsynaptic: myasthenia gravis.", syndrome: "Block receptor: rocuronium, curare. Depolarize: succinylcholine. Block AChE: neostigmine, pyridostigmine.", imaging: "Succinylcholine can cause fatal hyperkalemia after burns, denervation or prolonged immobility.", pearl: "The end plate normally releases far more ACh than needed: this \"safety factor\" is what myasthenia loses." },
+        'ph-lems': { kind: 'sci', name: "Lambert–Eaton Syndrome", tag: "Synapse Disorder", tagClass: 'badge-violet', segments: "Antibodies against presynaptic P/Q-type Ca²⁺ channels reduce ACh release.", branches: "Repeated activity builds up Ca²⁺ and briefly restores strength.", supplied: "Proximal weakness, dry mouth, low reflexes that improve after exercise. About half have small cell lung cancer.", syndrome: "Amifampridine; treat the tumor.", imaging: "Eye signs are less prominent than in myasthenia.", pearl: "Rapid stimulation: response INCREASES (>100%). Myasthenia at slow rate: response falls (>10%)." },
+        'ph-botulism': { kind: 'sci', name: "Botulinum & Tetanus Toxins", tag: "Synapse Disorder", tagClass: 'badge-violet', segments: "Both are proteases that cut SNARE proteins and stop vesicle release.", branches: "Botulinum acts at peripheral cholinergic endings. Tetanus travels backward up the motor axon and blocks GABA and glycine release in the cord.", supplied: "Botulism: descending flaccid paralysis, dilated pupils, dry mouth. Tetanus: lockjaw, spasms, rigidity.", syndrome: "Botulism: antitoxin. Tetanus: immunoglobulin, metronidazole, benzodiazepines, vaccination.", imaging: "Infant botulism follows ingestion of spores (e.g. honey): constipation and floppiness.", pearl: "Same target, opposite picture: flaccid versus spastic." },
+        'ph-cholinesterase': { kind: 'sci', name: "Cholinergic Crisis (Organophosphates)", tag: "Synapse Disorder", tagClass: 'badge-violet', segments: "Irreversible AChE block floods muscarinic and nicotinic receptors.", branches: "Muscarinic: DUMBBELSS (diarrhea, urination, miosis, bronchospasm, bradycardia, emesis, lacrimation, salivation, sweating). Nicotinic: fasciculation, then weakness.", supplied: "Farm exposure, nerve agents; overtreatment of myasthenia.", syndrome: "Atropine (muscarinic effects) + pralidoxime early (regenerates AChE) + benzodiazepine for seizures.", imaging: "Atropine does not reverse weakness.", pearl: "Death is from respiratory failure: secretions, bronchospasm, weak muscles." },
+        'ph-ans': { kind: 'sci', name: "Autonomic Nervous System", tag: "Physiology · Autonomic", tagClass: 'badge-watershed', segments: "Two-neuron outflow. Sympathetic T1–L2(3). Parasympathetic III, VII, IX, X and S2–S4.", branches: "All preganglionic neurons release ACh onto NN receptors. Postganglionic: sympathetic = norepinephrine (sweat glands = ACh); parasympathetic = ACh on muscarinic receptors.", supplied: "Failure: orthostatic hypotension, dry skin, impotence, urinary retention. Seen in diabetes, amyloid, MSA, pure autonomic failure.", syndrome: "Midodrine (α₁), droxidopa, fludrocortisone for orthostatic hypotension.", imaging: "The adrenal medulla is a modified ganglion: preganglionic ACh releases epinephrine directly.", pearl: "Orthostatic drop WITHOUT a rise in heart rate = neurogenic." },
+        'ph-bladder': { kind: 'sci', name: "Bladder Control", tag: "Physiology · Autonomic", tagClass: 'badge-watershed', segments: "Storage: sympathetic (hypogastric, T11–L2). Emptying: parasympathetic (pelvic, S2–S4). Voluntary sphincter: pudendal (S2–S4).", branches: "The pontine micturition center coordinates emptying; the medial frontal lobe holds it back.", supplied: "Frontal lesion: urge incontinence. Cord lesion above the sacrum: spastic bladder with sphincter dyssynergia. Sacral or cauda equina: flaccid retention with overflow.", syndrome: "Overactive: antimuscarinic or β₃-agonist. Retention: catheterization.", imaging: "New retention + saddle numbness = cauda equina syndrome: emergency MRI.", pearl: "\"S2, 3, 4 keeps the bladder off the floor.\"" },
+        'ph-dysreflexia': { kind: 'sci', name: "Autonomic Dysreflexia", tag: "Emergency", tagClass: 'badge-arterial', segments: "Uncontrolled sympathetic surge in cord injury at or above T6.", branches: "A stimulus below the lesion (full bladder, bowel, pressure sore) triggers vasoconstriction that the brain cannot inhibit.", supplied: "Severe hypertension, pounding headache, flushing and sweating ABOVE the lesion, bradycardia.", syndrome: "Sit up, loosen clothing, empty the bladder and find the trigger; short-acting antihypertensive if needed.", imaging: "Usual blood pressure is low in these patients, so 150 systolic may already be a crisis.", pearl: "Check the catheter first." },
+        'ph-cst': { kind: 'sci', name: "Corticospinal Tract", tag: "Spinal Cord · Motor", tagClass: 'badge-arterial', segments: "Voluntary movement, especially of the hands.", branches: "Motor cortex → internal capsule → peduncle → pyramids (85–90% cross) → lateral corticospinal tract → anterior horn.", supplied: "Above the crossing: opposite-side weakness. Below: same side. UMN signs: spasticity, brisk reflexes, Babinski.", syndrome: "Spasticity: baclofen (GABA-B), tizanidine (α₂), botulinum toxin.", imaging: "Acute lesions can be flaccid at first (spinal shock).", pearl: "In the cord, arm fibers lie medial and leg fibers lateral." },
+        'ph-dcml': { kind: 'sci', name: "Dorsal Column–Medial Lemniscus", tag: "Spinal Cord · Sensory", tagClass: 'badge-venous', segments: "Vibration, position and fine touch.", branches: "Dorsal root ganglion → gracilis (legs, medial) and cuneatus (arms, lateral) → nuclei in the medulla → CROSSES there → medial lemniscus → VPL → cortex.", supplied: "Loss: sensory ataxia, positive Romberg sign. Cord lesion: same side.", syndrome: "–", imaging: "Romberg tests proprioception, not the cerebellum.", pearl: "Crosses in the medulla." },
+        'ph-stt': { kind: 'sci', name: "Spinothalamic Tract", tag: "Spinal Cord · Sensory", tagClass: 'badge-watershed', segments: "Pain, temperature and crude touch.", branches: "Dorsal root → synapse in the dorsal horn → CROSSES within 1–2 levels in the anterior commissure → up the opposite side → VPL → cortex.", supplied: "Cord lesion: loss on the opposite side, starting 1–2 levels below.", syndrome: "Opioids act at the dorsal horn; gabapentinoids bind the α₂δ Ca²⁺ channel subunit.", imaging: "Central cord cavity cuts crossing fibers: \"cape\" loss with normal vibration sense.", pearl: "Sacral fibers are outermost: \"sacral sparing\" suggests a lesion inside the cord." },
+        'ph-brownsequard': { kind: 'sci', name: "Brown-Séquard Syndrome", tag: "Cord Syndrome", tagClass: 'badge-arterial', segments: "Half of the cord is damaged.", branches: "Tracts cross at different levels, so signs split between the two sides.", supplied: "Same side: weakness (UMN) and loss of vibration/position. Opposite side: loss of pain/temperature from 1–2 levels below. At the level: LMN signs and full sensory loss.", syndrome: "Treat the cause: penetrating injury, tumor, MS, disc.", imaging: "Pure forms are rare; partial patterns are common.", pearl: "Lesion above T1 can add an ipsilateral Horner." },
+        'ph-central': { kind: 'sci', name: "Central Cord & Syringomyelia", tag: "Cord Syndrome", tagClass: 'badge-arterial', segments: "Damage begins at the center and spreads outward.", branches: "Crossing pain fibers go first, then anterior horns, then the inner (arm) corticospinal fibers.", supplied: "Cape-like pain and temperature loss, wasted hands; arms weaker than legs. Older adult: neck hyperextension.", syndrome: "Syrinx: treat the Chiari or tumor. Trauma: stabilize, consider decompression.", imaging: "Burns on the hands that the patient did not feel are a clue.", pearl: "Arms worse than legs = central cord." },
+        'ph-antcord': { kind: 'sci', name: "Anterior Cord Syndrome", tag: "Cord Syndrome", tagClass: 'badge-arterial', segments: "Infarction of the anterior two thirds of the cord.", branches: "Anterior spinal artery supplies both corticospinal and spinothalamic tracts; dorsal columns have the paired posterior arteries.", supplied: "Sudden paralysis with pain/temperature loss and retention below the level; vibration and position are spared.", syndrome: "Maintain blood pressure; treat aortic disease.", imaging: "MRI can be normal in the first hours; use DWI.", pearl: "Think of the aorta: dissection or aneurysm surgery (artery of Adamkiewicz, usually T9–L2, left)." },
+        'ph-scd': { kind: 'sci', name: "Posterior Cord: B12 Deficiency & Tabes", tag: "Cord Syndrome", tagClass: 'badge-venous', segments: "Dorsal columns fail; in B12 deficiency the lateral corticospinal tracts fail too.", branches: "B12 or copper deficiency, nitrous oxide use: myelin damage. Neurosyphilis (tabes): dorsal roots and columns.", supplied: "B12: tingling, ataxia, spasticity with absent ankle jerks and upgoing toes. Tabes: lightning pains, Argyll Robertson pupils.", syndrome: "B12 injections; stop nitrous oxide; copper; penicillin.", imaging: "Folate alone corrects the anemia while nerve damage continues.", pearl: "Low-normal B12: check methylmalonic acid (raised)." },
+        'ph-als': { kind: 'sci', name: "Motor Neuron Disease (ALS & SMA)", tag: "Cord Syndrome", tagClass: 'badge-arterial', segments: "Upper and/or lower motor neurons degenerate. Sensation is spared.", branches: "ALS: TDP-43 pathology; C9orf72, SOD1. SMA: loss of SMN1, anterior horn cells only.", supplied: "ALS: wasting and fasciculation together with brisk reflexes, bulbar weakness; eyes and sphincters spared until late.", syndrome: "ALS: riluzole, edaravone (availability varies), tofersen for SOD1, ventilation. SMA: nusinersen, risdiplam, gene therapy.", imaging: "Exclude cervical myelopathy and multifocal motor neuropathy, which are treatable.", pearl: "UMN + LMN signs in the same limb without sensory loss = ALS until proven otherwise." },
+        'ph-cauda': { kind: 'sci', name: "Cauda Equina vs. Conus Medullaris", tag: "Cord Syndrome", tagClass: 'badge-watershed', segments: "Cauda equina: nerve roots (LMN). Conus: end of the cord, about L1–L2 (mixed).", branches: "Large disc, tumor, abscess, hematoma.", supplied: "Cauda: severe root pain, uneven leg weakness, saddle numbness, late retention. Conus: sudden, symmetrical, early bladder failure, little pain.", syndrome: "Emergency MRI and surgical decompression.", imaging: "Do not wait for overflow incontinence: retention comes first.", pearl: "Ask about saddle numbness in every acute back pain." },
+        'ph-reflex': { kind: 'sci', name: "Stretch Reflex & Muscle Tone", tag: "Physiology · Motor", tagClass: 'badge-deep', segments: "Shortest reflex arc: one synapse.", branches: "Muscle spindle → Ia fiber → α-motor neuron of the same muscle, and an inhibitory interneuron to the opposite muscle. Golgi tendon organ (Ib) signals tension.", supplied: "LMN or sensory lesion: reflex lost. UMN lesion: brisk reflex, clonus, clasp-knife tone.", syndrome: "Baclofen, dantrolene (blocks RyR1 Ca²⁺ release).", imaging: "Spasticity depends on speed of stretch; rigidity does not.", pearl: "S1–2 ankle · L3–4 knee · C5–6 biceps · C7–8 triceps." },
+        'ph-cerebellum': { kind: 'sci', name: "Cerebellar Circuits", tag: "Physiology · Motor", tagClass: 'badge-deep', segments: "Compares planned with actual movement and corrects errors.", branches: "Mossy fibers → granule cells → Purkinje cells. Climbing fibers from the inferior olive teach. Purkinje cells are GABAergic and inhibit the deep nuclei.", supplied: "Hemisphere: same-side limb ataxia, intention tremor, dysdiadochokinesia. Vermis: truncal ataxia. Flocculonodular: nystagmus, imbalance.", syndrome: "Toxic: alcohol, phenytoin, lithium, cytarabine.", imaging: "Cerebellar signs are IPSILATERAL (the pathway crosses twice).", pearl: "Deep nuclei, lateral to medial: Dentate, Emboliform, Globose, Fastigial (\"Don't Eat Greasy Foods\")." },
+        'ph-bg': { kind: 'sci', name: "Basal Ganglia Loops", tag: "Physiology · Motor", tagClass: 'badge-violet', segments: "Select wanted movements and suppress unwanted ones.", branches: "Direct path (D1): GO. Indirect path (D2): STOP. GPi/SNr constantly inhibits the thalamus; dopamine favors movement through both paths.", supplied: "Too little movement: Parkinson disease. Too much: Huntington disease, hemiballism.", syndrome: "Levodopa, dopamine agonists; D2 blockers and VMAT2 inhibitors for excess movement; deep brain stimulation of STN or GPi.", imaging: "Antipsychotics and metoclopramide can cause parkinsonism.", pearl: "D1 = Direct = Do it. D2 inhibits the Indirect path." },
+        'ph-pd': { kind: 'sci', name: "Parkinson Disease", tag: "Circuit Disorder", tagClass: 'badge-violet', segments: "Loss of dopamine neurons in the substantia nigra pars compacta.", branches: "α-Synuclein aggregates (Lewy bodies). Less dopamine: weak direct path, overactive indirect path and STN.", supplied: "Bradykinesia plus rest tremor (4–6 Hz) or rigidity, usually one-sided at onset. Early: anosmia, constipation, REM sleep behavior disorder.", syndrome: "Levodopa/carbidopa, dopamine agonists, MAO-B and COMT inhibitors; DBS.", imaging: "Early falls, vertical gaze palsy, early autonomic failure or no levodopa response suggest PSP or MSA.", pearl: "Asymmetry supports true Parkinson disease." },
+        'ph-hd': { kind: 'sci', name: "Huntington Disease & Hemiballism", tag: "Circuit Disorder", tagClass: 'badge-violet', segments: "Huntington: CAG repeat in HTT (chromosome 4), caudate atrophy. Hemiballism: contralateral STN lesion, usually a lacunar stroke.", branches: "Loss of indirect-path neurons (GABA/enkephalin) or of STN drive releases the thalamus.", supplied: "Chorea, psychiatric change, dementia; anticipation, mainly through the father.", syndrome: "VMAT2 inhibitors (tetrabenazine, deutetrabenazine), antipsychotics.", imaging: "Late disease becomes rigid and slow.", pearl: "\"Caudate loses ACh and GABA\": CAG." },
+        'ph-cbf': { kind: 'sci', name: "Cerebral Blood Flow Control", tag: "Physiology · Circulation", tagClass: 'badge-arterial', segments: "About 50 mL/100 g/min; 15% of cardiac output for 2% of body weight.", branches: "Autoregulation keeps flow steady over a wide pressure range. CO₂ is the strongest dilator: ~3% flow change per mmHg. O₂ matters only below ~50 mmHg.", supplied: "Penumbra: ~10–20 mL/100 g/min, electrically silent but alive. Below ~10: infarction.", syndrome: "Acetazolamide dilates. Hyperventilation constricts (short-term bridge in herniation).", imaging: "Chronic hypertension shifts the curve right: \"normal\" pressure may be too low.", pearl: "CPP = MAP − ICP; target about 60–70 mmHg in severe head injury." },
+        'ph-sleep': { kind: 'sci', name: "Sleep Architecture", tag: "Physiology · Sleep", tagClass: 'badge-violet', segments: "Cycles of about 90 min. N3 dominates early in the night, REM later.", branches: "Orexin neurons keep us awake; VLPO (GABA) promotes sleep; the suprachiasmatic nucleus sets the clock; pontine neurons drive REM with muscle atonia.", supplied: "Narcolepsy type 1: orexin loss, cataplexy. N3: sleepwalking. REM: nightmares, REM behavior disorder.", syndrome: "Orexin antagonists (suvorexant), melatonin, modafinil, sodium oxybate.", imaging: "Benzodiazepines reduce N3 and REM.", pearl: "Acting out dreams can precede Parkinson disease or DLB by years." },
+        'ph-eeg': { kind: 'sci', name: "EEG Rhythms & Patterns", tag: "Physiology · Testing", tagClass: 'badge-violet', segments: "Summed synaptic potentials of cortical pyramidal cells.", branches: "Awake with eyes closed: alpha at the back of the head. Slowing means drowsiness or dysfunction.", supplied: "3 Hz spike-and-wave: absence. Hypsarrhythmia: infantile spasms. Triphasic waves: metabolic encephalopathy. 1 Hz periodic sharp waves: CJD. Temporal periodic discharges: HSV.", syndrome: "Ethosuximide (T-type Ca²⁺) for absence; valproate if other generalized seizures.", imaging: "A normal EEG between seizures does not exclude epilepsy.", pearl: "Fast to slow: Beta, Alpha, Theta, Delta (\"BATD\")." },
+        'ph-arousal': { kind: 'sci', name: "Consciousness & Arousal", tag: "Physiology · Sleep", tagClass: 'badge-violet', segments: "Needs the brainstem arousal system AND at least one working hemisphere.", branches: "Upper pons and midbrain → thalamus and basal forebrain → cortex, using ACh, NE, 5-HT, histamine, orexin.", supplied: "Coma: bilateral hemispheres, both thalami, or upper brainstem; or toxic/metabolic cause.", syndrome: "Give thiamine with or before glucose when deficiency is possible; naloxone if opioid signs.", imaging: "One-sided hemisphere stroke rarely causes coma unless there is shift.", pearl: "Reactive pupils in coma favor a metabolic cause." },
+        'nt-glu': { kind: 'sci', name: "Glutamate", tag: "Neurotransmitter · Excitatory", tagClass: 'badge-arterial', segments: "Main excitatory transmitter of the CNS.", branches: "Made from glutamine (glutaminase). Astrocytes clear it (EAAT2) and return glutamine.", supplied: "Excess: excitotoxicity in stroke, trauma, ALS, seizures. Anti-NMDA receptor encephalitis.", syndrome: "NMDA block: ketamine, memantine, phencyclidine. AMPA block: perampanel. Release: riluzole reduces.", imaging: "NMDA needs glutamate + glycine + depolarization that removes Mg²⁺.", pearl: "NMDA receptors pass Ca²⁺: the basis of learning and of injury." },
+        'nt-gaba': { kind: 'sci', name: "GABA", tag: "Neurotransmitter · Inhibitory", tagClass: 'badge-venous', segments: "Main inhibitory transmitter of the brain.", branches: "Glutamate → GABA by glutamic acid decarboxylase (GAD), needing vitamin B6.", supplied: "Low GABA: seizures, anxiety, stiff-person syndrome (anti-GAD65), alcohol withdrawal.", syndrome: "GABA-A (Cl⁻): benzodiazepines raise opening FREQUENCY, barbiturates DURATION. GABA-B (Gi): baclofen. Vigabatrin blocks breakdown.", imaging: "Isoniazid depletes B6: seizures that respond to pyridoxine.", pearl: "\"Frenzodiazepines\" frequency; \"barbidurates\" duration." },
+        'nt-gly': { kind: 'sci', name: "Glycine", tag: "Neurotransmitter · Inhibitory", tagClass: 'badge-venous', segments: "Main inhibitory transmitter of the spinal cord and brainstem.", branches: "Opens Cl⁻ channels; also a co-agonist at NMDA receptors.", supplied: "Startle disease (hyperekplexia), PERM (glycine receptor antibodies).", syndrome: "Strychnine blocks the receptor. Tetanus toxin blocks release.", imaging: "Strychnine: painful spasms with clear consciousness.", pearl: "Renshaw cells use glycine to calm motor neurons." },
+        'nt-ach': { kind: 'sci', name: "Acetylcholine", tag: "Neurotransmitter", tagClass: 'badge-deep', segments: "Basal nucleus of Meynert, pons, all motor neurons, all preganglionic and parasympathetic neurons.", branches: "Choline + acetyl-CoA by ChAT; broken down by AChE.", supplied: "Alzheimer and Lewy body disease: low. Delirium: relative deficit. Myasthenia: receptor loss.", syndrome: "Raise: donepezil, rivastigmine, galantamine. Block muscarinic: benztropine, oxybutynin.", imaging: "Anticholinergic drugs worsen confusion in older adults.", pearl: "Hot, dry, red, blind, mad = anticholinergic toxicity." },
+        'nt-da': { kind: 'sci', name: "Dopamine", tag: "Neurotransmitter · Monoamine", tagClass: 'badge-violet', segments: "Substantia nigra (movement) and ventral tegmental area (reward, cognition).", branches: "Tyrosine → L-DOPA (tyrosine hydroxylase, rate-limiting, needs BH₄) → dopamine (DOPA decarboxylase, needs B6).", supplied: "Low: Parkinson. Relative excess: psychosis. Pathways: nigrostriatal, mesolimbic, mesocortical, tuberoinfundibular (inhibits prolactin).", syndrome: "Levodopa, agonists, MAO-B and COMT inhibitors; D2 blockers; amphetamine, cocaine.", imaging: "Sudden withdrawal of dopaminergic drugs can cause a neuroleptic-malignant-like crisis.", pearl: "End product: homovanillic acid (HVA)." },
+        'nt-ne': { kind: 'sci', name: "Norepinephrine", tag: "Neurotransmitter · Monoamine", tagClass: 'badge-violet', segments: "Locus coeruleus (pons) and postganglionic sympathetic neurons.", branches: "Dopamine → norepinephrine by dopamine β-hydroxylase inside the vesicle (needs vitamin C and copper).", supplied: "Attention, arousal, pain control. Excess: pheochromocytoma, withdrawal states.", syndrome: "SNRIs, tricyclics, atomoxetine; clonidine (α₂) lowers release.", imaging: "MAO inhibitor + tyramine-rich food: hypertensive crisis.", pearl: "Metabolites: metanephrines, VMA." },
+        'nt-5ht': { kind: 'sci', name: "Serotonin (5-HT)", tag: "Neurotransmitter · Monoamine", tagClass: 'badge-violet', segments: "Raphe nuclei of the brainstem; most of the body's serotonin is in the gut.", branches: "Tryptophan → 5-HTP (tryptophan hydroxylase) → 5-HT; broken down by MAO-A to 5-HIAA.", supplied: "Mood, sleep, pain. Migraine involves 5-HT1B/1D and CGRP.", syndrome: "SSRIs; triptans (5-HT1B/1D agonists; avoid in coronary disease); ondansetron (5-HT3).", imaging: "Serotonin syndrome: CLONUS, hyperreflexia, fever, within hours. NMS: rigidity, low reflexes, over days.", pearl: "Clonus points to serotonin; lead-pipe rigidity to NMS." },
+        'nt-hist': { kind: 'sci', name: "Histamine & Orexin", tag: "Neurotransmitter · Arousal", tagClass: 'badge-watershed', segments: "Histamine: tuberomammillary nucleus. Orexin (hypocretin): lateral hypothalamus.", branches: "Both keep the cortex awake and stabilize the wake state.", supplied: "Orexin loss: narcolepsy type 1 (low CSF orexin, HLA-DQB1*06:02).", syndrome: "First-generation antihistamines sedate. Suvorexant blocks orexin. Pitolisant raises histamine.", imaging: "Cataplexy is triggered by emotion with preserved awareness.", pearl: "Orexin low in CSF confirms narcolepsy type 1." },
+        'nt-peptides': { kind: 'sci', name: "Neuropeptides (CGRP, Substance P, Opioids)", tag: "Neurotransmitter · Peptide", tagClass: 'badge-watershed', segments: "Made in the cell body, stored in dense-core vesicles, slow and long-acting.", branches: "CGRP dilates meningeal vessels. Substance P carries pain. Opioids act on Gi-coupled μ, κ, δ receptors.", supplied: "Migraine: CGRP rises in attacks.", syndrome: "CGRP antibodies and gepants; opioids; naloxone.", imaging: "Opioids for migraine raise the risk of medication-overuse headache.", pearl: "Small molecules are recycled at the synapse; peptides must be shipped from the soma." },
+        'bio-receptors': { kind: 'sci', name: "Ionotropic vs. Metabotropic Receptors", tag: "Receptors", tagClass: 'badge-deep', segments: "Ionotropic: ligand-gated channel, milliseconds. Metabotropic: G-protein-coupled, seconds to minutes.", branches: "Gq → PLC → IP₃/DAG → Ca²⁺. Gs → ↑cAMP. Gi → ↓cAMP and opens K⁺ channels.", supplied: "Receptor antibodies: AChR, NMDA, AMPA, GABA-B.", syndrome: "Most psychiatric and many neurological drugs act on GPCRs.", imaging: "5-HT3 is the only ionotropic serotonin receptor.", pearl: "Order α₁ α₂ β₁ β₂ M1 M2 M3 D1 D2 H1 H2 V1 V2 = \"QISS and QIQ till you're SIQ with SQS\"." },
+        'bio-channels': { kind: 'sci', name: "Channelopathies", tag: "Ion Channels", tagClass: 'badge-deep', segments: "Inherited or autoimmune faults in ion channels cause episodic symptoms.", branches: "Gain or loss of Na⁺, K⁺, Ca²⁺ or Cl⁻ channel function changes excitability.", supplied: "SCN1A: Dravet. KCNQ2: neonatal epilepsy. CACNA1A: hemiplegic migraine, episodic ataxia 2, SCA6. CLCN1: myotonia congenita. SCN4A: hyperkalemic periodic paralysis. RYR1: malignant hyperthermia.", syndrome: "Acetazolamide: episodic ataxia 2, periodic paralysis. Dantrolene: malignant hyperthermia.", imaging: "Na⁺ channel blockers can WORSEN Dravet syndrome.", pearl: "Attacks with normal findings in between: think channel." },
+        'bio-asm': { kind: 'sci', name: "Antiseizure Drug Targets", tag: "Pharmacology", tagClass: 'badge-watershed', segments: "Reduce excitation or raise inhibition.", branches: "Na⁺ channel: phenytoin, carbamazepine, lamotrigine, lacosamide. SV2A: levetiracetam. T-type Ca²⁺: ethosuximide. GABA-A: benzodiazepines, phenobarbital. Several: valproate, topiramate.", supplied: "Status epilepticus: benzodiazepine first, then levetiracetam, valproate or fosphenytoin.", syndrome: "Rash risk: lamotrigine, carbamazepine (test HLA-B*15:02 in people of Southeast Asian ancestry).", imaging: "Carbamazepine and phenytoin can worsen absence and myoclonic seizures.", pearl: "Valproate: avoid in pregnancy (neural tube defects, lower IQ)." },
+        'cell-neuron': { kind: 'sci', name: "Neuron & Axonal Transport", tag: "Cell Biology", tagClass: 'badge-deep', segments: "Soma with Nissl substance (rough ER), dendrites, axon. Nissl is absent from the axon.", branches: "Anterograde: kinesin. Retrograde: dynein. Microtubules are stabilized by tau.", supplied: "Retrograde travel: tetanus, rabies, herpes, polio. Vincristine and paclitaxel disrupt microtubules → neuropathy.", syndrome: "–", imaging: "Longest axons fail first: \"stocking-glove\" pattern.", pearl: "Kinesin Kicks out; Dynein Drags in." },
+        'cell-astro': { kind: 'sci', name: "Astrocytes", tag: "Glia", tagClass: 'badge-deep', segments: "Star-shaped support cells; marker GFAP.", branches: "Clear glutamate and K⁺, support the blood–brain barrier, store glycogen, carry AQP4 water channels on their end-feet, form scars.", supplied: "NMOSD attacks AQP4. Hepatic encephalopathy: swollen, Alzheimer type II astrocytes. Astrocytoma, glioblastoma.", syndrome: "–", imaging: "GFAP staining separates glial tumors from metastases.", pearl: "Astrocytes scar the CNS (gliosis); there is little collagen." },
+        'cell-oligo': { kind: 'sci', name: "Oligodendrocytes vs. Schwann Cells", tag: "Glia", tagClass: 'badge-deep', segments: "Oligodendrocyte: CNS, many axons. Schwann cell: PNS, one segment of one axon; neural crest origin.", branches: "Schwann cells guide regrowth after injury (bands of Büngner); oligodendrocytes do not.", supplied: "Oligodendrocyte: MS, PML (JC virus), leukodystrophies. Schwann: GBS, CMT, schwannoma (S100+).", syndrome: "–", imaging: "CN II is CNS myelin, so MS affects it.", pearl: "Peripheral axons regrow about 1 mm a day." },
+        'cell-microglia': { kind: 'sci', name: "Microglia", tag: "Glia", tagClass: 'badge-deep', segments: "Resident immune cells from yolk-sac precursors (mesoderm).", branches: "Prune synapses, clear debris, present antigen, release cytokines.", supplied: "HIV encephalitis: microglia fuse into multinucleated giant cells. TREM2 variants raise Alzheimer risk.", syndrome: "–", imaging: "The only major glia not from neuroectoderm.", pearl: "HIV lives in microglia." },
+        'cell-bbb': { kind: 'sci', name: "Blood–Brain Barrier", tag: "Barrier", tagClass: 'badge-deep', segments: "Endothelial tight junctions, basement membrane, pericytes and astrocyte end-feet.", branches: "Lipid-soluble molecules, O₂ and CO₂ pass. Glucose uses GLUT1; amino acids use carriers; P-glycoprotein pumps drugs out.", supplied: "Broken: vasogenic edema, contrast enhancement. GLUT1 deficiency: seizures, low CSF glucose; ketogenic diet helps.", syndrome: "L-DOPA crosses, dopamine does not: hence carbidopa.", imaging: "Circumventricular organs lack a barrier: area postrema, OVLT, posterior pituitary, median eminence.", pearl: "Vasogenic edema responds to steroids; cytotoxic edema does not." },
+        'cell-injury': { kind: 'sci', name: "Neuronal & Axonal Injury", tag: "Pathology", tagClass: 'badge-arterial', segments: "Ischemia: red neurons at 12–48 h, neutrophils, then macrophages (3–5 days), gliosis, cavity.", branches: "Axon cut: Wallerian degeneration distally, chromatolysis (swollen soma, displaced nucleus) proximally.", supplied: "Neurapraxia: block only, recovers. Axonotmesis: axon cut, sheath intact. Neurotmesis: complete, needs repair.", syndrome: "–", imaging: "Most sensitive to ischemia: hippocampal CA1, Purkinje cells, cortical layers 3 and 5.", pearl: "Brain infarcts liquefy; other organs coagulate." },
+        'cell-energy': { kind: 'sci', name: "Brain Energy Metabolism", tag: "Biochemistry", tagClass: 'badge-watershed', segments: "Uses about 20% of body O₂ and glucose; almost no reserve.", branches: "Glucose by GLUT1 (barrier) and GLUT3 (neurons). Ketones in fasting. Consciousness is lost within ~10 s of arrest.", supplied: "Hypoglycemia mimics stroke. Mitochondrial disease: MELAS, MERRF, Leigh, LHON.", syndrome: "Ketogenic diet for refractory epilepsy and GLUT1 deficiency.", imaging: "Always check glucose in stroke-like symptoms.", pearl: "MELAS: stroke-like lesions that ignore arterial territories." },
+        'pr-ad': { kind: 'sci', name: "Alzheimer Disease", tag: "Protein Disorder", tagClass: 'badge-violet', segments: "Extracellular Aβ plaques and intracellular tau tangles.", branches: "APP cut by β- then γ-secretase → Aβ42. Hyperphosphorylated tau → tangles; tau tracks symptoms better than plaque.", supplied: "Early: episodic memory loss, hippocampal and parietal atrophy. Genes: APP, PSEN1, PSEN2 (early); APOE ε4 (risk).", syndrome: "Cholinesterase inhibitors, memantine; anti-amyloid antibodies in selected early cases (risk: ARIA edema and bleeding, more with ε4).", imaging: "CSF: low Aβ42, high phospho-tau. Blood p-tau217 is increasingly used.", pearl: "Trisomy 21: extra APP gene, early Alzheimer." },
+        'pr-syn': { kind: 'sci', name: "Synucleinopathies", tag: "Protein Disorder", tagClass: 'badge-violet', segments: "Parkinson disease, dementia with Lewy bodies, multiple system atrophy.", branches: "α-Synuclein: Lewy bodies in neurons (PD, DLB); glial cytoplasmic inclusions in oligodendrocytes (MSA).", supplied: "DLB: fluctuations, visual hallucinations, parkinsonism, REM behavior disorder. MSA: early autonomic failure with ataxia or parkinsonism.", syndrome: "DLB: rivastigmine; cautious levodopa.", imaging: "DLB: severe sensitivity to antipsychotics.", pearl: "Dementia within one year of parkinsonism = DLB; later = Parkinson dementia." },
+        'pr-tau': { kind: 'sci', name: "Tauopathies & FTD", tag: "Protein Disorder", tagClass: 'badge-violet', segments: "PSP, corticobasal degeneration, Pick disease, chronic traumatic encephalopathy.", branches: "Abnormal tau in neurons and glia. FTD is about half tau, half TDP-43 (rarely FUS).", supplied: "FTD: personality or language change before memory. PSP: early falls, vertical gaze palsy. CBD: stiff apraxic limb, alien hand.", syndrome: "Supportive; SSRIs for behavior.", imaging: "Cholinesterase inhibitors do not help FTD.", pearl: "PSP midbrain atrophy = \"hummingbird\" sign." },
+        'pr-tdp': { kind: 'sci', name: "TDP-43 & ALS–FTD", tag: "Protein Disorder", tagClass: 'badge-violet', segments: "TDP-43 leaves the nucleus and clumps in the cytoplasm.", branches: "C9orf72 GGGGCC repeat expansion is the commonest genetic cause of ALS and FTD in people of European ancestry.", supplied: "Same family may have ALS, FTD or both.", syndrome: "Riluzole; tofersen for SOD1.", imaging: "SOD1 ALS usually lacks TDP-43 pathology.", pearl: "Ask about behavior change in ALS, and weakness in FTD." },
+        'pr-prion': { kind: 'sci', name: "Prion Disease (CJD)", tag: "Protein Disorder", tagClass: 'badge-arterial', segments: "Normal PrPᶜ misfolds into β-sheet-rich PrPˢᶜ, which converts more protein.", branches: "Mostly sporadic; also genetic (PRNP), acquired (variant, iatrogenic).", supplied: "Rapid dementia over weeks to months, startle myoclonus, ataxia.", syndrome: "No cure. Special instrument decontamination.", imaging: "MRI DWI: cortical ribbon, basal ganglia; pulvinar sign in variant CJD. CSF RT-QuIC is highly specific.", pearl: "Exclude treatable mimics first: autoimmune encephalitis." },
+        'gen-repeats': { kind: 'sci', name: "Trinucleotide Repeat Disorders", tag: "Genetics", tagClass: 'badge-watershed', segments: "Repeats expand between generations: earlier and worse (anticipation).", branches: "CAG: Huntington, SCA 1/2/3. CTG: myotonic dystrophy 1. GAA: Friedreich ataxia. CGG: fragile X.", supplied: "Friedreich: ataxia, lost reflexes, cardiomyopathy, diabetes (frataxin, recessive). Myotonic dystrophy: grip myotonia, cataract, heart block.", syndrome: "Omaveloxolone for Friedreich ataxia (age ≥16, where approved).", imaging: "Friedreich ataxia is recessive and shows little anticipation.", pearl: "CAG paternal, CTG and CGG maternal expansion." },
+        'gen-neurocut': { kind: 'sci', name: "Neurocutaneous Syndromes", tag: "Genetics", tagClass: 'badge-watershed', segments: "Inherited tumor-prone disorders of skin and nervous system.", branches: "NF1: neurofibromin, chr 17 (RAS). NF2: merlin, chr 22. TSC1/2: hamartin/tuberin (mTOR). VHL: chr 3. Sturge–Weber: GNAQ, not inherited.", supplied: "NF1: café-au-lait, Lisch nodules, optic glioma. NF2: bilateral vestibular schwannoma. TSC: seizures, ash-leaf spots, SEGA. VHL: hemangioblastoma, renal cancer.", syndrome: "mTOR inhibitors (TSC), MEK inhibitors (NF1), vigabatrin for infantile spasms in TSC, belzutifan (VHL).", imaging: "Sturge–Weber: port-wine stain in V1 area with seizures and glaucoma.", pearl: "NF1 = chromosome 17 (17 letters in \"von Recklinghausen\"); NF2 = 22." },
+        'gen-neuropathy': { kind: 'sci', name: "Inherited Nerve & Muscle Disease", tag: "Genetics", tagClass: 'badge-watershed', segments: "Faults in myelin, motor neuron or muscle membrane proteins.", branches: "CMT1A: PMP22 duplication. HNPP: PMP22 deletion. SMA: SMN1. Duchenne: dystrophin frameshift (X-linked). FSHD: DUX4.", supplied: "CMT: high arches, distal wasting. Duchenne: Gowers sign, large calves, high CK. HNPP: pressure palsies.", syndrome: "SMA: nusinersen, risdiplam, gene therapy. Duchenne: steroids, selected exon skipping.", imaging: "In-frame dystrophin mutation = Becker, milder.", pearl: "Same gene, opposite dose: PMP22 duplication (CMT1A) versus deletion (HNPP)." },
+        'met-b1': { kind: 'sci', name: "Thiamine (B1) & Wernicke–Korsakoff", tag: "Metabolic", tagClass: 'badge-watershed', segments: "Cofactor for pyruvate dehydrogenase, α-ketoglutarate dehydrogenase, transketolase.", branches: "Energy failure in mammillary bodies, medial thalamus, periaqueductal gray.", supplied: "Triad (often incomplete): confusion, eye movement palsy, ataxia. Korsakoff: amnesia with confabulation.", syndrome: "High-dose IV thiamine immediately.", imaging: "Glucose without thiamine can precipitate it. Not only alcohol: also vomiting, bariatric surgery, malnutrition.", pearl: "Treat on suspicion; do not wait for a level." },
+        'met-vitamins': { kind: 'sci', name: "Vitamins, Copper & Toxins", tag: "Metabolic", tagClass: 'badge-watershed', segments: "B6: too little OR too much causes neuropathy. B12 and copper: cord. E: ataxia like Friedreich. Niacin: dementia, diarrhea, dermatitis.", branches: "Cofactors for transmitters, myelin and antioxidant defense.", supplied: "Lead: wrist drop. Arsenic: painful neuropathy, Mees lines. Manganese: parkinsonism. Carbon monoxide: pallidal lesions.", syndrome: "Replace the deficiency; chelate selected metals.", imaging: "Excess zinc causes copper deficiency.", pearl: "Pyridoxine toxicity: pure sensory neuronopathy." },
+        'met-wilson': { kind: 'sci', name: "Wilson Disease & Leukodystrophies", tag: "Metabolic", tagClass: 'badge-watershed', segments: "Wilson: ATP7B, copper builds up in liver and lentiform nucleus. Leukodystrophies: enzyme faults in myelin.", branches: "Metachromatic: arylsulfatase A. Krabbe: galactocerebrosidase. Adrenoleukodystrophy: ABCD1, X-linked, very-long-chain fatty acids.", supplied: "Wilson: tremor (\"wing-beating\"), dystonia, psychiatric change, Kayser–Fleischer rings.", syndrome: "Penicillamine, trientine, zinc.", imaging: "Test ceruloplasmin in movement or psychiatric disorder with onset before about 40.", pearl: "Boy with behavior change and adrenal failure = adrenoleukodystrophy." },
+        'im-abs': { kind: 'sci', name: "Autoimmune Encephalitis", tag: "Neuroimmunology", tagClass: 'badge-arterial', segments: "Antibodies to surface proteins alter receptors directly and are usually treatable.", branches: "NMDAR (ovarian teratoma), LGI1 (hyponatremia, faciobrachial seizures), CASPR2, GABA-B (small cell lung cancer), AMPA.", supplied: "Subacute psychiatric change, seizures, movement disorder, autonomic instability.", syndrome: "Steroids, IVIG, plasma exchange, rituximab; remove the tumor.", imaging: "MRI and CSF may be normal. Test both serum and CSF.", pearl: "Young woman with psychosis, orofacial movements and seizures: look for a teratoma." },
+        'im-paraneo': { kind: 'sci', name: "Paraneoplastic Antibodies", tag: "Neuroimmunology", tagClass: 'badge-arterial', segments: "Antibodies to INTRACELLULAR antigens mark a T-cell attack.", branches: "Hu (ANNA-1): small cell lung cancer. Yo (PCA-1): ovary, breast. Ri: breast. Ma2: testis. CRMP5: small cell, thymoma.", supplied: "Hu: encephalomyelitis, sensory neuronopathy. Yo: cerebellar degeneration. Ri: opsoclonus–myoclonus.", syndrome: "Treat the cancer early; immunotherapy helps less.", imaging: "Neurological signs often come BEFORE the cancer is found.", pearl: "Surface antibody: better outlook. Intracellular antibody: worse." },
+        'im-demyel': { kind: 'sci', name: "Demyelination: MS, NMOSD, MOGAD", tag: "Neuroimmunology", tagClass: 'badge-arterial', segments: "MS: T- and B-cell driven. NMOSD: antibodies to aquaporin-4 on astrocytes. MOGAD: antibodies to MOG on myelin.", branches: "NMOSD damages astrocytes first through complement.", supplied: "MS: short cord lesions, oligoclonal bands. NMOSD: long cord lesions (≥3 segments), severe optic neuritis, hiccups or vomiting (area postrema).", syndrome: "MS: anti-CD20, natalizumab (PML risk), S1P modulators, interferon. NMOSD: complement, IL-6 or CD19/CD20 blockade.", imaging: "Some MS drugs worsen NMOSD: test AQP4 when atypical.", pearl: "Epstein–Barr virus infection precedes almost all MS." },
+        'im-gbs': { kind: 'sci', name: "Guillain–Barré Syndrome & CIDP", tag: "Neuroimmunology", tagClass: 'badge-arterial', segments: "Immune attack on peripheral myelin (AIDP) or axon (AMAN).", branches: "Molecular mimicry: Campylobacter lipooligosaccharide resembles gangliosides (GM1; GQ1b in Miller Fisher).", supplied: "Ascending weakness, lost reflexes, back pain, autonomic swings; peak within 4 weeks. CIDP: progresses beyond 8 weeks.", syndrome: "IVIG or plasma exchange. Steroids help CIDP, NOT GBS.", imaging: "Measure vital capacity: <20 mL/kg or falling fast = intensive care.", pearl: "CSF: high protein, normal cells (may be normal in week 1)." }
       };
 
-      /* ---------- QUIZ DATA (34 QUESTIONS) ---------- */
+      /* ---------- QUIZ DATA (48 QUESTIONS) ---------- */
       const QUIZ = [
         { cat:'arterial', q:'A 68-year-old man develops acute contralateral leg weakness (greater than arm), urinary incontinence, and profound abulia. Which artery is most likely occluded?', opts:['MCA superior division','Anterior cerebral artery (ACA)','MCA inferior division','Posterior cerebral artery (PCA)'], ans:1, exp:'ACA supplies the medial frontal/parietal paracentral lobule (leg > arm) and medial frontal cortex (abulia, urinary incontinence).', targetTab:'territories', targetId:'terr-aca' },
         { cat:'arterial', q:'A patient presents with fluent, nonsensical speech (Wernicke\'s aphasia) and impaired comprehension, with NO limb weakness. Which vessel is most likely affected?', opts:['Dominant MCA superior division','Dominant MCA stem (M1)','Dominant MCA inferior division','ACA A2 segment'], ans:2, exp:'Dominant MCA inferior division supplies Wernicke\'s area (superior/middle temporal) while sparing the primary motor cortex.', targetTab:'territories', targetId:'terr-mca-inf' },
@@ -2763,7 +2960,21 @@
         { cat:'imaging', img:'dwi', q:'DWI is on the left and ADC on the right. What does this combination mean?', opts:['T2 shine-through','Vasogenic edema','True restricted diffusion: acute infarct','Old infarct'], ans:2, exp:'Bright on DWI and dark on ADC is true restriction. T2 shine-through would also be bright on ADC.', targetTab:'imaging', targetSub:'im-cases', targetId:'im-infarct' },
         { cat:'imaging', img:'cvt', q:'A postpartum woman has headache and a seizure. This is a CT with contrast. What is the sign?', opts:['Dense MCA sign','Empty delta sign','Insular ribbon sign','Dural tail sign'], ans:1, exp:'Enhancing dura around a non-enhancing clot in the superior sagittal sinus forms the empty delta. Confirm with CTV or MRV.', targetTab:'imaging', targetSub:'im-cases', targetId:'sss' },
         { cat:'imaging', img:'ms', q:'A 29-year-old had optic neuritis and now has leg numbness. What best describes these FLAIR lesions?', opts:['Lacunar infarcts','Metastases','Periventricular demyelination (Dawson fingers)','Transependymal edema'], ans:2, exp:'Ovoid lesions at right angles to the ventricles are typical of multiple sclerosis.', targetTab:'imaging', targetSub:'im-cases', targetId:'im-ms' },
-        { cat:'imaging', img:'tumor', q:'New seizures at age 62. This is T1 with contrast. Which diagnosis best fits a thick, irregular ring with surrounding edema?', opts:['Arachnoid cyst','Glioblastoma','Acute infarct','Colloid cyst'], ans:1, exp:'A thick irregular enhancing ring suggests glioblastoma. Metastasis and abscess stay on the list: DWI helps, because pus restricts.', targetTab:'imaging', targetSub:'im-cases', targetId:'im-ring' }
+        { cat:'imaging', img:'tumor', q:'New seizures at age 62. This is T1 with contrast. Which diagnosis best fits a thick, irregular ring with surrounding edema?', opts:['Arachnoid cyst','Glioblastoma','Acute infarct','Colloid cyst'], ans:1, exp:'A thick irregular enhancing ring suggests glioblastoma. Metastasis and abscess stay on the list: DWI helps, because pus restricts.', targetTab:'imaging', targetSub:'im-cases', targetId:'im-ring' },
+        { cat:'physio', q:"A sample from a person poisoned by puffer fish shows block of voltage-gated Na⁺ channels. Which phase of the action potential is lost?", opts:["Resting potential", "Rapid upstroke", "Repolarization", "After-hyperpolarization"], ans:1, exp:"Tetrodotoxin blocks fast Na⁺ channels, so no upstroke develops. The resting potential, set mainly by K⁺, stays normal.", targetTab:'pns', targetSub:'pn-ap', targetId:'ph-ap' },
+        { cat:'physio', q:"A patient has slow conduction velocities, long distal latencies and temporal dispersion. What is the main process?", opts:["Axonal loss", "Demyelination", "Myopathy", "Small-fiber neuropathy"], ans:1, exp:"Velocity and latency reflect myelin. Axonal loss mainly lowers amplitude.", targetTab:'pns', targetSub:'pn-ncs', targetId:'ph-ncs' },
+        { cat:'physio', q:"Proximal weakness and dry mouth. The muscle response more than doubles after brief exercise. Antibodies target which structure?", opts:["Postsynaptic ACh receptor", "MuSK", "Presynaptic P/Q-type Ca²⁺ channel", "Acetylcholinesterase"], ans:2, exp:"This is Lambert–Eaton syndrome. Look for small cell lung cancer.", targetTab:'pns', targetSub:'pn-nmj', targetId:'ph-lems' },
+        { cat:'physio', q:"After a stab wound, a man has right leg weakness, loss of vibration sense on the right and loss of pain sense on the left. Where is the lesion?", opts:["Left half of the thoracic cord", "Right half of the thoracic cord", "Central cord", "Anterior cord"], ans:1, exp:"Brown-Séquard: motor and vibration loss on the lesion side, pain loss on the opposite side.", targetTab:'cns', targetSub:'cs-cord', targetId:'ph-brownsequard' },
+        { cat:'physio', q:"Sudden wild flinging of the left arm in a man with hypertension. Which structure is damaged?", opts:["Left caudate", "Right subthalamic nucleus", "Left substantia nigra", "Right red nucleus"], ans:1, exp:"Contralateral subthalamic nucleus damage removes drive to GPi, releasing the thalamus: hemiballism.", targetTab:'cns', targetSub:'cs-bg', targetId:'ph-hd' },
+        { cat:'physio', q:"A ventilated patient with raised ICP is briefly hyperventilated. How does this lower ICP?", opts:["It raises cerebral blood flow", "Low CO₂ constricts cerebral vessels and reduces blood volume", "It lowers CSF production", "It opens the blood–brain barrier"], ans:1, exp:"Low PaCO₂ constricts vessels. It is only a bridge, because too much constriction causes ischemia.", targetTab:'cns', targetSub:'cs-cbf', targetId:'ph-cbf' },
+        { cat:'physio', q:"A woman with a T4 cord injury has a pounding headache, BP 210/110, heart rate 48 and a flushed face. What comes first?", opts:["IV β-blocker", "Sit her up and check for a blocked catheter", "CT head", "Lay her flat"], ans:1, exp:"Autonomic dysreflexia: remove the trigger, most often a full bladder.", targetTab:'pns', targetSub:'pn-ans', targetId:'ph-dysreflexia' },
+        { cat:'physio', q:"A child has brief staring spells many times a day. EEG shows 3 Hz spike-and-wave. Which channel does the first-line drug block?", opts:["Na⁺ channel", "T-type Ca²⁺ channel", "AMPA receptor", "K⁺ channel"], ans:1, exp:"Ethosuximide blocks thalamic T-type Ca²⁺ channels in childhood absence epilepsy.", targetTab:'cns', targetSub:'cs-sleep', targetId:'ph-eeg' },
+        { cat:'bio', q:"Which enzyme is the rate-limiting step in dopamine synthesis?", opts:["DOPA decarboxylase", "Tyrosine hydroxylase", "Dopamine β-hydroxylase", "MAO-B"], ans:1, exp:"Tyrosine hydroxylase converts tyrosine to L-DOPA and needs BH₄. Giving levodopa bypasses this step.", targetTab:'neurochem', targetSub:'nc-nt', targetId:'nt-da' },
+        { cat:'bio', q:"A patient taking an SSRI and tramadol has fever, agitation and clonus within hours. Most likely diagnosis?", opts:["Neuroleptic malignant syndrome", "Serotonin syndrome", "Malignant hyperthermia", "Anticholinergic toxicity"], ans:1, exp:"Clonus, hyperreflexia and rapid onset suggest serotonin syndrome. NMS develops over days with rigidity.", targetTab:'neurochem', targetSub:'nc-nt', targetId:'nt-5ht' },
+        { cat:'bio', q:"A 24-year-old woman has new psychosis, seizures and rhythmic mouth movements. Which antibody and tumor fit?", opts:["Anti-Yo and breast cancer", "Anti-NMDA receptor and ovarian teratoma", "Anti-Hu and lung cancer", "Anti-AQP4 and thymoma"], ans:1, exp:"Anti-NMDA receptor encephalitis is treatable: immunotherapy plus removal of the teratoma.", targetTab:'molecular', targetSub:'mo-immune', targetId:'im-abs' },
+        { cat:'bio', q:"Rapidly progressive dementia with myoclonus. DWI shows a bright cortical ribbon. Which protein is misfolded?", opts:["α-Synuclein", "TDP-43", "Prion protein", "Huntingtin"], ans:2, exp:"Creutzfeldt–Jakob disease. CSF RT-QuIC is highly specific.", targetTab:'molecular', targetSub:'mo-protein', targetId:'pr-prion' },
+        { cat:'bio', q:"A man after bariatric surgery is confused, with nystagmus and ataxia. What should be given first?", opts:["IV glucose alone", "IV thiamine", "Oral vitamin B12", "Steroids"], ans:1, exp:"Wernicke encephalopathy. Glucose without thiamine can make it worse.", targetTab:'molecular', targetSub:'mo-metab', targetId:'met-b1' },
+        { cat:'bio', q:"A CMT1A patient and a patient with recurrent pressure palsies have changes in the same gene. Which one?", opts:["SMN1", "PMP22", "MPZ", "DMD"], ans:1, exp:"PMP22 duplication causes CMT1A; deletion causes HNPP.", targetTab:'molecular', targetSub:'mo-genes', targetId:'gen-neuropathy' }
       ];
 
       /* ---------- HELPERS ---------- */
@@ -2777,21 +2988,49 @@
         const isDark = html.getAttribute('data-theme') === 'dark';
         html.setAttribute('data-theme', isDark ? 'light' : 'dark');
         $('#themeIcon').textContent = isDark ? '☾' : '☀';
-        $('#themeText').textContent = isDark ? 'Dark' : 'Light';
       });
 
       /* ---------- RECALL / HIDE LABELS ---------- */
       const recallToggle = $('#recallToggle');
       recallToggle.addEventListener('click', () => {
         recallToggle.classList.toggle('active');
-        document.body.classList.toggle('recall-mode');
+        recallToggle.setAttribute('aria-pressed', document.body.classList.toggle('recall-mode'));
       });
 
       /* ---------- TAB NAVIGATION ---------- */
       function switchTab(tabId) {
         $$('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
         $$('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabId));
+        $$('.side-subs').forEach(s => s.classList.toggle('open', s.dataset.for === tabId));
+        $$('.tab-btn').forEach(b => b.dataset.tab === tabId ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+        closeMenu();
+        closeInspector();
+        window.scrollTo(0, 0);
       }
+
+      /* ---------- LEFT SIDEBAR ---------- */
+      const sidebar = $('#sidebar'), backdrop = $('#backdrop'), menuBtn = $('#menuBtn');
+      const setMenu = open => { sidebar.classList.toggle('open', open); backdrop.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); };
+      function closeMenu() { setMenu(false); }
+      menuBtn.addEventListener('click', () => setMenu(!sidebar.classList.contains('open')));
+      backdrop.addEventListener('click', closeMenu);
+      const SECTIONS = [];
+      $$('.tab-btn').forEach(tab => {
+        const subs = $$('#tab-' + tab.dataset.tab + ' .sub-tab-btn');
+        const subject = tab.textContent.trim();
+        SECTIONS.push({ tab: tab.dataset.tab, name: subject, parent: 'Subject' });
+        if (!subs.length) return;
+        const box = document.createElement('div'); box.className = 'side-subs'; box.dataset.for = tab.dataset.tab;
+        subs.forEach(s => {
+          const b = document.createElement('button'); b.className = 'side-sub' + (s.classList.contains('active') ? ' active' : ''); b.dataset.sideSub = s.dataset.sub; b.textContent = s.textContent;
+          b.addEventListener('click', () => { s.click(); closeMenu(); window.scrollTo(0, 0); });
+          box.append(b); SECTIONS.push({ tab: tab.dataset.tab, sub: s.dataset.sub, name: s.textContent, parent: subject });
+        });
+        tab.after(box);
+        const group = subs[0].closest('.sub-tabs'), title = document.createElement('h2');
+        title.className = 'section-title'; title.textContent = subs.find(s => s.classList.contains('active')).textContent; group.before(title);
+      });
+      $$('[data-go]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.go)));
       $$('.tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
 
       /* ---------- SUB-TABS ---------- */
@@ -2802,6 +3041,9 @@
           btn.addEventListener('click', () => {
             btns.forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
+            btn.scrollIntoView({ block: 'nearest', inline: 'center' });
+            $('.section-title', card).textContent = btn.textContent;
+            btns.forEach(b => $(`[data-side-sub="${b.dataset.sub}"]`).classList.toggle('active', b === btn));
             $$('.sub-panel', card).forEach(p => p.classList.remove('active'));
             const target = $('#sub-' + btn.dataset.sub);
             if (target) target.classList.add('active');
@@ -2822,6 +3064,7 @@
         phys: ['Key Numbers', 'How It Works', 'Purpose / Compensation', 'Clinical Effect'],
         img: ['Where to Find It', 'On CT', 'On MRI', 'Lesions to Look For'],
         nerve: ['Origin, Course & Exit', 'Nuclei, Fibers & Branches', 'Function & Targets', 'Signs of a Lesion'],
+        sci: ['What It Is', 'How It Works', 'Clinical Link', 'Drugs & Treatment'],
         path: ['Mechanism', 'Causes & Associations', 'Clinical Picture', 'Management']
       };
       const inspector = $('#inspector');
@@ -2839,22 +3082,25 @@
             </div>
             <button class="inspector-close" id="closeInspector" aria-label="Close">×</button>
           </div>
+          <div class="ins-callout ins-pearl"><strong>High yield:</strong> ${item.pearl}</div>
           <div class="ins-section"><div class="ins-label">${labels[0]}</div><p class="ins-text">${item.segments}</p></div>
           <div class="ins-section"><div class="ins-label">${labels[1]}</div><p class="ins-text">${item.branches}</p></div>
           <div class="ins-section"><div class="ins-label">${labels[2]}</div><p class="ins-text">${item.supplied}</p></div>
           <div class="ins-section"><div class="ins-label">${labels[3]}</div><p class="ins-text">${item.syndrome}</p></div>
           ${EXTRA_FIELDS.filter(([k]) => item[k]).map(([k, l]) => `<div class="ins-section"><div class="ins-label">${l}</div><p class="ins-text">${item[k]}</p></div>`).join('')}
-          <div class="ins-callout pitfall"><strong>Imaging Note / Pitfall:</strong> ${item.imaging}</div>
-          <div class="ins-callout"><strong>High-Yield Pearl:</strong> ${item.pearl}</div>
+          <div class="ins-callout pitfall"><strong>${item.kind === 'sci' ? 'Watch out' : 'Imaging / pitfall'}:</strong> ${item.imaging}</div>
         `;
         inspector.classList.add('mobile-open');
+        inspector.scrollTop = 0;
+        $('#workspace').classList.add('with-inspector');
         const closeBtn = $('#closeInspector');
-        if (closeBtn) closeBtn.addEventListener('click', () => inspector.classList.remove('mobile-open'));
+        if (closeBtn) closeBtn.addEventListener('click', closeInspector);
       }
 
       document.addEventListener('keydown', e => {
-        if (e.key === 'Escape') inspector.classList.remove('mobile-open');
+        if (e.key === 'Escape') { closeInspector(); closeMenu(); }
       });
+      function closeInspector() { inspector.classList.remove('mobile-open'); $('#workspace').classList.remove('with-inspector'); }
 
       /* Global click delegation for data-select */
       document.addEventListener('click', e => {
@@ -2889,19 +3135,26 @@
         const matches = Object.entries(DB).filter(([_, v]) =>
           (v.name + ' ' + v.segments + ' ' + v.branches + ' ' + v.syndrome + ' ' + v.pearl + ' ' + (v.kind ? v.tag + ' ' + v.supplied + ' ' + (v.causes || '') : '')).toLowerCase().includes(q)
         ).sort((a, b) => b[1].name.toLowerCase().includes(q) - a[1].name.toLowerCase().includes(q)).slice(0, 8);
-        if (!matches.length) {
+        const secs = SECTIONS.filter(s => (s.name + ' ' + s.parent).toLowerCase().includes(q) && s.name.toLowerCase().includes(q)).slice(0, 4);
+        if (!matches.length && !secs.length) {
           searchResults.innerHTML = '<div class="search-item"><span class="search-item-meta">No matching structures found.</span></div>';
         } else {
-          searchResults.innerHTML = matches.map(([id, v]) => `
+          searchResults.innerHTML = secs.map(s => `
+            <div class="search-item" data-sec-tab="${s.tab}" data-sec-sub="${s.sub || ''}">
+              <span><strong>${s.name}</strong><div class="search-item-meta">${s.parent}</div></span>
+              <span class="badge badge-violet">Section</span>
+            </div>`).join('') + matches.map(([id, v]) => `
             <div class="search-item" data-search-id="${id}">
               <span><strong>${v.name}</strong><div class="search-item-meta">${v.tag}</div></span>
-              <span class="badge ${v.tagClass}">Jump</span>
+              <span class="badge ${v.tagClass}">Open</span>
             </div>
           `).join('');
         }
         searchResults.classList.add('open');
       });
       searchResults.addEventListener('click', e => {
+        const sec = e.target.closest('[data-sec-tab]');
+        if (sec) { switchTab(sec.dataset.secTab); if (sec.dataset.secSub) switchSub(sec.dataset.secSub); searchResults.classList.remove('open'); searchInput.value = ''; return; }
         const item = e.target.closest('[data-search-id]');
         if (!item) return;
         openInspector(item.dataset.searchId);
@@ -2949,7 +3202,7 @@
         acha: ['nuc-plic', 'nuc-gp'],
         percheron: ['nuc-thal-l', 'nuc-thal-r']
       };
-      function highlightPerforator(key) {
+      function highlightPerforator(key, quiet) {
         const all = ['nuc-caudate-l', 'nuc-caudate-r', 'nuc-alic', 'nuc-plic', 'nuc-putamen', 'nuc-gp', 'nuc-thal-l', 'nuc-thal-r'];
         all.forEach(id => {
           const el = $('#' + id);
@@ -2959,7 +3212,7 @@
           const el = $('#' + id);
           if (el) el.setAttribute('fill', key === 'percheron' ? 'var(--violet-soft)' : 'var(--deep-soft)');
         });
-        openInspector(key);
+        if (!quiet) openInspector(key);
       }
       $$('#perfButtons .pill').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -3194,10 +3447,206 @@
       });
       $('#restartQuizBtn').addEventListener('click', () => { qIdx = 0; score = 0; answered = 0; streak = 0; renderQuiz(); });
 
+      /* ============================================================
+         PHYSIOLOGY & BIOSCIENCE LABS
+      ============================================================ */
+      const onPick = (id, fn) => {
+        const btns = $$(`#${id} .pill`);
+        const run = k => { btns.forEach(b => b.classList.toggle('active', b.dataset.k === k)); fn(k); };
+        btns.forEach(b => b.addEventListener('click', () => run(b.dataset.k)));
+        run(btns[0].dataset.k);
+      };
+      const onSlide = (ids, fn) => { ids.forEach(i => $('#' + i).addEventListener('input', fn)); fn(); };
+      const num = id => Number($('#' + id).value);
+      const axes = (xl, yl) => `<path d="M44,12 V212 H408" fill="none" stroke="var(--border-strong)" stroke-width="1.5"/><text x="226" y="244" text-anchor="middle" class="ax">${xl}</text><text x="12" y="112" text-anchor="middle" class="ax" transform="rotate(-90 12 112)">${yl}</text>`;
+      const linePath = pts => 'M' + pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' L');
+
+      /* Action potential: classic Hodgkin-Huxley squid axon, 1 ms current pulses */
+      function simAP(I, na, k, gap) {
+        let V = -65, m = .053, h = .596, n = .318; const dt = .01, out = [];
+        const ex = (x, y) => Math.abs(x) < 1e-6 ? y : x / (1 - Math.exp(-x / y));
+        for (let s = 0; s <= 4000; s++) {
+          const t = s * dt, on = (t >= 3 && t < 4) || (gap > 0 && t >= 3 + gap && t < 4 + gap);
+          const am = .1 * ex(V + 40, 10), bm = 4 * Math.exp(-(V + 65) / 18), ah = .07 * Math.exp(-(V + 65) / 20), bh = 1 / (1 + Math.exp(-(V + 35) / 10)), an = .01 * ex(V + 55, 10), bn = .125 * Math.exp(-(V + 65) / 80);
+          m += dt * (am * (1 - m) - bm * m); h += dt * (ah * (1 - h) - bh * h); n += dt * (an * (1 - n) - bn * n);
+          V += dt * ((on ? I : 0) - 120 * na * m ** 3 * h * (V - 50) - 36 * k * n ** 4 * (V + 77) - .3 * (V + 54.4));
+          if (s % 10 === 0) out.push([t, V]);
+        }
+        return out;
+      }
+      onSlide(['apI', 'apNa', 'apK', 'ap2'], () => {
+        const I = num('apI'), na = num('apNa'), k = num('apK'), g = num('ap2');
+        $('#apIO').textContent = I + ' µA/cm²'; $('#apNaO').textContent = na + '%'; $('#apKO').textContent = k + '%'; $('#ap2O').textContent = g ? g + ' ms' : 'off';
+        const d = simAP(I, na / 100, k / 100, g), X = t => 44 + t * 9.1, Y = v => 212 - (Math.max(-95, Math.min(60, v)) + 95) * 200 / 155;
+        let spikes = 0, up = false; d.forEach(([, v]) => { if (v > 0 && !up) { spikes++; up = true; } if (v < -30) up = false; });
+        const pk = Math.max(...d.map(p => p[1])), wide = d.filter(p => p[1] > -30).length * .1;
+        $('#apPlot').innerHTML = axes('Time (0–40 ms)', 'Membrane voltage (mV)') + [50, 0, -55, -90].map(v => `<text x="40" y="${Y(v) + 3}" text-anchor="end" class="ax">${v}</text><path d="M44,${Y(v)} H408" stroke="var(--border)" stroke-dasharray="${v === -55 ? '5 4' : '1 5'}"/>`).join('') + `<text x="404" y="${Y(-55) - 4}" text-anchor="end" class="ax">approx. threshold</text>` + [3, g ? 3 + g : 0].filter(Boolean).map(t => `<path d="M${X(t)},208 h9" stroke="var(--watershed)" stroke-width="6"/>`).join('') + `<path d="${linePath(d.map(p => [X(p[0]), Y(p[1])]))}" fill="none" stroke="var(--deep)" stroke-width="2.5"/>`;
+        let t;
+        if (na < 40 && !spikes) t = '<strong>No spike: Na⁺ channels blocked.</strong> This is how local anesthetics, tetrodotoxin and (partly) antiseizure drugs work.';
+        else if (!spikes) t = '<strong>Below threshold.</strong> Only a small local response. Raise the stimulus: the spike then appears all at once.';
+        else if (g && spikes > 1) t = `<strong>${spikes} spikes.</strong> The second pulse came late enough: Na⁺ channels had recovered.`;
+        else if (g) t = '<strong>Second pulse failed.</strong> It fell in the refractory period. Try a longer gap or a stronger stimulus.';
+        else if (spikes > 1) t = '<strong>Repetitive firing.</strong> The changed channel balance makes the membrane unstable, as in a hyperexcitable nerve.';
+        else if (k < 60) t = `<strong>Prolonged spike (${wide.toFixed(1)} ms above −30 mV).</strong> Fewer K⁺ channels means slow repolarization. K⁺ channel blockers use this to push current through damaged myelin.`;
+        else t = `<strong>One full spike, peak ${pk.toFixed(0)} mV.</strong> Increase the stimulus: the height barely changes (all-or-none).`;
+        $('#apInfo').innerHTML = t + ' <span class="fine">Model: squid axon at 6 °C; human nerve is faster.</span>';
+      });
+      onSlide(['rmK', 'rmNaO'], () => {
+        const K = num('rmK'), Na = num('rmNaO'), E = r => 61.5 * Math.log10(r);
+        const vm = E((K + .04 * Na + .45 * 7) / (140 + .04 * 12 + .45 * 110));
+        $('#rmKO').textContent = K.toFixed(1) + ' mmol/L'; $('#rmNaOO').textContent = Na + ' mmol/L';
+        $('#rmEk').textContent = E(K / 140).toFixed(0) + ' mV'; $('#rmNa').textContent = '+' + E(Na / 12).toFixed(0) + ' mV'; $('#rmVm').textContent = vm.toFixed(0) + ' mV';
+        $('#rmInfo').innerHTML = K < 3 ? '<strong>Low K⁺:</strong> the cell is hyperpolarized and harder to excite: weakness, cramps, U waves.' : K > 6 ? '<strong>High K⁺:</strong> the cell is depolarized. Na⁺ channels stay inactivated: weakness and dangerous arrhythmia. Give calcium to protect the heart.' : Na < 125 ? '<strong>Low Na⁺:</strong> resting voltage hardly moves. The danger is water entering brain cells: confusion, seizures. Correct slowly to avoid osmotic demyelination.' : '<strong>Near normal.</strong> Notice that K⁺ moves the resting voltage far more than Na⁺ does.';
+      });
+
+      /* Nerve conduction */
+      const NCS = {
+        normal: { d: [3.4, 10, 1], p: [7.2, 9.6, 1], t: '<strong>Normal:</strong> tall, compact responses at both sites.' },
+        demy: { d: [6.4, 7, 1.7], p: [15.6, 3.8, 2.9], t: '<strong>Demyelination:</strong> late, slow and spread out (temporal dispersion). Think GBS (AIDP), CIDP, CMT1.' },
+        axon: { d: [3.9, 2, 1], p: [8.2, 1.9, 1], t: '<strong>Axonal loss:</strong> small responses at both sites, speed nearly normal. Think diabetes, toxins, vasculitis.' },
+        block: { d: [3.5, 9.5, 1], p: [8.4, 3, 1.05], t: '<strong>Conduction block:</strong> normal at the wrist, clearly smaller from the elbow. Focal demyelination: entrapment, multifocal motor neuropathy.' }
+      };
+      onPick('ncsPick', k => {
+        const N = NCS[k], w = (c, y0) => { const pts = []; for (let t = 0; t <= 30; t += .15) { const u = (t - c[0]) / (2.1 * c[2]); const v = t < c[0] ? 0 : u < 3 ? Math.sin(Math.PI * u) * (u < 1 ? 1 : .45 * Math.exp(-(u - 1) * 1.6)) : 0; pts.push([44 + t * 12.1, y0 - v * c[1] * 7]); } return linePath(pts); };
+        const cv = 220 / (N.p[0] - N.d[0]);
+        $('#ncsPlot').innerHTML = `<g>${axes('Time (0–30 ms)', '')}</g><text x="404" y="30" text-anchor="end" class="ax b">Wrist</text><text x="404" y="130" text-anchor="end" class="ax b">Elbow</text><path d="${w(N.d, 98)}" fill="none" stroke="var(--deep)" stroke-width="2.5"/><path d="${w(N.p, 190)}" fill="none" stroke="var(--venous)" stroke-width="2.5"/>` + [[N.d[0], 98], [N.p[0], 190]].map(a => `<path d="M${44 + a[0] * 12.1},${a[1] - 12} v24" stroke="var(--arterial)" stroke-width="2"/>`).join('');
+        $('#ncsVals').innerHTML = `<div><span>Distal latency</span><b>${N.d[0].toFixed(1)} ms</b></div><div><span>Amplitude</span><b>${N.d[1]} mV</b></div><div><span>Velocity</span><b>${cv.toFixed(0)} m/s</b></div>`;
+        $('#ncsInfo').innerHTML = N.t + ' <span class="fine">Typical limits: latency &lt;4.4 ms, amplitude &gt;4 mV, velocity &gt;49 m/s.</span>';
+      });
+      onSlide(['spD'], () => {
+        const d = num('spD'), m = d * 6, u = Math.sqrt(d) * 1.7; $('#spDO').textContent = d + ' µm';
+        $('#spM').style.width = Math.min(100, m / 1.2) + '%'; $('#spU').style.width = Math.max(1, u / 1.2) + '%'; $('#spMv').textContent = m.toFixed(0) + ' m/s'; $('#spUv').textContent = u.toFixed(1) + ' m/s';
+      });
+
+      /* Neuromuscular junction */
+      const NMJ = {
+        normal: [0, 1, '<strong>Normal:</strong> each step works, and extra ACh gives a wide safety margin.'],
+        lems: [2, .35, '<strong>Lambert–Eaton:</strong> antibodies block Ca²⁺ entry, so little ACh is released. Repeated use builds Ca²⁺ and strength improves briefly.'],
+        bot: [3, .08, '<strong>Botulinum toxin:</strong> cuts SNARE proteins; vesicles cannot fuse. Descending flaccid paralysis with dilated pupils.'],
+        mg: [4, 1, '<strong>Myasthenia gravis:</strong> ACh is released normally but receptors are blocked or lost. Weakness grows with use.'],
+        op: [6, 2.4, '<strong>Organophosphate:</strong> AChE is blocked, ACh piles up. Secretions, small pupils, twitching, then paralysis.'],
+        roc: [4, 1, '<strong>Rocuronium:</strong> competes with ACh at the receptor. Reversed by sugammadex, or by neostigmine.'],
+        sux: [4, 1, '<strong>Succinylcholine:</strong> holds the receptor open: brief twitching, then paralysis. Avoid after burns, denervation, or with malignant hyperthermia risk.']
+      };
+      onPick('nmjPick', k => {
+        const [n, a, t] = NMJ[k];
+        $$('.nmj-s').forEach(g => g.classList.toggle('bad', Number(g.dataset.n) === n)); $$('.steps6 li').forEach(g => g.classList.toggle('bad', Number(g.dataset.n) === n));
+        $$('.ach').forEach((c, i) => { c.style.opacity = (i * 37 % 100) / 100 < a ? 1 : 0; c.setAttribute('r', a > 1 ? 4 : 2.4); });
+        $('#nmjInfo').innerHTML = t;
+      });
+
+      /* Autonomic */
+      const ANS = {
+        organs: ['Pupil', 'Tears / saliva', 'Heart', 'Bronchi', 'Gut', 'Bladder', 'Sweat', 'Skin vessels', 'Sexual function'],
+        symp: ['Dilates (α₁)', 'Thick, less saliva', 'Faster, stronger (β₁)', 'Open (β₂)', 'Slows', 'Stores: wall relaxes (β₃), neck closes (α₁)', 'More (ACh, M₃)', 'Constrict (α₁)', 'Ejaculation'],
+        para: ['Constricts (M₃)', 'Increase', 'Slower (M₂)', 'Narrow, more mucus', 'Active', 'Empties (M₃)', 'No direct supply', 'Little direct supply', 'Erection'],
+        anti: ['Dilated, blurred near vision', 'Dry mouth and eyes', 'Fast', 'Open, dry', 'Constipation, ileus', 'Retention', 'Dry, hot skin', 'Flushed', 'Impaired'],
+        chol: ['Pinpoint', 'Pouring', 'Slow', 'Spasm, flooded', 'Cramps, diarrhea', 'Incontinence', 'Drenched', 'Variable', '–'],
+        t: { symp: '<strong>Fight or flight.</strong> Origin T1–L2(3). The postganglionic transmitter is norepinephrine, except sweat glands (ACh).', para: '<strong>Rest and digest.</strong> Origin CN III, VII, IX, X and S2–S4. "Point and Shoot": Parasympathetic erects, Sympathetic ejaculates.', anti: '<strong>Anticholinergic:</strong> hot as a hare, dry as a bone, red as a beet, blind as a bat, mad as a hatter.', chol: '<strong>Cholinergic crisis:</strong> wet and weak. Atropine dries secretions; pralidoxime restores the enzyme.' }
+      };
+      onPick('ansPick', k => { $('#ansGrid').innerHTML = ANS.organs.map((o, i) => `<div><span>${o}</span><b>${ANS[k][i]}</b></div>`).join(''); $('#ansInfo').innerHTML = ANS.t[k]; });
+
+      /* Spinal cord */
+      const both = (...z) => z.flatMap(x => ['R-' + x, 'L-' + x]);
+      const CORD = {
+        none: [[], ['ok', 'ok', 'ok', 'ok', 'ok', 'ok'], '<strong>Intact.</strong> Pain fibers cross in the cord; motor and vibration fibers cross in the medulla. Every syndrome below follows from that.', 'ph-stt'],
+        hemi: [['R-gm', 'R-dc-g', 'R-dc-c', 'R-cst', 'R-sc', 'R-stt'], ['Lost', 'ok', 'Lost', 'ok', 'ok', 'Lost'], '<strong>Brown-Séquard:</strong> weakness and vibration loss on the SAME side, pain and temperature loss on the OPPOSITE side.', 'ph-brownsequard'],
+        central: [['mid', ...both('gm')], ['Arms', 'Arms', 'ok', 'ok', 'Cape', 'Cape'], '<strong>Central cord / syrinx:</strong> crossing pain fibers are cut at the affected levels only ("cape"). Arms weaker than legs.', 'ph-central'],
+        ant: [['mid', ...both('gm', 'cst', 'stt')], ['Lost', 'Lost', 'ok', 'ok', 'Lost', 'Lost'], '<strong>Anterior cord:</strong> anterior spinal artery territory. Vibration and position are spared.', 'ph-antcord'],
+        post: [both('dc-g', 'dc-c'), ['ok', 'ok', 'Lost', 'Lost', 'ok', 'ok'], '<strong>Posterior cord:</strong> sensory ataxia, positive Romberg. Tabes dorsalis, posterior spinal artery infarct.', 'ph-scd'],
+        scd: [both('dc-g', 'dc-c', 'cst', 'sc'), ['Weak', 'Weak', 'Lost', 'Lost', 'ok', 'ok'], '<strong>Subacute combined degeneration:</strong> dorsal columns plus corticospinal tracts. B12, copper, nitrous oxide.', 'ph-scd'],
+        als: [both('gm', 'cst'), ['UMN+LMN', 'UMN+LMN', 'ok', 'ok', 'ok', 'ok'], '<strong>ALS:</strong> corticospinal tracts and anterior horns. No sensory loss.', 'ph-als'],
+        full: [['mid', ...both('gm', 'dc-g', 'dc-c', 'cst', 'sc', 'stt')], ['Lost', 'Lost', 'Lost', 'Lost', 'Lost', 'Lost'], '<strong>Complete transection:</strong> spinal shock first (flaccid, no reflexes), then spasticity. T6 or above: risk of autonomic dysreflexia.', 'ph-dysreflexia']
+      };
+      onPick('cordPick', k => {
+        const [z, l, t, id] = CORD[k], c = v => `<td class="${v === 'ok' ? 'ok' : 'bad'}">${v === 'ok' ? '✓' : v}</td>`;
+        $$('.cz').forEach(p => p.classList.toggle('hit', z.includes(p.dataset.z)));
+        $('#cordLoss').innerHTML = `<tr><th></th><th>Right</th><th>Left</th></tr>` + ['Strength', 'Vibration, position', 'Pain, temperature'].map((n, i) => `<tr><th>${n}</th>${c(l[i * 2])}${c(l[i * 2 + 1])}</tr>`).join('');
+        $('#cordInfo').innerHTML = t + `<br><button class="btn btn-sm" data-select="${id}" style="margin-top:8px">Full details</button>`;
+      });
+
+      /* Basal ganglia: line widths per edge */
+      const BG = {
+        normal: [{}, 50, '<strong>Balanced.</strong> Dopamine excites the direct path (D1) and quiets the indirect path (D2). GPi brakes the thalamus just enough.'],
+        pd: [{ da: 1, dir: 1.5, ind: 7, gs: 1.5, sg: 7, gt: 8, tc: 1.5 }, 14, '<strong>Parkinson disease:</strong> dopamine is lost. GPi brakes too hard and movement is small and slow.'],
+        ldopa: [{ da: 3, dir: 3.5, ind: 4, gs: 3.5, sg: 4, gt: 4, tc: 4 }, 46, '<strong>Levodopa</strong> refills dopamine and releases the brake. Later in the disease, peaks cause dyskinesia.'],
+        hd: [{ ind: 1, gs: 7, sg: 1.5, gt: 1.5, tc: 7 }, 88, '<strong>Huntington disease:</strong> indirect-path neurons die first. The brake weakens: chorea.'],
+        hemi: [{ sg: .8, gt: 1.5, tc: 8 }, 96, '<strong>Hemiballism:</strong> the opposite subthalamic nucleus is damaged, usually by a small stroke. GPi loses its drive: flinging limbs.'],
+        dbs: [{ da: 1, dir: 1.5, ind: 7, gs: 1.5, sg: 2.5, gt: 3.5, tc: 4 }, 44, '<strong>STN stimulation in Parkinson disease:</strong> interrupts the overactive STN signal, so the thalamus is freed.']
+      };
+      onPick('bgPick', k => {
+        const [w, g, t] = BG[k];
+        $$('.bg-e').forEach(e => { const v = w[e.id.slice(3)] || 4; e.style.strokeWidth = v; e.style.opacity = v < 2 ? .4 : 1; });
+        $('#bgn-snc').classList.toggle('hit', k === 'pd' || k === 'dbs'); $('#bgn-str').classList.toggle('hit', k === 'hd'); $('#bgn-stn').classList.toggle('hit', k === 'hemi');
+        $('#bgGauge').style.left = g + '%'; $('#bgInfo').innerHTML = t;
+      });
+
+      /* Cerebral blood flow */
+      onSlide(['cbMap', 'cbIcp', 'cbCo2'], renderCbf); $('#cbHtn').addEventListener('change', renderCbf);
+      function renderCbf() {
+        const map = num('cbMap'), icp = num('cbIcp'), co = num('cbCo2'), sh = $('#cbHtn').checked ? 30 : 0;
+        const gain = Math.max(.4, 1 + (co - 40) * .03), lo = 55 + sh, hi = 150 + sh;
+        const flow = p => { p = Math.max(0, p); const f = p < lo ? 50 * p / lo : p > hi ? 50 + (p - hi) * .9 : 50; return f * (1 + (gain - 1) * Math.min(1, p / lo)); };
+        const cpp = map - icp, f = flow(cpp), X = p => 44 + p * 1.8, Y = v => 212 - Math.min(125, v) * 1.6, pts = []; for (let p = 0; p <= 200; p += 2) pts.push([X(p), Y(flow(p))]);
+        $('#cbMapO').textContent = map + ' mmHg'; $('#cbIcpO').textContent = icp + ' mmHg'; $('#cbCo2O').textContent = co + ' mmHg';
+        $('#cbfPlot').innerHTML = `<rect x="44" y="${Y(20)}" width="364" height="${212 - Y(20)}" fill="var(--watershed-soft)"/><rect x="44" y="${Y(10)}" width="364" height="${212 - Y(10)}" fill="var(--arterial-soft)"/>` + axes('Perfusion pressure, CPP (0–200 mmHg)', 'Flow (mL/100 g/min)') + [50, 100].map(v => `<text x="40" y="${Y(v) + 3}" text-anchor="end" class="ax">${v}</text>`).join('') + [50, 100, 150].map(v => `<text x="${X(v)}" y="226" text-anchor="middle" class="ax">${v}</text>`).join('') + `<text x="402" y="${Y(20) + 12}" text-anchor="end" class="ax">penumbra</text><text x="402" y="${Y(10) + 13}" text-anchor="end" class="ax">infarct</text><path d="${linePath(pts)}" fill="none" stroke="var(--arterial)" stroke-width="2.5"/>` + (cpp >= 0 ? `<circle cx="${X(Math.min(200, cpp))}" cy="${Y(f)}" r="7" fill="var(--arterial)" stroke="#fff" stroke-width="2"/>` : '');
+        const s = cpp <= 0 ? 'No perfusion: ICP is at or above arterial pressure.' : f < 10 ? 'Infarct range: cells die within minutes.' : f < 20 ? 'Penumbra: silent but still alive. Restore flow.' : cpp > hi ? 'Above the upper limit: forced flow, edema (hypertensive encephalopathy, PRES).' : cpp < lo ? 'Below the lower limit: flow now follows pressure.' : co < 30 ? 'Low CO₂ constricts vessels: ICP falls, but so does flow.' : co > 50 ? 'High CO₂ dilates vessels: flow and ICP rise.' : 'Autoregulation holds flow steady.';
+        $('#cbInfo').innerHTML = `<strong>CPP ${cpp} mmHg · flow ≈ ${cpp > 0 ? f.toFixed(0) : 0}</strong><br>${s}${sh ? ' With chronic hypertension the whole curve sits higher, so lower blood pressure gradually.' : ''} <span class="fine">Simplified teaching model.</span>`;
+      }
+
+      /* EEG */
+      const EEG = {
+        beta: ['Beta (13–30 Hz), low voltage', 'Alert, eyes open. Benzodiazepines also increase beta.'], alpha: ['Alpha (8–13 Hz), back of the head', 'Relaxed, eyes closed. Disappears on eye opening.'], n1: ['Theta (4–8 Hz)', 'Light sleep, slow rolling eyes.'], n2: ['Sleep spindles and K-complexes', 'About half of adult sleep. Bruxism occurs mostly in light sleep.'], n3: ['Delta (0.5–4 Hz), high voltage', 'Deep sleep. Sleepwalking, night terrors, growth hormone release.'], rem: ['Fast, low voltage, sawtooth waves', 'Dreams with muscle atonia. Atonia lost: REM sleep behavior disorder.'],
+        abs: ['3 Hz spike-and-wave', 'Childhood absence epilepsy; provoked by hyperventilation. Treat with ethosuximide.'], tri: ['Triphasic waves', 'Metabolic encephalopathy, classically liver or kidney failure; also cefepime.'], cjd: ['Periodic sharp waves, about 1 per second', 'Creutzfeldt–Jakob disease, with myoclonus.'], burst: ['Burst suppression', 'Deep anesthesia, severe hypoxic injury, or target in refractory status epilepticus.']
+      };
+      onPick('eegPick', k => {
+        const S = Math.sin, P = Math.PI * 2, g = (t, c, w) => Math.exp(-(((t - c) / w) ** 2)), nz = t => S(t * 61) * .5 + S(t * 97.3 + 1) * .4 + S(t * 143.1 + 2) * .3, per = (t, T) => t - Math.floor(t / T) * T;
+        const F = {
+          beta: t => 7 * S(P * 19 * t + 2 * S(3 * t)) * (.7 + .3 * S(2.3 * t)) + 4 * nz(t), alpha: t => 24 * S(P * 10 * t) * (.65 + .35 * S(P * .35 * t)) + 2 * nz(t), n1: t => 13 * S(P * 5.5 * t + S(2 * t)) + 6 * S(P * 3.7 * t) + 3 * nz(t),
+          n2: t => 9 * S(P * 4.5 * t + S(t)) + 3 * nz(t) + 26 * S(P * 13 * t) * (g(t, 2.2, .45) + g(t, 7.6, .5)) - 62 * g(t, 5, .1) + 44 * g(t, 5.35, .22), n3: t => 48 * S(P * 1.1 * t + .6 * S(1.3 * t)) + 14 * S(P * 2.3 * t + 1) + 3 * nz(t), rem: t => 6 * S(P * 17 * t) * (.6 + .4 * S(3 * t)) + 4 * nz(t) + (t > 4 && t < 6.5 ? 15 * (per(t, .33) / .33 - .5) : 0),
+          abs: t => t < 1.5 || t > 8.5 ? 16 * S(P * 9 * t) + 3 * nz(t) : 62 * g(per(t, 1 / 3), .05, .016) - 40 * S(Math.PI * Math.min(1, Math.max(0, (per(t, 1 / 3) - .09) / .24))), tri: t => { const u = per(t, .62); return 16 * g(u, .1, .035) - 52 * g(u, .22, .06) + 28 * g(u, .4, .09) + 3 * nz(t); },
+          cjd: t => { const u = per(t, 1); return 58 * g(u, .3, .03) - 34 * g(u, .4, .05) + 5 * S(P * 2.2 * t) + 2 * nz(t); }, burst: t => (g(t, 2, .7) + g(t, 7.4, .8)) * (44 * S(P * 6 * t) + 26 * S(P * 11 * t + 1)) + .8 * nz(t)
+        }[k];
+        const pts = []; for (let i = 0; i <= 1600; i++) pts.push([i / 2, 85 - F(i / 160)]);
+        $('#eegPlot').innerHTML = Array.from({ length: 11 }, (_, i) => `<path d="M${i * 80},0 V170" stroke="var(--border)"/>`).join('') + `<path d="${linePath(pts)}" fill="none" stroke="var(--text-primary)" stroke-width="1.4" vector-effect="non-scaling-stroke"/>`;
+        $('#eegInfo').innerHTML = `<strong>${EEG[k][0]}.</strong> ${EEG[k][1]} <span class="fine">One grid column = 1 second.</span>`;
+      });
+
+      /* Transmitters */
+      const NT = {
+        glu: [['Glutamine', 'glutaminase', 'Glutamate', 'EAAT2 uptake', 'Astrocyte'], 'Whole brain', 'AMPA, kainate, NMDA; mGluR'], gaba: [['Glutamate', 'GAD + B6', 'GABA', 'GABA transaminase', 'Succinate'], 'Interneurons, striatum, Purkinje cells', 'GABA-A (Cl⁻), GABA-B (Gi)'], gly: [['Serine', 'SHMT', 'Glycine', 'reuptake', 'Recycled'], 'Cord, brainstem', 'Glycine receptor (Cl⁻)'], ach: [['Choline + acetyl-CoA', 'ChAT', 'Acetylcholine', 'AChE', 'Choline + acetate'], 'Basal nucleus of Meynert, pons, motor neurons', 'Nicotinic, M1–M5'],
+        da: [['Tyrosine', 'tyrosine hydroxylase (BH₄)', 'L-DOPA', 'DOPA decarboxylase (B6)', 'Dopamine', 'MAO, COMT', 'HVA'], 'Substantia nigra, ventral tegmental area', 'D1-like (Gs), D2-like (Gi)'], ne: [['Dopamine', 'dopamine β-hydroxylase (vitamin C)', 'Norepinephrine', 'PNMT (cortisol)', 'Epinephrine', 'COMT, MAO', 'Metanephrines, VMA'], 'Locus coeruleus', 'α₁, α₂, β'], '5ht': [['Tryptophan', 'tryptophan hydroxylase (BH₄)', '5-HTP', 'decarboxylase (B6)', 'Serotonin', 'MAO-A', '5-HIAA'], 'Raphe nuclei', '5-HT1–7 (5-HT3 is a channel)'], hist: [['Histidine', 'histidine decarboxylase (B6)', 'Histamine', 'HNMT, MAO-B', 'Inactive'], 'Tuberomammillary nucleus; orexin: lateral hypothalamus', 'H1 (Gq), H3 (Gi); OX1, OX2'], peptides: [['Pre-pro-peptide (soma)', 'cleavage', 'Peptide', 'peptidases', 'Fragments'], 'Dorsal horn, trigeminal ganglion', 'μ, κ, δ (Gi); NK1; CGRP receptor']
+      };
+      const chain = a => a.map((x, i) => i % 2 ? `<em>${x} →</em>` : `<b>${x}</b>`).join('');
+      onPick('ntPick', k => {
+        const n = NT[k], d = DB['nt-' + k];
+        $('#ntPanel').innerHTML = `<div class="chain">${chain(n[0])}</div><dl><dt>Made in</dt><dd>${n[1]}</dd><dt>Receptors</dt><dd>${n[2]}</dd><dt>In disease</dt><dd>${d.supplied}</dd><dt>Drugs</dt><dd>${d.syndrome}</dd><dt>Remember</dt><dd>${d.pearl}</dd></dl><button class="btn btn-sm" data-select="nt-${k}">Full details</button>`;
+      });
+      const GP = {
+        gq: [['Receptor', 'Gq', 'Phospholipase C', 'splits PIP₂', 'IP₃ + DAG', 'then', '↑ Ca²⁺, protein kinase C'], '<strong>Gq:</strong> H1, α₁, V1, M1, M3 ("HAVe 1 M&M"). Smooth muscle contracts, glands secrete.'], gs: [['Receptor', 'Gs', 'Adenylyl cyclase ON', 'makes', '↑ cAMP', 'then', 'Protein kinase A'], '<strong>Gs:</strong> β₁, β₂, β₃, D1, H2, V2. Cholera toxin locks Gs on.'], gi: [['Receptor', 'Gi', 'Adenylyl cyclase OFF', 'gives', '↓ cAMP', 'and', 'K⁺ channels open'], '<strong>Gi:</strong> M2, α₂, D2, opioid, GABA-B, cannabinoid ("MAD 2s"). Calms the neuron. Pertussis toxin disables Gi.'], ion: [['Transmitter binds', 'direct', 'Channel opens', 'in milliseconds', 'Na⁺, Ca²⁺ or Cl⁻ flows'], '<strong>Ion channels:</strong> nicotinic, AMPA, NMDA, 5-HT3 excite. GABA-A and glycine inhibit.']
+      };
+      onPick('gpPick', k => { $('#gpChain').innerHTML = chain(GP[k][0]); $('#gpInfo').innerHTML = GP[k][1]; });
+
+      /* Molecular */
+      const BBB = { o2: '<strong>Crosses freely.</strong> Small and lipid-soluble. CO₂ changes CSF pH and drives breathing.', glc: '<strong>Carrier: GLUT1.</strong> Deficiency causes seizures with low CSF glucose.', ldopa: '<strong>Carrier for large neutral amino acids.</strong> Protein-rich meals compete, so separate them from levodopa doses.', da: '<strong>Does not cross.</strong> That is why Parkinson disease is treated with L-DOPA plus carbidopa.', pen: '<strong>Poorly crosses</strong> a healthy barrier. Inflamed meninges let more in, so meningitis doses are high.', alb: '<strong>Does not cross.</strong> A raised CSF/serum albumin ratio means the barrier is leaking.', alc: '<strong>Crosses freely.</strong> Nicotine, heroin and most anesthetics do too.' };
+      onPick('bbbPick', k => { $('#bbbInfo').innerHTML = BBB[k]; });
+      const PR = [['ab tau', 'pr-ad', 'Alzheimer disease', 'Aβ plaques outside, tau tangles inside'], ['tau', 'pr-tau', 'PSP, CBD, Pick', 'Tau in neurons and glia'], ['tau tdp', 'pr-tau', 'Frontotemporal dementia', 'About half tau, half TDP-43'], ['syn', 'pr-syn', 'Parkinson and Lewy body', 'Lewy bodies in neurons'], ['syn', 'pr-syn', 'Multiple system atrophy', 'Inclusions in oligodendrocytes'], ['tdp', 'pr-tdp', 'ALS', 'TDP-43 leaves the nucleus'], ['prp', 'pr-prion', 'Creutzfeldt–Jakob disease', 'Spongiform change'], ['htt', 'ph-hd', 'Huntington disease', 'Nuclear inclusions'], ['ab', 'im-ich', 'Amyloid angiopathy', 'Aβ in vessels: lobar bleeds'], ['tau', 'pr-tau', 'Chronic traumatic encephalopathy', 'Tau around vessels, depths of sulci']];
+      onPick('prPick', k => { $('#prGrid').innerHTML = PR.filter(p => k === 'all' || p[0].split(' ').includes(k)).map(p => `<button class="link-card" data-select="${p[1]}"><strong>${p[2]}</strong><span>${p[3]}</span></button>`).join(''); });
+      onSlide(['cag'], () => {
+        const n = num('cag'); $('#cagO').textContent = n;
+        $('#cagBar').innerHTML = [['Normal', 27, 'var(--deep)'], ['Intermediate', 36, 'var(--watershed)'], ['Reduced penetrance', 40, 'var(--arterial-accent)'], ['Full', 81, 'var(--arterial)']].map((z, i, a) => { const s = i ? a[i - 1][1] : 15; return `<i style="flex:${z[1] - s};background:${z[2]}" title="${z[0]}"></i>`; }).join('') + `<u style="left:${(n - 15) / 66 * 100}%"></u>`;
+        $('#cagInfo').innerHTML = n < 27 ? '<strong>Normal (≤26).</strong> No disease and stable inheritance.' : n < 36 ? '<strong>Intermediate (27–35).</strong> No disease in this person, but the repeat may expand in children, mainly through the father.' : n < 40 ? '<strong>Reduced penetrance (36–39).</strong> May or may not develop disease, usually late.' : n < 60 ? '<strong>Full penetrance (≥40).</strong> Disease is expected; typical onset at 30–50 years. More repeats, earlier onset.' : '<strong>Very long (≥60).</strong> Juvenile onset: stiffness, seizures, school decline rather than chorea.';
+      });
+      const AB = [['surface', 'NMDAR', 'Psychosis, seizures, orofacial movements', 'Ovarian teratoma', 'im-abs'], ['surface', 'LGI1', 'Memory loss, faciobrachial seizures, low Na⁺', 'Rare', 'im-abs'], ['surface', 'CASPR2', 'Neuromyotonia, insomnia (Morvan)', 'Thymoma', 'im-abs'], ['surface', 'GABA-B', 'Limbic encephalitis, early seizures', 'Small cell lung', 'im-abs'], ['surface', 'Glycine receptor', 'PERM, startle, rigidity', 'Uncommon', 'nt-gly'], ['intra', 'GAD65', 'Stiff-person syndrome, ataxia, diabetes', 'Uncommon', 'nt-gaba'], ['intra', 'Hu (ANNA-1)', 'Encephalomyelitis, sensory neuronopathy', 'Small cell lung', 'im-paraneo'], ['intra', 'Yo (PCA-1)', 'Cerebellar degeneration', 'Ovary, breast', 'im-paraneo'], ['intra', 'Ri (ANNA-2)', 'Opsoclonus–myoclonus', 'Breast, lung', 'im-paraneo'], ['intra', 'Ma2', 'Limbic, diencephalic, brainstem', 'Testis', 'im-paraneo'], ['intra', 'CRMP5 (CV2)', 'Chorea, optic neuritis, neuropathy', 'Small cell lung, thymoma', 'im-paraneo'], ['myelin', 'AQP4', 'Long cord lesion, severe optic neuritis', 'Rare', 'im-demyel'], ['myelin', 'MOG', 'Bilateral optic neuritis, ADEM in children', 'Rare', 'im-demyel'], ['pns', 'AChR', 'Myasthenia gravis', 'Thymoma', 'mg'], ['pns', 'MuSK', 'Bulbar myasthenia, tongue wasting', 'No thymoma', 'mg'], ['pns', 'P/Q Ca²⁺ channel', 'Lambert–Eaton', 'Small cell lung', 'ph-lems'], ['pns', 'GQ1b', 'Miller Fisher', '–', 'im-gbs'], ['pns', 'GM1', 'AMAN; multifocal motor neuropathy', '–', 'im-gbs'], ['pns', 'Ganglionic AChR', 'Autonomic failure', 'Sometimes', 'ph-ans']];
+      onPick('abPick', k => { $('#abTable').innerHTML = '<thead><tr><th>Antibody</th><th>Syndrome</th><th>Tumor</th></tr></thead><tbody>' + AB.filter(a => k === 'all' || a[0] === k).map(a => `<tr class="clickable-row" data-select="${a[4]}"><td><strong>${a[1]}</strong></td><td>${a[2]}</td><td>${a[3]}</td></tr>`).join('') + '</tbody>'; });
+      const MT = { b1: ['Mammillary bodies, medial thalamus, periaqueductal gray. Wernicke–Korsakoff.', 'met-b1'], b6: ['Low: seizures in infants, neuropathy (isoniazid). High: pure sensory neuronopathy from supplements.', 'met-vitamins'], b12: ['Dorsal columns, corticospinal tracts, peripheral and optic nerves. Raised methylmalonic acid.', 'ph-scd'], e: ['Spinocerebellar tracts, dorsal columns, large nerves. Looks like Friedreich ataxia. Fat malabsorption.', 'met-vitamins'], cu: ['Looks like B12 deficiency, with anemia and low white cells. Causes: zinc excess, bariatric surgery.', 'met-vitamins'], wil: ['Lentiform nucleus and liver: tremor, dystonia, Kayser–Fleischer rings.', 'met-wilson'], pb: ['Adults: motor neuropathy, wrist drop. Children: encephalopathy, lower IQ. Basophilic stippling.', 'met-vitamins'], co: ['Both globus pallidi. Headache, then coma. Delayed white-matter syndrome weeks later.', 'met-vitamins'], n2o: ['Oxidizes B12 and disables it: rapid cord syndrome in recreational users, even with a normal B12 level.', 'ph-scd'], nh3: ['Astrocytes swell with glutamine: asterixis, confusion, triphasic waves. Lactulose, rifaximin.', 'cell-astro'] };
+      onPick('mtPick', k => { $('#mtInfo').innerHTML = `${MT[k][0]}<br><button class="btn btn-sm" data-select="${MT[k][1]}" style="margin-top:8px">Full details</button>`; });
+
       /* Initialize default view */
-      highlightPerforator('heubner');
+      highlightPerforator('heubner', true);
       renderQuiz();
-      openInspector('cow');
+      closeInspector();
+      switchTab('overview');
     })();
   </script>
   <script>
