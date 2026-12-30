@@ -1,7 +1,7 @@
 {
   "name": "NeuroAtlas",
   "short_name": "NeuroAtlas",
-  "description": "Neurology board-exam guide: anatomy, physiology, bioscience & CT/MRI that works offline.",
+  "description": "Neurology board-exam guide: anatomy, physiology, bioscience, cognition & CT/MRI that works offline.",
   "start_url": "./",
   "scope": "./",
   "id": "./",
